@@ -1480,7 +1480,7 @@ img.crn{width:1.08em;height:1.08em;vertical-align:-.2em;display:inline-block;mar
 .vgzoom{position:absolute;right:calc(30px + env(safe-area-inset-right));bottom:calc(205px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;z-index:6}.vgzoom button{width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.88);color:#4a3418;font:800 20px/1 system-ui;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}.vgzoom button:active{transform:scale(.92)}
 /* 2026-11-18 학생용 퀘스트 칸 */
 .vgqt{position:absolute;left:10px;top:186px;z-index:6;max-width:min(66vw,270px);display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 38px 7px 12px;border-radius:14px;border:2px solid #c98a3a;background:rgba(255,248,226,.94);color:#5a3a12;font:inherit;text-align:left;box-shadow:0 2px 0 #a8702a,0 4px 12px rgba(0,0,0,.18);cursor:pointer;pointer-events:auto}
-.vgqt b{font-size:13px;font-weight:900}.vgqt small{font-size:11.5px;line-height:1.35;opacity:.9}.vgqt i{position:absolute;right:8px;top:6px;font-style:normal;font-size:11px;font-weight:900;color:#a8702a}
+.vgqt b{font-size:13px;font-weight:900}.vgqt small{font-size:11.5px;line-height:1.35;opacity:.9}.vgqt>i:not(.emo){position:absolute;right:8px;top:6px;font-style:normal;font-size:11px;font-weight:900;color:#a8702a}
 .vgqt.pop{animation:vgqtp .5s ease}@keyframes vgqtp{40%{transform:scale(1.06)}}
 .qtch{font-size:12px;font-weight:800;color:#a8702a;margin-bottom:2px}.qtnm{font-size:17px;font-weight:900;color:#5a3a12;margin-bottom:4px}
 /* 2026-11-18 📖 모험가 설명서 */
@@ -1505,7 +1505,7 @@ img.crn{width:1.08em;height:1.08em;vertical-align:-.2em;display:inline-block;mar
 /* 2026-11-18 오후 화면 정리 */
 .vgscr .apchip{display:none!important}
 .vgqt{top:142px!important;width:44px;height:44px;max-width:none;padding:0!important;align-items:center!important;justify-content:center;border-radius:50%!important;font-size:22px;line-height:1}
-.vgqt i{position:absolute;right:-6px;top:-6px;background:#f08a1a;color:#fff!important;border-radius:9px;padding:1px 5px;font-size:10.5px!important}
+.vgqt>i:not(.emo){position:absolute;right:-6px;top:-6px;background:#f08a1a;color:#fff!important;border-radius:9px;padding:1px 5px;font-size:10.5px!important}
 @media (pointer:coarse){.vgzoom{display:none!important}}
 #chStage.lv10top .chedit{width:40px!important;min-width:40px!important;padding:0!important;font-size:0!important;border-radius:999px!important}
 #chStage.lv10top .chedit svg{width:22px;height:22px}
@@ -1536,7 +1536,7 @@ img.crn{width:1.08em;height:1.08em;vertical-align:-.2em;display:inline-block;mar
 .hudtop .vgface{width:32px!important;height:32px!important}
 .hudtop .vgmenu{top:calc(50px + env(safe-area-inset-top))!important;bottom:auto!important;max-height:calc(100% - 70px - env(safe-area-inset-top));overflow:auto}
 .vgtr .vgqt{position:static!important;width:38px!important;height:34px!important;border-radius:12px!important;font-size:18px!important;border:2px solid #fff8!important;background:#0006!important;color:#fff!important;box-shadow:none!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}
-.vgtr .vgqt i{top:-7px!important;right:-7px!important}
+.vgtr .vgqt>i:not(.emo){top:-7px!important;right:-7px!important}
 .vgmenu .mnst .vgsnd{display:inline-flex;align-items:center;justify-content:center;margin-left:4px;padding:1px 7px;font-size:13px;border:2px solid #f0b429;background:#fff8dc;color:#8a5a00;border-radius:999px;vertical-align:middle}
 .mngrid .mnexit{background:#fde4df!important}
 .vgclk{pointer-events:auto!important;border:0;font:inherit;cursor:pointer;right:10px!important}
@@ -1557,7 +1557,7 @@ img.crn{width:1.08em;height:1.08em;vertical-align:-.2em;display:inline-block;mar
 #vgeq .evi .rareic>i{left:auto;right:-5px;bottom:-5px;top:auto}
 
 /* 11-26 위쪽 줄: 제목이 길면 글씨를 줄여 크라운 칸이 화면 밖으로 밀리지 않게 */.vgtop b{flex:1 1 auto;min-width:0;text-align:center;font-size:clamp(12px,4.3vw,19px)!important;white-space:normal;word-break:keep-all;line-height:1.15;overflow:hidden}.vgtop .vgtr{flex:none;display:flex;align-items:center;gap:6px}.mngrid .mnfs{background:#e4ecfd!important}
-.vgtr .vgqt i.emo{position:static!important;font-size:22px!important;width:1.18em!important;height:1.18em!important}/* 11-26 퀘스트 칸 📜 그림이 .vgqt i(11px·구석) 규칙에 눌려 안 보였음 */
+.vgtr .vgqt i.emo{position:static!important;font-size:22px!important;width:1.18em!important;height:1.18em!important;background-color:transparent!important;padding:0!important;border-radius:0!important;right:auto!important;top:auto!important}/* 11-26 퀘스트 칸 📜 그림이 .vgqt i(11px·구석) 규칙에 눌려 안 보였음 */
 .mngrid .mnql.dim{opacity:.5;filter:grayscale(.6)}/* 11-26 집으로 귀환 막힘 */
 /* 11-26 12:25 선생님: 캐릭터 메뉴 창을 작게 — 글씨·그림은 안 잘리게, 이름이 길어도 줄바꿈으로 안 튀어나가게 */
 .vgmenu{min-width:0!important;width:min(272px,calc(100vw - 20px))!important;max-width:min(272px,calc(100vw - 20px))!important;padding:7px!important;gap:5px!important;box-sizing:border-box}
