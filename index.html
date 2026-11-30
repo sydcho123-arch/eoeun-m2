@@ -8165,7 +8165,7 @@ function lv10Show(){var s=ST();if(s.v10c||L().lv<10||document.querySelector('.v1
  var rows=[['🏘️','별빛 마을 입구가 나타났어요!','칠판의 🔒 마을 열기 버튼에서 ⭐500을 내면 자물쇠가 풀려요','enter'],
   ['📈','레벨 5 → '+L().lv+' 성장분을 포인트로 환산 +'+(k*BPLV),'레벨마다 체력 25·공격 2·방어 1·민첩 1%·운 0.5% = 24포인트 · 원하는 대로 나눠 올려요','buff'],
   ['✨','보너스 스탯 포인트 총 '+bpN+'개','성장분 '+(k*BPLV)+' + 레벨 보너스 '+(bpN-k*BPLV)+' · 장비 창 「분배하기」에서 올려요','star'],
-  ['🌳','스킬 포인트 '+skN+'개','레벨 '+(L().lv>=5?1+2*k:0)+'개 + UNBELIEVABLE '+ub+'번 · 캐릭터 메뉴 「스킬 트리」','skill'],
+  ['🌳','스킬 포인트 '+skN+'개',((typeof skPoolTxt==='function'&&skPoolTxt())||('레벨 '+(L().lv>=5?1+2*k:0)+'개 + UNBELIEVABLE '+ub+'번'))+' · 캐릭터 메뉴 「스킬 트리」','skill'],
   (function(){var P=CH.pfB();var parts=[];if(P.luk)parts.push('운 +'+P.luk.toFixed(1)+'%');if(P.agi)parts.push('회피 +'+P.agi.toFixed(1)+'%');if(P.def)parts.push('방어 +'+P.def);if(P.int)parts.push('지능 +'+P.int);if(P.hp)parts.push('체력 +'+P.hp);if(P.atk)parts.push('공격 +'+P.atk);return['🎯','PERFECT '+pf+'개 (적용 '+P.n+'개) → '+(parts.join(' · ')||'아직 없음'),'처음 50개는 빼고 그다음부터 적용 · 문법 한 파트당 6개까지만 · 60개씩: 운 0.1% → 회피 0.1% → 방어 0.3 → 지능 0.5 → 체력 3 → 공격 1 (최대 360개)','get']})(),
   ['📦','창고 '+(W().n||0)+'칸 · 열쇠 3개 보관','모험에서 얻은 물건은 창고에 들어가요','chest']];
  var e=document.createElement('div');e.className='v10';e.innerHTML='<div class="v10w"><div class="v10t">🎉 Lv.10 달성! 🎉</div><div class="v10s">그동안 쌓아 온 것들을 하나씩 적용할게요</div><div class="v10l"></div><button type="button" class="v10b" hidden>🔓 마을 열러 가기</button><button type="button" class="v10c" hidden>나중에 갈게요</button></div>';document.body.appendChild(e);CH.sfx('quest');
@@ -8994,14 +8994,14 @@ function queenEvent(){if(QS().boss_qs15)return;if(hasArch()){X.ask('🕷️ 여�
   {n:'단비 아빠',t:'혼자서는 도저히 못 이기겠더구나. 너, 꽤 강해 보이는데… 나랑 같이 싸워 주겠냐?'},{n:'',t:'🏹 <b>궁수 아저씨가 동료가 되었어요!</b> (나와 같은 레벨)'}],null,function(){archJoin('단비 아빠')})}
 function archNameModal(def,cb){var m=document.createElement('div');m.className='arnm';m.innerHTML='<div class="arnb"><b>🏹 동료 이름 짓기</b><p>궁수 아저씨를 뭐라고 부를까요? (최대 8글자)</p><input type="text" maxlength="8" value="'+esc(def)+'"><button type="button">✅ 이 이름으로 정하기</button></div>';document.body.appendChild(m);
  var inp=m.querySelector('input');setTimeout(function(){try{inp.focus();inp.select()}catch(e){}},80);m.querySelector('button').onclick=function(){var v=(inp.value||'').replace(/[<>&"']/g,'').trim().slice(0,8)||def;m.remove();CH.sfx('pop');cb(v)}}
-function archJoin(nm){var q=QS();q.arch={joined:Date.now(),nm:nm,ub0:skUB(),lv:13,lvb:1,g:0,sk:{},bp:{hp:0,atk:0,def:0,agi:0,luk:0},eq:{bd:'aa2',hd:'ah1',wp:'ab2',gl:'ag1',bt:'bt1'},hp:null,sg:0,g1128:1};/* 2026-11-18: 숲 순찰복 + 초록 깃털 모자 입고 합류 (이전: 가죽 조끼) · 11-28 선생님: 참나무 장궁 + 손가락 보호대 + 가죽 장화도 들고 합류 */X.sv();try{LVH.badge&&LVH.badge()}catch(e){}CH.sfx('victory');
- setTimeout(function(){CH.gainFx({head:'🏹 동료 합류!',icon:'<span style="font-size:80px">🏹</span>',title:esc(nm)+' · Lv.'+L().lv,sub:'아직 능력치·스킬 포인트를 하나도 안 썼어요! 지금 바로 나눠 줘요'})},300);
+function archJoin(nm){var q=QS();q.arch={joined:Date.now(),nm:nm,ub0:skUB(),lv:13,lvb:1,g:0,sk:{},bp:{hp:0,atk:0,def:0,agi:0,luk:0},eq:{bd:'aa2',hd:'ah1',wp:'ab2',gl:'ag1',bt:'bt1'},hp:null,sg:0,g1128:1};var B40=0;try{B40=arch40(q.arch)}catch(e){}/* 2026-11-18: 숲 순찰복 + 초록 깃털 모자 입고 합류 (이전: 가죽 조끼) · 11-28 선생님: 참나무 장궁 + 손가락 보호대 + 가죽 장화도 들고 합류 */X.sv();try{LVH.badge&&LVH.badge()}catch(e){}CH.sfx('victory');
+ setTimeout(function(){CH.gainFx({head:'🏹 동료 합류!',icon:'<span style="font-size:80px">🏹</span>',title:esc(nm)+' · Lv.'+L().lv,sub:'아직 능력치를 하나도 안 썼어요! 스킬 포인트는 둘이 한 주머니로 함께 써요 (내가 가져온 '+(q.arch.x40||0)+'개'+(B40?' + '+esc(nm)+' 몫 '+B40+'개':'')+')'})},300);
  waitGfx(function(){dlg([{n:esc(nm),t:'좋아, 싸우기 전에 몸부터 풀어야겠다! <b>능력치 포인트</b>를 먼저 나눠 주렴. (활은 공격·민첩이 중요하단다)'}],null,function(){archerBP();waitClose('vgp',function(){
-  dlg([{n:esc(nm),t:'이번엔 <b>스킬 트리</b>다! 나는 2칸 이상 떨어진 적만 스킬로 맞힐 수 있어. 붙어 있는 적은 활로 툭 치는 정도란다.'}],null,function(){archerTree();waitClose('vgsk',function(){qsReady(nm)})})})})})}
+  var left0=0;try{left0=skTotal()-skUsed()}catch(e){}dlg([{n:esc(nm),t:'이번엔 <b>스킬 트리</b>다! 스킬 포인트는 우리 둘이 <b>한 주머니</b>로 함께 쓴단다. 지금 남은 포인트는 <b>'+left0+'개</b>야.'},{n:esc(nm),t:'네가 이미 찍은 스킬을 <b>초기화</b>하면 포인트가 주머니로 돌아와서 우리 둘이 다시 나눠 찍을 수 있어. 지금은 <b>무료</b>고, 스킬에 쓴 크라운도 <b>전부 돌려받아</b>. (한 번만)'}],[{t:'🔄 초기화하고 다시 나누기',fn:function(){joinReset();dlg([{n:esc(nm),t:'좋아! 먼저 <b>내 스킬</b>부터 찍고, 그다음 <b>네 스킬</b>을 찍자. 나는 2칸 이상 떨어진 적만 스킬로 맞힐 수 있단다.'}],null,function(){archerTree();waitClose('vgsk',function(){dlg([{n:esc(nm),t:'좋아! 이번엔 <b>네 스킬</b>을 찍어 보렴. 남은 포인트는 다 네가 써도 된단다.'}],null,function(){CTX='hero';SKDIR=HDIR;SKTAB='A';skillTree();waitClose('vgsk',function(){qsReady(nm)})})})})}},{t:'그대로 두고 남은 포인트로 찍기',fn:function(){dlg([{n:esc(nm),t:'알겠다! 남은 포인트로 내 스킬을 찍어 주렴. 나는 2칸 이상 떨어진 적만 스킬로 맞힐 수 있단다.'}],null,function(){archerTree();waitClose('vgsk',function(){qsReady(nm)})})}}])})})})}
 /* 11-23 선생님: 싸우기 전에 「이제 싸워 볼까?」 / 「능력치·스킬 다시 조정」 선택 (못 찍었을 때 대비) */
 function qsReady(nm){nm=nm||archName();dlg([{n:esc(nm),t:'자, 준비는 다 됐니? 한번 붙으면 물러설 수 없다.'}],[{t:'⚔️ 이제 그럼 싸워 볼까?',fn:function(){CH.sfx('hiss');dlg([{n:'',t:'(쉬이이익—! 둥지 깊은 곳에서 거대한 그림자가 몸을 일으킨다)'},{n:esc(nm),t:'준비 끝! 온다, 여왕거미다! <b>7턴마다 새끼거미를 낳으니</b> 서두르자!'}],null,function(){queenBattle()})}},{t:'🔧 능력치·스킬 다시 조정해 보기',fn:function(){qsAdjust(nm)}}])}
 function qsAdjust(nm){dlg([{n:'',t:'무엇을 다시 볼까요?'}],[{t:'🏹 아저씨 능력치',fn:function(){archerBP();waitClose('vgp',function(){qsAdjust(nm)})}},{t:'🏹 아저씨 스킬',fn:function(){archerTree();waitClose('vgsk',function(){qsAdjust(nm)})}},
- {t:'🛡️ 내 능력치',fn:function(){CTX='hero';bpPanel();waitClose('vgp',function(){qsAdjust(nm)})}},{t:'🛡️ 내 스킬',fn:function(){CTX='hero';SKDIR=HDIR;skillTree();waitClose('vgsk',function(){qsAdjust(nm)})}},{t:'✅ 다 했어요',fn:function(){qsReady(nm)}}])}
+ {t:'🛡️ 내 능력치',fn:function(){CTX='hero';bpPanel();waitClose('vgp',function(){qsAdjust(nm)})}},{t:'🛡️ 내 스킬',fn:function(){CTX='hero';SKDIR=HDIR;skillTree();waitClose('vgsk',function(){qsAdjust(nm)})}},(ARC()&&!ARC().rs40&&!QS().boss_qs15?{t:'🔄 스킬 초기화 (무료 · 크라운 환불 · 1번)',fn:function(){joinReset();qsAdjust(nm)}}:null),{t:'✅ 다 했어요',fn:function(){qsReady(nm)}}].filter(Boolean))}
 function waitGfx(fn){var t0=Date.now();setTimeout(function(){var iv=setInterval(function(){if(!document.querySelector('.gfx')||Date.now()-t0>15000){clearInterval(iv);setTimeout(fn,200)}},200)},600)}
 function waitClose(id,fn){var seen=false,t0=Date.now(),iv=setInterval(function(){var e=$(id),on=!!(e&&e.classList.contains('on'));if(on)seen=true;if((seen&&!on)||(!seen&&Date.now()-t0>4000)){clearInterval(iv);setTimeout(fn,250)}},200)}
 function queenBattle(){if(BT)return;try{X.toast('🕷️ 여왕거미 Lv.14 · ⭐ 권장 레벨 Lv.13 이상'+(L().lv<13?' (지금 Lv.'+L().lv+' — 조금 힘들 수 있어요!)':''),true)}catch(e){}var pos=WORLD&&WORLD.P?[WORLD.P.x,WORLD.P.z]:[0,-5];CH.sfx('hiss');
@@ -9066,9 +9066,17 @@ var _bpTotal=bpTotal,_bpUsed=bpUsed,_skTotal=skTotal,_skUsed=skUsed;
 function bpOwn(c){return c==='arch'?Math.max(0,(archLv()-1)*2)+Math.max(0,archLv()-5)*BPLV+((ARC()&&ARC().bpx)||0):_bpTotal()}
 function bpUse(c){return inCtx(c,function(){return _bpUsed()})}
 bpTotal=function(){if(!hasArch())return _bpTotal();var me=CTX,ot=me==='arch'?'hero':'arch';return bpOwn(me)+bpOwn(ot)-bpUse(ot)};
-function skOwn(c){if(c==='arch'){var a=ARC(),al=archLv();/* 11-27 11:00 선생님: 같은 레벨이면 탱커와 같은 스킬 포인트 (Lv.5부터 1 + 레벨마다 2) · 예전: 합류 5 + Lv.12부터 레벨마다 2 */return(al>=5?1+2*(al-5):0)+(a.skx||0)}return _skTotal()}/* 11-22 01:09: UNBELIEVABLE 포인트는 주인공 쪽에 한 번만 (같이 쓰는 주머니라 두 번 세지 않음) */
+function skOwn(c){if(c==='arch'){var a=ARC(),al=archLv();/* 11-30 선생님: 40개 기준으로 합류한 궁수 — 합류 몫 + 합류 뒤 레벨업 2개씩 + 퀘스트 */if(a.b40!=null)return a.b40+Math.max(0,2*(al-(a.al0||13)))+(a.skx||0);/* 11-27 11:00 선생님: 같은 레벨이면 탱커와 같은 스킬 포인트 (Lv.5부터 1 + 레벨마다 2) · 예전: 합류 5 + Lv.12부터 레벨마다 2 */return(al>=5?1+2*(al-5):0)+(a.skx||0)}return _skTotal()}/* 11-22 01:09: UNBELIEVABLE 포인트는 주인공 쪽에 한 번만 (같이 쓰는 주머니라 두 번 세지 않음) */
 function skUse(c){return inCtx(c,function(){return _skUsed()})}
 skTotal=function(){if(!hasArch())return _skTotal();var me=CTX,ot=me==='arch'?'hero':'arch';return skOwn(me)+skOwn(ot)-skUse(ot)};
+/* 11-30 선생님: 궁수 합류 때 스킬 포인트 — 둘이 합쳐 40개 기준
+   탱커가 가진 포인트(찍은 것 + 남은 것)가 40개보다 적으면 그 차이만큼 궁수에게, 40개 이상이면 궁수 0개 · 탱커는 건드리지 않음
+   포인트는 둘이 한 주머니로 함께 씀 · 합류 때 1번 무료 초기화(쓴 크라운도 돌려줌, 「첫 무료 초기화」 횟수와 상관없음) */
+var SK40=40;
+function arch40(a){var X=_skTotal();a.x40=X;a.b40=Math.max(0,SK40-X);a.al0=a.lv||13;return a.b40}
+function skRefund(c){var back=0;inCtx(c,function(){var s=SKS();var ids=Object.keys(s).filter(function(id){try{return tLv(id)>0&&TT()[id]}catch(e){return false}}),n=0;ids.forEach(function(id){var Lv=tLv(id);if(TT()[id].ult)back+=450;else{n++;back+=n<=3?75:n<=6?150:225}for(var i=1;i<Lv;i++)back+=tUpStar(i)});for(var k in s)delete s[k]});return back}
+function joinReset(){var a=ARC();if(!a||a.rs40)return -1;var back=skRefund('hero')+skRefund('arch');a.rs40=Date.now();a.rs40b=back;X.sv();if(back)try{X.gain(back,'🔄 동료 합류 · 스킬 무료 초기화')}catch(e){}try{X.toast('🔄 스킬을 초기화했어요! 포인트가 주머니로 돌아왔고 크라운 '+back+'개를 돌려받았어요',true)}catch(e){}return back}
+function skPoolTxt(){return hasArch()?'탱커·궁수가 함께 쓰는 주머니':''}
 /* 능력치: 궁수는 체력·방어가 낮고 공격·회피가 높음 */
 var _stats=CH.stats;
 CH.stats=function(){var o=_stats();if(CTX!=='arch')return o;var d={hp:-20,atk:4,agi:5};o.hp+=d.hp;o.hp0+=d.hp;o.atk0+=d.atk;o.atk+=d.atk;o.agi0=+(o.agi0+d.agi).toFixed(1);o.agi=+(o.agi+d.agi).toFixed(1);o.def0=+(o.def0*.7).toFixed(1);o.def=+(o.def0+o.defB).toFixed(1);o.lv=archLv();
@@ -9274,7 +9282,7 @@ skillTree=function(){var m=$('vgsk');if(!m){m=document.createElement('div');m.id
   var h=Object.keys(T2).map(node).join('');
   m.innerHTML='<div class="skwin tw"><div class="sktop"><b>'+(CTX==='arch'?'🏹 '+esc(archName()):'⚔️ '+esc(ST().nm||'주인공'))+' 스킬 트리</b><button type="button" class="skx">✕</button></div>'+
    '<div class="tcls"><span>🎖️ '+C.job+'</span><span>'+C.line+'</span>'+/* 11-28 선생님: 다음 단계 이름은 스포라 숨김 */'</div>'+
-   '<div class="skinfo"><span>✨ 스킬 포인트 <b>'+left+'</b> / '+skTotal()+'</span><span>⭐ '+ST().pt+'</span></div>'+
+   '<div class="skinfo"><span>✨ 스킬 포인트 <b>'+left+'</b> / '+skTotal()+'</span>'+((typeof skPoolTxt==='function'&&skPoolTxt())?'<span style="font-size:.82em;opacity:.85">🤝 '+skPoolTxt()+'</span>':'')+'<span>⭐ '+ST().pt+'</span></div>'+
    '<div class="tscroll"><div class="ttree" style="height:'+(6*RH+10)+'px"><svg viewBox="0 0 400 '+(6*RH+10)+'" preserveAspectRatio="none">'+lines+'</svg>'+h+'</div></div>'+
    '<div class="skfoot"><small>개방: 1줄 1 · 2줄 2 · 3줄 3 · 4줄 4 · 5줄 5 · 필살기 8포인트 (+⭐) · 강화: Lv2 1포인트+⭐45 · Lv3 2포인트+⭐90 · Lv4 3포인트+⭐180 · 개방 ⭐75(1~3번째)·150(4~6번째)·225 · 필살기 ⭐450<br>필살기는 바로 위 두 스킬을 모두 열어야 해요 · 맨 왼쪽 갈래는 특별한 패시브로 끝나요</small><button type="button" class="skreset">↺ 초기화 '+rsTxt('sk')+'</button></div><div class="skdet" hidden></div></div>';
   m.querySelector('.skx').onclick=function(){unlay('vgsk',function(){m.className=''})};
