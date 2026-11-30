@@ -6130,7 +6130,7 @@ function eqShot(){if(!window.THREE||!CH.hero3dShot)return'';var k=JSON.stringify
 function renderEq(){var e=eqWin(),o=CH.stats(),eq=EQ(),w=W(),h='';
  function row(l,v,b,u){return'<div class="eqsr"><span>'+l+'</span><b>'+v+(u||'')+'</b>'+(b?'<em>(+'+b+(u||'')+')</em>':'')+'</div>'}
  h+='<div class="eqwin"><div class="eqtop"><b>'+((CTX==='arch'&&ARC())?'🏹 '+esc(archName()):'⚔️ '+esc(ST().nm||'나'))+' · Lv.'+((CTX==='arch'&&ARC())?archLv():L().lv)+'</b><button type="button" class="eqx">✕</button></div><div class="eqbody"><div class="eqleft">';
- h+='<div class="eqstat">'+hpBar(o)+row('⚔️ 공격력',o.atk,o.atkB)+row('🛡️ 방어력',o.def,o.defB)+row('💨 민첩성',o.agi,o.agiB,'%')+row('🍀 운',o.luk,0,'%')+bpRow()+'<small>민첩성: 공격을 피할 확률 · 운: 크리티컬 확률(3배 데미지 + 상대 1턴 기절) · PERFECT 총 '+(ST().pf||0)+'개 (최대 300개 · 50개씩 운→회피→방어→지능→체력→공격 순서로 반영)</small></div>';
+ h+='<div class="eqstat">'+hpBar(o)+row('⚔️ 공격력',o.atk,o.atkB)+row('🛡️ 방어력',o.def,o.defB)+row('💨 민첩성',o.agi,o.agiB,'%')+row('🍀 운',o.luk,0,'%')+bpRow()+'<small>민첩성: 공격을 피할 확률 · 운: 치명타 확률(치명타 피해 2.5배 · 보스는 1.8배 / 일반 몬스터는 1턴 기절, 보스는 기절하지 않음) · PERFECT 총 '+(ST().pf||0)+'개 (최대 300개 · 50개씩 운→회피→방어→지능→체력→공격 순서로 반영)</small></div>';
  h+='<div class="eqchar"><div class="eqslots">';SLOTS.forEach(function(sl){var id=eq[sl[0]];h+='<div class="eqslot'+(id?' on'+(CH.gearCls?CH.gearCls(id):''):'')+(SEL&&SEL.slot===sl[0]?' sel':'')+(JUST===sl[0]?' just':'')+'" data-slot="'+sl[0]+'">'+(id?CH.itemIcon(id,'',46)+'<small>'+(sl[0]==='wp'&&CH.durOf?'🔧'+CH.durOf(id):sl[1])+'</small>':'<span class="eqph">'+sl[1]+'</span>')+'</div>'});
  var u=eqShot();h+='</div><div class="eqfig">'+(u?'<img src="'+u+'" alt="">':CH.render(ST().ch))+'</div></div></div>';
  h+='<div class="eqright"><div class="eqrt">📦 창고 <small>'+(w.n?((CH.keyCount()+(w.items||[]).length)+' / '+w.n+'칸'):'창고 없음')+'</small></div><div class="eqgrid">';
@@ -8731,12 +8731,14 @@ function openForest(sp,zone){if(zone)zoneSet(zone);else zoneSet(FZ);var Z=ZONES[
  setTimeout(function(){var q=QS();q.zv=q.zv||{};if(!q.zv[FZ]){q.zv[FZ]=Date.now();X.sv();zoneBanner(Z.nm)}},700)}
 function zoneBanner(t){var o=document.createElement('div');o.className='zban';o.innerHTML='<small>새로운 지역</small><b>'+esc(t)+'</b>';document.body.appendChild(o);CH.sfx('enter');setTimeout(function(){o.classList.add('out')},2200);setTimeout(function(){o.remove()},2900)}
 function closeForest(){clearDrops();stopWorld();var m=$('vgf');if(m)m.classList.remove('on');if(FZ!=='1-1'){var Z=ZONES[FZ],back=Z.exits[0];openForest(back.sp,back.to)}else openVillage(false,[33.4,-32.8])}
-function goZone(e){if(CAMP&&CAMP.woke&&FZ==='1-4'&&e&&e.to!=='village'){return}/* 11/20: 여왕거미 둥지(동굴 1-3)는 Lv.13부터 */if(e&&e.to==='c3'&&!QS().boss_qs15){var lv=1;try{lv=window.__chLv.info().lv}catch(_){}if(lv<13){CH.sfx('deny');var tn=Date.now();if(!window.__c3T||tn-window.__c3T>3000){window.__c3T=tn;think('안쪽에서 무시무시한 기운이 흘러나온다… 지금 내 실력으로는 위험해. (여왕거미 둥지는 Lv.13부터 들어갈 수 있어요 · 지금 Lv.'+lv+')')}try{var W=WORLD;if(W&&W.P)W.P.z=Math.max(W.P.z,-17.4)}catch(_){}return}}/* 11-27 선생님: 지하 1-3·1-4는 Lv.18부터 */if(e&&(e.to==='u3'||e.to==='u4')){var lu=1;try{lu=window.__chLv.info().lv}catch(_){}if(lu<18){CH.sfx('deny');var tu=Date.now();if(!window.__u3T||tu-window.__u3T>3000){window.__u3T=tu;think('앞에서 엄청난 기운이 느껴진다… 아직은 무리야. ('+(e.to==='u3'?'1-3 물에 잠긴 신전':'1-4 빛의 제단')+'은 Lv.18부터 들어갈 수 있어요 · 지금 Lv.'+lu+')')}try{var W2=WORLD;if(W2&&W2.P)W2.P.z=Math.max(W2.P.z,-17.4)}catch(_){}return}}if(e.to==='village'){unlay('vgf',closeForest);return}if(!ZONES[e.to]){CH.sfx('deny');X.toast('🚧 '+e.lb+'는 아직 준비 중이에요! (다음 단계에서 열려요)');return}
- clearDrops();stopWorld();var tz=e.to,Z2=ZONES[tz],sp=e.sp||Z2.spawn;
+function goZone(e){if(CAMP&&CAMP.woke&&FZ==='1-4'&&e&&e.to!=='village'){return}/* 11/20: 여왕거미 둥지(동굴 1-3)는 Lv.13부터 */if(e&&e.to==='c3'&&!QS().boss_qs15){var lv=1;try{lv=window.__chLv.info().lv}catch(_){}if(lv<13){CH.sfx('deny');var tn=Date.now();if(!window.__c3T||tn-window.__c3T>3000){window.__c3T=tn;think('안쪽에서 무시무시한 기운이 흘러나온다… 지금 내 실력으로는 위험해. (여왕거미 둥지는 Lv.13부터 들어갈 수 있어요 · 지금 Lv.'+lv+')')}try{var W=WORLD;if(W&&W.P)W.P.z=Math.max(W.P.z,-17.4)}catch(_){}return}}/* 11-27 선생님: 지하 1-3·1-4는 Lv.18부터 */if(e&&(e.to==='u3'||e.to==='u4')){var lu=1;try{lu=window.__chLv.info().lv}catch(_){}if(lu<18){CH.sfx('deny');var tu=Date.now();if(!window.__u3T||tu-window.__u3T>3000){window.__u3T=tu;think('앞에서 엄청난 기운이 느껴진다… 아직은 무리야. (이 앞은 Lv.18부터 들어갈 수 있어요 · 지금 Lv.'+lu+')')/* 11-30 선생님: 아직 안 간 곳 이름은 미리 보이지 않게 */}try{var W2=WORLD;if(W2&&W2.P)W2.P.z=Math.max(W2.P.z,-17.4)}catch(_){}return}}if(e.to==='village'){unlay('vgf',closeForest);return}if(!ZONES[e.to]){CH.sfx('deny');X.toast('🚧 '+e.lb+'는 아직 준비 중이에요! (다음 단계에서 열려요)');return}
+ clearDrops();stopWorld();var tz=e.to,Z2=ZONES[tz],sp=e.sp||Z2.spawn;try{if(/^u[2-5]$/.test(tz)){var qv=QS();qv.uSeen=qv.uSeen||{};if(!qv.uSeen[tz]){qv.uSeen[tz]=1;X.sv()}}}catch(_){}
  var m=$('vgf');if(m)m.classList.remove('on');try{if(LY.some(function(x){return x.n==='vgf'})){LRAW.vgf=function(){};layerClose('vgf')}}catch(_){}setTimeout(function(){openForest(sp,tz)},60)}
+/* 11-30 선생님: 지하의 아직 안 가 본 곳은 표지판·버튼에 번호만 (예: ⬇️ 지하 1-3) — 들어가 본 뒤에 이름이 보임 */
+function exLb(e){try{var q9=QS();if(/^u[2-5]$/.test(e.to)&&!((q9.uSeen||{})[e.to])&&!q9.u5done&&!(e.to==='u3'&&q9.boss_gm19)&&!(e.to==='u4'&&q9.boss_gb20)){return '⬇️ 지하 '+e.to.replace('u','1-')}}catch(_){}return e.lb}
 function exitGate(A,e){var T=A.T;[-1,1].forEach(function(s){var p=A.add(new T.Mesh(new T.CylinderGeometry(.16,.2,2.4,8),A.std(0x6a4a2e)));p.position.set(e.x+s*1.6,1.2,e.z)});
- var sg=A.textSprite(T,e.lb+(ZONES[e.to]||e.to==='village'?' 가기':' (준비 중)'),'rgba(40,60,30,.92)','#f4ffe0',.85);sg.position.set(e.x,2.9,e.z);A.sc.add(sg);
- A.trigger(e.x,e.z,2.3,'➡️ '+e.lb+'(으)로 가기',function(){goZone(e)},false)}
+ var sg=A.textSprite(T,exLb(e)+(ZONES[e.to]||e.to==='village'?' 가기':' (준비 중)'),'rgba(40,60,30,.92)','#f4ffe0',.85);sg.position.set(e.x,2.9,e.z);A.sc.add(sg);
+ A.trigger(e.x,e.z,2.3,'➡️ '+exLb(e)+'(으)로 가기',function(){goZone(e)},false)}
 function zoneExtra(A){var Z=ZONES[FZ];Z.exits.forEach(function(e,i){if(FZ==='1-1'&&i===0)return;exitGate(A,e)});traps(A)}
 /* ---- 숲 1-2 · 들개 언덕 ---- */
 function buildF12(A){var T=A.T,r=A.rnd,Z=ZONES['1-2'],P=Z.path;Z.ponds.forEach(function(p){A.COL.push([p[0],p[1],p[2]-.2])});
@@ -8911,7 +8913,7 @@ function buildF14(A){var T=A.T,r=A.rnd,Z=ZONES['1-4'],P=Z.path;A.noMon=calmCamp(
  traps(A);forestDrops(A);forestMons(A)}
 function campGate(){if(calmCamp()){CH.sfx('door');enterCamp(false);return}
  if(nightCamp()){X.ask('🌙 늑대들이 모두 잠들어 있습니다','몰래 들어가 보시겠습니까? 들킴 게이지가 가득 차면 늑대들이 깨어나 전투가 시작돼요. (잠든 늑대 근처에서는 천천히!)','몰래 들어가기','돌아가기',function(){enterCamp(true)})}
- else X.ask('☀️ 늑대들이 활동 중입니다','전투가 시작됩니다. 들어가시겠습니까? (다이어 울프 Lv.16 + 늑대 16마리) 우두머리 곁의 늑대들은 더 사나워요: 공격 +20%에 +5 더 · 방어 +10%. 6턴마다 무리 늑대 3마리를 불러요. 보스는 스킬·필살기 피해를 15% 덜 받아요. ⭐ 권장: Lv.15 이상 · 회복약은 6개까지만 쓸 수 있어요','들어가기','돌아가기',function(){bossFight(false)})}
+ else X.ask('☀️ 늑대들이 활동 중입니다','전투가 시작됩니다. 들어가시겠습니까? (다이어 울프 Lv.16 + 늑대 16마리) 우두머리 곁의 늑대들은 더 사나워요: 공격 +20%에 +5 더 · 방어 +10%. 6턴마다 무리 늑대 2마리를 불러요. 보스는 스킬·필살기 피해를 15% 덜 받아요. ⭐ 권장: Lv.15 이상 · 회복약은 6개까지만 쓸 수 있어요','들어가기','돌아가기',function(){bossFight(false)})}
 function enterCamp(sneak){if(!WORLD)return;WORLD.P.x=0;WORLD.P.z=-11.6;CAMP.inside=true;CAMP.noise=0;CAMP.sneak=sneak;stealthUI();if(sneak){CH.sfx('creep');think('쉿… 조용히, 아주 조용히 가야 해…',300)}}
 function stealthUI(){var m=$('vgf');if(!m)return;var e=m.querySelector('.zstl');if(!(CAMP&&CAMP.inside&&CAMP.sneak&&!calmCamp())){if(e)e.remove();return}if(!e){e=document.createElement('div');e.className='zstl';e.innerHTML='<b>🤫 들킴 게이지</b><i><s></s></i>';m.appendChild(e)}e.querySelector('s').style.width=Math.min(100,CAMP.noise).toFixed(0)+'%';e.classList.toggle('hot',CAMP.noise>65)}
 var LP=null;
@@ -10383,7 +10385,7 @@ var BNOTE=['<b>[소문]</b> 잠꾸러기 상점 주인이 요즘 숲 몬스터�
  '<b>[촌장 당부]</b> 강화는 욕심내면 탈이 납니다. 정령이 고개를 저을 땐 물약의 힘을 빌려 보세요.',
  '<b>[소문]</b> 목수 아저씨네 집 뒤쪽 숲이 수상하다. 뭔가 반짝였다는 사람이 있다.'];
 function boardNote(){var d=1;try{d=dayN()}catch(e){}return BNOTE[(d*5+2)%BNOTE.length]}
-function wIdx(){var s=t5stg();return s<=1?0:s<=3?1:2}
+function wIdx(){var s=t5stg();/* 11-30 선생님: 순례자는 잔치 직전(벽보에 날짜가 붙은 뒤)부터. 그 전까지는 악사 */var fd=null;try{fd=feastD()}catch(e){}return s<=1?0:(s>=4&&fd!=null)?2:1}
 function wName(o){return typeof o==='function'?o():o}
 var _bvT5=buildVillage;buildVillage=function(A){_bvT5(A);try{var T=A.T,q=QS();
  /* 벽보 */
@@ -10472,7 +10474,7 @@ setTimeout(function(){try{var s=ST();if(s.skr18)return;s.skr18=Date.now();if(L()
 /* 11-26 선생님: 스탯·스킬 초기화 비용 — 1번째 100 · 2번째 300 · 3번째 600 · 4번째부터 800 고정 (스탯·스킬 따로, 캐릭터마다 따로 셈) */
 var RSCOST=[0,100,300,600,800];/* 11-29 17:00 선생님: 첫 초기화는 무료 1번, 그다음부터 100·300·600·800 */
 function rsTxt(t){var c=rsCost(t);return c?'⭐'+c:'무료(첫 1번)'}
-function rsKey(t){return t+'_'+((typeof CTX!=='undefined'&&CTX==='arch')?'arch':'hero')}
+function rsKey(t){/* 11-30 선생님: 스킬·스탯 첫 초기화 무료는 앞으로 나오는 모든 캐릭터도 똑같이 — 캐릭터마다 따로 셈 (탱커 hero·궁수 arch는 예전과 같은 칸) */var c=(typeof CTX!=='undefined'&&CTX)?String(CTX):'hero';return t+'_'+c}
 function rsCost(t){var n=0;try{n=((QS().rsc||{})[rsKey(t)])||0}catch(e){}return RSCOST[Math.min(n,RSCOST.length-1)]}
 function rsDone(t){try{var q=QS();q.rsc=q.rsc||{};var k=rsKey(t);q.rsc[k]=(q.rsc[k]||0)+1}catch(e){}}
 
@@ -11002,7 +11004,7 @@ var TTALK=[
  {k:'n2',ok:function(q){return q.nt1&&!(T2().nt>=2)},L:function(dn,me){return[{n:dn,t:'루비 말이다. 대장간 애.'},{n:dn,t:'걔 아버지가 내 활을 고쳐 줬어. 이 마을에서 내가 어디서 왔는지 아는 건 그 친구 하나였지. 묻지도 않았는데 알아보더라. …3년 전 그 밤에도 같이 있었지. 재료를 찾으러 다 같이 숲에 들어갔거든. 다들 내려가자는데 혼자 「소리가 이상하다」면서 더 들어가더라.'},{n:dn,t:'말렸어야 했는데. 나도 무서워서 그냥 내려왔어. 그 뒤로 대장간 앞을 지날 때마다 고개를 못 들어.'},{n:dn,t:'그래서 이번엔 덕배 놈들을 뭐라 못 하겠더라고. 나도 한 번 뛴 놈이라.'},{n:me,t:'루비 누나는… 알아요? 그날 아저씨도 거기 있었던 거.'},{n:dn,t:'알지. 알면서 내 활은 한 번도 돈 받고 고친 적이 없어. 그게 더 아프다.'},{n:'',t:'(아저씨는 식은 찻잔을 한참 만지작거리다가 일어섰다)'}]}},
  {k:'n3',ok:function(q){return q.nt1&&!(T2().nt>=3)},L:function(dn,me){return[{n:dn,t:'근데 넌 어쩌다 이 마을에 온 거냐. 여행자라며, 어디서 왔는데?'},{n:me,t:'…………'},{n:me,t:'사실 모르겠어요. 눈 떠 보니까 마을 입구에 누워 있었어요. 이름 말고는 아무것도 기억이 안 나요.'},{n:dn,t:'…뭐?'},{n:dn,t:'(한참 말이 없다가) 그래서 너, 밤마다 그렇게 하늘만 쳐다봤구나.'},{n:dn,t:'됐다. 기억 안 나도 넌 너야. 남의 집 아빠 구하겠다고 동굴까지 기어 들어온 놈. 그거면 충분하지.'},{n:dn,t:'찾는 거 있으면 말해. 이번엔 내가 같이 가 줄게.'},{n:'',t:'(아저씨가 창밖을 봤다. 닫힌 창문 틈으로 바람 한 줄기가 들어와 내 머리카락을 쓸고 지나갔다)'},{n:dn,t:'…바깥은 말이다. 너무 넓고 시끄러워. 차라리 기억이 없는 게 나을 때도 있어.'},{n:me,t:'아저씨는 바깥을 알아요?'},{n:dn,t:'(대답 대신 찻잔을 내려놓는다) 늦었다. 내일 일찍 나가자.'}]}},
  {k:'fire',ok:function(q){return q.nt1&&!T5().fire},L:function(dn,me){return[{n:'',t:'(벽난로 불이 타닥거린다. 아저씨는 일부러 벽난로를 등지고 앉았다)'},{n:me,t:'불 쪽으로 앉으세요. 밤바람이 찬데.'},{n:dn,t:'난 불을 오래 못 봐. 불 속에서 못 꺼내 온 녀석이 하나 있거든.'},{n:me,t:'…친구분이요?'},{n:dn,t:'가장 아끼던 놈. 같이 자라고, 같이 싸우고. 그날 그 녀석 이름을 몇 번이나 불렀는지 몰라. 대답 대신 불이 무너지는 소리만 났지.'},{n:dn,t:'그 뒤로 싸우는 게 싫어졌어. 아니, 싸우는 내가 싫어졌다는 게 맞겠다.'},{n:me,t:'(아저씨가 이렇게 오래 자기 얘기를 하는 건 처음이다)'},{n:dn,t:'…됐다. 불 얘기는 여기까지. 내일 또 숲에 가야지.'}]}},
- {k:'dw',ok:function(q){return q.nt1&&q.boss_dw&&!T5().dwT},L:function(dn,me){return[{n:dn,t:'다이어 울프 같은 놈이 이런 데 있을 리가 없어. 그건 아주 오래된 짐승이야. 누가 몰아오지 않고서야.'},{n:me,t:'여왕거미도 그랬어요. 이 숲 짐승 같지가 않았어요.'},{n:dn,t:'…나도 여기 온 건 소문 하나 때문이었지. 싸우지 않는 나라가 있다더라, 하는. 누가 한 말인지는 끝내 모르겠고.'},{n:me,t:'(소문… 방물장수도, 악사도 소문 얘기를 했었다. 그리고 다들 「재미있다」고 웃었지)'},{n:dn,t:'세상엔 가끔 그런 게 있어. 누가 시작했는지 모르는 이야기가 사람을 움직이는 거. …그게 제일 무섭다.'}]}}];
+ {k:'dw',ok:function(q){return q.nt1&&q.boss_dw&&!T5().dwT},L:function(dn,me){return[{n:dn,t:'다이어 울프 같은 놈이 이런 데 있을 리가 없어. 그건 아주 오래된 짐승이야. 누가 몰아오지 않고서야.'},{n:me,t:'여왕거미도 그랬어요. 이 숲 짐승 같지가 않았어요.'},{n:dn,t:'…나도 여기 온 건 소문 하나 때문이었지. 싸우지 않는 나라가 있다더라, 하는. 누가 한 말인지는 끝내 모르겠고.'},{n:me,t:'(소문… 방물장수도, 악사도 소문 얘기를 했었다. 그리고 다들 똑같은 얼굴로 웃었지)'},{n:dn,t:'세상엔 가끔 그런 게 있어. 누가 시작했는지 모르는 이야기가 사람을 움직이는 거. …그게 제일 무섭다.'}]}}];
 function runTable(lines,end){var dn=esc(archName());var q=QS();if(q.walkA){q.walkA=false;X.sv();try{WORLD.swapHero()}catch(e){}}
  seatHero(SEATS[0]);var ar=seatArcher(SEATS[2]);
  dlg(lines(dn,NMX()),null,function(){end(ar,dn)})}
