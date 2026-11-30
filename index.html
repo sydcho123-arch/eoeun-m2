@@ -4,7 +4,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>중2반 수업 필기장</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-
+<title>중2반 수업 필기장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -9077,6 +9076,8 @@ var SK40=40;
 function arch40(a){var X=_skTotal();a.x40=X;a.b40=Math.max(0,SK40-X);a.al0=a.lv||13;return a.b40}
 function skRefund(c){var back=0;inCtx(c,function(){var s=SKS();var ids=Object.keys(s).filter(function(id){try{return tLv(id)>0&&TT()[id]}catch(e){return false}}),n=0;ids.forEach(function(id){var Lv=tLv(id);if(TT()[id].ult)back+=450;else{n++;back+=n<=3?75:n<=6?150:225}for(var i=1;i<Lv;i++)back+=tUpStar(i)});for(var k in s)delete s[k]});return back}
 function joinReset(){var a=ARC();if(!a||a.rs40)return -1;var back=skRefund('hero')+skRefund('arch');a.rs40=Date.now();a.rs40b=back;X.sv();if(back)try{X.gain(back,'🔄 동료 합류 · 스킬 무료 초기화')}catch(e){}try{X.toast('🔄 스킬을 초기화했어요! 포인트가 주머니로 돌아왔고 크라운 '+back+'개를 돌려받았어요',true)}catch(e){}return back}
+/* 11-30 23:51 선생님: 중2반 「너 인정」 학생 — 탱커 스킬 무료 초기화 1번 (쓴 크라운 돌려줌, 「첫 무료 초기화」 횟수와 상관없음) */
+(function(){var n=0;function go(){n++;try{if(typeof ST!=='function'||typeof QS!=='function'){if(n<60)setTimeout(go,1000);return}var s=ST();if(String(s.nm||'').trim()!=='너 인정')return;var q=QS();if(q.rsT1130)return;var back=skRefund('hero');q.rsT1130=Date.now();q.rsT1130b=back;X.sv();if(back)try{X.gain(back,'🔄 선생님 선물 · 탱커 스킬 무료 초기화')}catch(e){}setTimeout(function(){try{X.toast('🎁 선생님 선물! 탱커 스킬을 무료로 초기화했어요 · 포인트가 돌아왔고 크라운 '+back+'개를 돌려받았어요',true)}catch(e){}},1500)}catch(e){if(n<60)setTimeout(go,1000)}}setTimeout(go,4000)})();
 function skPoolTxt(){return hasArch()?'탱커·궁수가 함께 쓰는 주머니':''}
 /* 능력치: 궁수는 체력·방어가 낮고 공격·회피가 높음 */
 var _stats=CH.stats;
