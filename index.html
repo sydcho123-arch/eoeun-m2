@@ -9294,7 +9294,7 @@ skillTree=function(){var m=$('vgsk');if(!m){m=document.createElement('div');m.id
   var h=Object.keys(T2).map(node).join('');
   m.innerHTML='<div class="skwin tw"><div class="sktop"><b>'+(CTX==='arch'?'🏹 '+esc(archName()):'⚔️ '+esc(ST().nm||'주인공'))+' 스킬 트리</b><button type="button" class="skx">✕</button></div>'+
    '<div class="tcls"><span>🎖️ '+C.job+'</span><span>'+C.line+'</span>'+/* 11-28 선생님: 다음 단계 이름은 스포라 숨김 */'</div>'+
-   '<div class="skinfo"><span>✨ 스킬 포인트 <b>'+left+'</b> / '+(typeof skPoolAll==='function'?skPoolAll():skTotal())+'</span>'+((typeof skPoolTxt==='function'&&skPoolTxt())?'<span style="font-size:.94em">🤝 '+skPoolTxt()+'</span>':'')+'<span>⭐ '+ST().pt+'</span></div>'+
+   '<div class="skinfo"><span>✨ 스킬 포인트 <b>'+left+'</b> / '+(typeof skPoolAll==='function'?skPoolAll():skTotal())+'</span>'+((typeof skPoolTxt==='function'&&skPoolTxt())?'<span style="font-size:.82em;opacity:.85">🤝 '+skPoolTxt()+'</span>':'')+'<span>⭐ '+ST().pt+'</span></div>'+
    '<div class="tscroll"><div class="ttree" style="height:'+(6*RH+10)+'px"><svg viewBox="0 0 400 '+(6*RH+10)+'" preserveAspectRatio="none">'+lines+'</svg>'+h+'</div></div>'+
    '<div class="skfoot"><small>개방: 1줄 1 · 2줄 2 · 3줄 3 · 4줄 4 · 5줄 5 · 필살기 8포인트 (+⭐) · 강화: Lv2 1포인트+⭐45 · Lv3 2포인트+⭐90 · Lv4 3포인트+⭐180 · 개방 ⭐75(1~3번째)·150(4~6번째)·225 · 필살기 ⭐450<br>필살기는 바로 위 두 스킬을 모두 열어야 해요 · 맨 왼쪽 갈래는 특별한 패시브로 끝나요</small><button type="button" class="skreset">↺ 초기화 '+rsTxt('sk')+'</button></div><div class="skdet" hidden></div></div>';
   m.querySelector('.skx').onclick=function(){unlay('vgsk',function(){m.className=''})};
