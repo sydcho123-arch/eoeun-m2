@@ -4145,10 +4145,10 @@ window.addEventListener('pagehide',sv);
 
 /* 퀴즈 */
 var PQ=[0,10,15,20],LV={again:0,good:1,better:2,perfect:3,unb:3};
-window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70],ZG=/^zg-/.test(id||''),PQG=[0,20,30,45];/* 12-01 선생님: 문법별 종합테스트(zg-) 크라운 20·30·45 · UNBELIEVABLE 250·스킬 포인트 +1(처음 한 번)·행동력 +7·게이지 45% *//* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
- if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT)}catch(e){}}
+window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70],ZG=/^zg-/.test(id||''),PQG=[0,20,30,40];/* 12-01 선생님: 문법별 종합테스트(zg-) 크라운 20·30·40 · UNBELIEVABLE 170·스킬 포인트 +1(처음 한 번)·행동력 +6·게이지 30% (17:23 낮춤) · 게이지 GOOD 3·BETTER 4·PERFECT 5% *//* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
+ if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT,ZG)}catch(e){}}
  if(cur===3&&nw===3){var pc=ST.pc||(ST.pc={});if((pc[id]||1)<2){pc[id]=2;sv();try{LVH.add&&LVH.add(5,'퀴즈 PERFECT 2번째')}catch(e){}}}
- if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}gain(ZT?500:ZG?250:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(60,'UNBELIEVABLE');else if(ZG)LVH.add(45,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
+ if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}gain(ZT?500:ZG?170:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(60,'UNBELIEVABLE');else if(ZG)LVH.add(30,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
  try{LVH.check&&LVH.check()}catch(e){}}catch(e){}};
 
 /* ---------- 시작 ---------- */
@@ -4185,7 +4185,7 @@ var PCT=[0,5,8,10];
 /* ---------- 누적 ---------- */
 LVH.time=function(dt,nb){var l=L();l.tot.app+=dt;if(nb)l.tot.nb+=dt};
 LVH.shorts=function(){L().tot.sv++;check()};
-LVH.quiz=function(cur,nw){LVH.add(PCT[nw]-PCT[cur],'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])};
+LVH.quiz=function(cur,nw,zg){var P=zg?[0,3,4,5]:PCT;LVH.add(P[nw]-P[cur],'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])};
 
 /* ---------- 게이지 ---------- */
 function lockedNext(l){var n=l.lv+1;return n%10===0&&n<=90&&!l.un[n]}
@@ -4357,8 +4357,8 @@ function bigWin(o){var old=document.getElementById('chKeyWin');if(old)old.remove
 function keyWin(){bigWin({icon:KEYSVG.replace('width="44" height="44"','width="132" height="132"').replace('id="chkg"','id="chkg2"').replace('url(#chkg)','url(#chkg2)'),title:'열쇠를 획득하였습니다!',sub:'Lv.10 해금 열쇠를 찾았어요 🎂<br>레벨 창에서 <b>⭐ 100개</b>와 함께 자물쇠를 열어보세요'})}
 var CROWN='<svg viewBox="0 0 80 64" width="140" height="112"><defs><linearGradient id="chcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#ffcf3a"/><stop offset="1" stop-color="#c98a10"/></linearGradient></defs><path d="M8 52 L4 18 L22 32 L40 8 L58 32 L76 18 L72 52 Z" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="52" width="64" height="8" rx="3" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3"/><circle cx="40" cy="42" r="5" fill="#ff4d6d" stroke="#8a5a0a" stroke-width="2"/><circle cx="22" cy="44" r="3.5" fill="#4ecdc4" stroke="#8a5a0a" stroke-width="2"/><circle cx="58" cy="44" r="3.5" fill="#54a0ff" stroke="#8a5a0a" stroke-width="2"/><circle cx="4" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="40" cy="8" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="76" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/></svg>';
 LVH.unbWin=function(title,i0,zt){var l=L(),up=i0&&l.lv>i0.lv,locked=l.g>=100&&lockedNext(l);
- var lines=['⭐ 별 '+(zt==='zg'?250:zt?500:100)+'개를 얻었습니다!'];
- if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +'+(zt==='zg'?45:zt?60:30)+'%');
+ var lines=['⭐ 별 '+(zt==='zg'?170:zt?500:100)+'개를 얻었습니다!'];
+ if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +'+(zt==='zg'?30:zt?60:30)+'%');
  bigWin({icon:CROWN,title:'UNBELIEVABLE!',lines:lines,sub:(title?esc(title)+'<br>':'')+'PERFECT를 5번 달성했어요 👑'})};
 var hunting=false;
 window.__chHunt=function(cell){if(hunting||!window.__chHuntOn())return;hunting=true;var l=L();
@@ -11300,7 +11300,7 @@ CH.lootPick=function(rest,cb){var fs=CH.freeSlots(),sel=[],box=document.createEl
 
 /* ===== #4 마을 의뢰 게시판 새 규칙 (2026-11-20 선생님)
    · 하루에 의뢰 4개 · 수락 → 진행 → 촌장님께 보고(완료) · 안 받기 → 그 칸은 빈칸 · 다음 날 새 의뢰 4개
-   · 주민등록증 만든 날 = 1일차 · 2/4/6/8/10일차에는 4개 중 1개가 강화의 약병 의뢰 (15/20/30/50/15%) · 10일차 뒤로는 없음
+   · 주민등록증 만든 날 = 1일차 · 2/4/6/8/10일차에는 4개 중 1개가 강화의 약병 의뢰 (15/20/30/50/15%) · 12-01: 놓친 것은 다음 날로 넘어옴(하루 1개, 총 5개까지)
    · 받은 의뢰는 모험 수첩 맨 아래 「마을 의뢰」에 진행 중 / 완료로 표시
    · 주민등록증 → 마을 의뢰 6개 완료 → 집 짓기 허가서
    · (숨김) 마을 의뢰 12개 완료 → 촌장님이 마을 사람들 선물로 프로틴 1병 ===== */
@@ -11316,9 +11316,15 @@ function vqGivePool(){var q=QS(),seen=q.dex||{},o={};Object.keys(seen).forEach(f
 function vqMake(d){var r=vqRnd(d*7919+13),kp=vqKillPool(),gp=vqGivePool(),L=[],used={};
  for(var i=0;i<4;i++){var tries=0,e=null;while(tries++<20){if(r()<.55){var j=kp[Math.floor(r()*kp.length)];if(used['k'+j[0]])continue;used['k'+j[0]]=1;e={t:'k',k:j[0],n:j[1]+(r()<.4?1:0),who:VQK[Math.floor(r()*VQK.length)]}}else{var id=gp[Math.floor(r()*gp.length)];if(used['g'+id])continue;used['g'+id]=1;var tr=CH.ITEMDB[id].tier||1;e={t:'g',id:id,n:Math.max(2,6-tr)+Math.floor(r()*2),who:VQG[Math.floor(r()*VQG.length)]}}break}
   if(!e)e={t:'k',k:kp[0][0],n:3,who:VQK[0]};e.u=d+'-'+i;e.st=0;L.push(e)}
- var rel=vqRel(),pc=VQPOT[rel];if(pc){L[0].pot='enh'+pc;L[0].who='주술사 할머니'}
- return{d:d,rel:rel,l:L}}
-function vqToday(){var q=vqS(),d=dayN();if(!q.vq||q.vq.d!==d){q.vq=vqMake(d);X.sv()}return q.vq}
+ vqPotInj(L);
+ return{d:d,rel:vqRel(),l:L,v2:1}}
+/* 12-01 선생님: 못 받은 강화의 물약 의뢰는 다음 날로 넘어옴 — 하루에 1개만, 순서대로(15→20→30→50→15), 5개 다 받으면 끝 */
+var VQPL=[[2,15],[4,20],[6,30],[8,50],[10,15]];
+function vqPS(){var q=vqS();if(!q.vqPS){var ps={},c={};(q.vqLog||[]).forEach(function(l){if(l.ps)ps[l.ps]=1;else if(l.pot)c[l.pot]=(c[l.pot]||0)+1});VQPL.forEach(function(x){var k='enh'+x[1];if(!ps[x[0]]&&c[k]>0){ps[x[0]]=1;c[k]--}});q.vqPS=ps;X.sv()}return q.vqPS}
+function vqSlot(e,skip){if(!e||!e.pot)return 0;if(e.ps)return e.ps;var ps=vqPS(),r=0;VQPL.some(function(x){if('enh'+x[1]===e.pot&&!ps[x[0]]&&!(skip&&skip[x[0]])){r=x[0];return true}});return r}
+function vqPotNext(){var q=vqS(),ps=vqPS(),rel=vqRel(),busy={},r=null;q.vqA.forEach(function(a){var sl=vqSlot(a,busy);if(sl)busy[sl]=1});VQPL.some(function(x){if(x[0]<=rel&&!ps[x[0]]&&!busy[x[0]]){r=x;return true}});return r}
+function vqPotInj(L){if(!L||!L[0])return;var e=L[0];if(e.st)return;delete e.pot;delete e.ps;var x=vqPotNext();if(x){e.pot='enh'+x[1];e.ps=x[0];e.who='주술사 할머니'}}
+function vqToday(){var q=vqS(),d=dayN();if(!q.vq||q.vq.d!==d){q.vq=vqMake(d);X.sv()}else if(!q.vq.v2){q.vq.l.forEach(function(e,i){if(i&&e.pot&&!e.st){delete e.pot}});if(!q.vq.l.some(function(e){return e.pot&&e.st>0}))vqPotInj(q.vq.l);q.vq.v2=1;X.sv()}return q.vq}
 function vqTitle(e){if(e.t==='k'){var m=MON[e.k]||{};return(m.nm||'몬스터')+' '+e.n+'마리 물리치기'}var d=CH.ITEMDB[e.id]||{};return(d.nm||'재료')+' '+e.n+'개 가져다주기'}
 function vqProg(e){var q=QS();if(e.t==='k')return Math.max(0,Math.min(e.n,((q.dex||{})[e.k]||0)-(e.s||0)));return Math.min(e.n,CH.itemCount(e.id))}
 function vqOk(e){return vqProg(e)>=e.n}
@@ -11350,7 +11356,7 @@ function vqReport(back){var q=vqS(),done=vqDone();if(!done.length){back&&back();
  if(pot)pages.push({n:'촌장님',t:'그리고 이건 주술사 할머니가 맡겨 둔 걸세. <b>'+(CH.ITEMDB[pot.pot]||{}).nm+'</b>… 장비를 강화할 때 쓰면 정령이 더 잘 도와준다더군.'});
  pages.push({n:'촌장님',t:'자, 약속한 보상일세. 받아 두게.'});
  dlg(pages,null,function(){var gave=vqDone();if(!gave.length)return;
-  if(!sGive(rw,function(){gave.forEach(function(e){if(e.t==='g')CH.takeItem(e.id,e.n)});var before=q.vqN;gave.forEach(function(e){var i=q.vqA.indexOf(e);if(i>=0)q.vqA.splice(i,1);q.vqLog.unshift({u:e.u,tt:vqTitle(e),d:dayN(),pot:e.pot||''});q.vqN++});if(q.vqLog.length>30)q.vqLog.length=30;X.sv();CH.sfx('quest');
+  if(!sGive(rw,function(){gave.forEach(function(e){if(e.t==='g')CH.takeItem(e.id,e.n)});var before=q.vqN;gave.forEach(function(e){var sl=vqSlot(e);if(sl)vqPS()[sl]=1;var i=q.vqA.indexOf(e);if(i>=0)q.vqA.splice(i,1);q.vqLog.unshift({u:e.u,tt:vqTitle(e),d:dayN(),pot:e.pot||'',ps:sl||0});q.vqN++});if(q.vqLog.length>30)q.vqLog.length=30;X.sv();CH.sfx('quest');
    var after=[];if(before<VQNEED&&q.vqN>=VQNEED&&!q.permit&&!q.home)after.push({n:'촌장님',t:'이제 자네도 어엿한 우리 마을 사람이야. 마을 일을 <b>'+VQNEED+'가지</b>나 도와줬으니 말일세. <b>집 짓기 허가서</b>를 받을 자격이 충분하네. 원하면 언제든 말하게!'});
    if(!q.vqGift&&q.vqN>=VQGIFT)after.push({n:'촌장님',t:'아, 잠깐! 가지 말게. 자네가 마을 의뢰를 <b>'+VQGIFT+'개</b>나 해 주었다는 소문이 쫙 퍼졌네.'},{n:'촌장님',t:'마을 사람들이 감사의 표시로 돈을 조금씩 모아 선물을 마련했다네. 자, <b>🥤 프로틴</b> 한 병! 우리 모두의 마음일세.'});
    if(after.length)setTimeout(function(){dlg(after,null,function(){if(!q.vqGift&&q.vqN>=VQGIFT){if(CH.canAdd('protein',1)){CH.addItem('protein',1);q.vqGift=Date.now();X.sv();CH.sfx('chest');try{CH.gainFx({small:true,head:'🎁 마을 사람들의 선물',icon:CH.itemIcon('protein','🥤',72),title:'프로틴',sub:'마을 의뢰 '+VQGIFT+'개를 해냈어요'})}catch(e){}}else X.toast('📦 창고가 가득해서 선물을 못 받았어요. 비우고 촌장님께 다시 가 보세요')}})},400)}))return})}
@@ -14488,9 +14494,9 @@ function apNo(k,boss){CH.sfx('close');try{dlg([{n:'⚡ 행동력 부족',t:(boss
   if(why==='출석')apGain(2,'출석');
   else if(why==='앱 이용'||why==='필기장 보기'){if(a.tm<3){a.tm++;apGain(1,why==='앱 이용'?'앱 15분':'필기장 15분')}}
   else if(why==='숏츠'){a.sc++;if(a.sc%2===0&&a.sh<4){a.sh++;apGain(1,'쇼츠 2편')}else X.sv()}
-  else if(why==='UNBELIEVABLE')apGain(window.__ztU==='zg'?7:window.__ztU?10:5,'UNBELIEVABLE 👑');
+  else if(why==='UNBELIEVABLE')apGain(window.__ztU==='zg'?6:window.__ztU?10:5,'UNBELIEVABLE 👑');
  }catch(e){}};
- var _q=LVH.quiz;if(_q)LVH.quiz=function(cur,nw,zt){_q(cur,nw);try{var g=0;for(var z=(cur|0)+1;z<=(nw|0);z++)g+=(z===1?3:(z===3&&zt)?2:1);if(g>0)apGain(g,'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])}catch(e){}}})();
+ var _q=LVH.quiz;if(_q)LVH.quiz=function(cur,nw,zt,zg){_q(cur,nw,zg);try{var g=0;for(var z=(cur|0)+1;z<=(nw|0);z++)g+=(z===1?3:(z===3&&zt)?2:1);if(g>0)apGain(g,'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])}catch(e){}}})();
 /* 전투에 쓰기 */
 var _encAP=encounter;encounter=function(m){if(BT)return;if(apN()<1){try{FGRACE=performance.now()+5000}catch(e){}apKickStart();return}return _encAP(m)};
 var _startAP=startBattle;startBattle=function(opt){var k=opt&&opt.boss?APBOSS:1;if(!apUse(k)){BT=null;apNo(k,!!(opt&&opt.boss));try{FGRACE=performance.now()+5000}catch(e){}return}
