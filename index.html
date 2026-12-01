@@ -2491,6 +2491,7 @@ function burst(cx,cy){for(var i=0;i<46;i++){var a=Math.random()*6.283,s=2+Math.r
 function step(){var el=Date.now()-t0;if(el>4200){fxStop();return}if(nb<7&&el>nb*450){burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.4));nb++}x.clearRect(0,0,W,H);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.vx*=.985;p.l--;x.globalAlpha=Math.max(0,Math.min(1,p.l/60));x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()});x.globalAlpha=1;fxr=requestAnimationFrame(step)}step()}
 function lab(el,S){var ss=window.__rvSess?window.__rvSess(S.link.split("|")[0]):"";el.style.display="flex";el.style.alignItems="center";el.style.gap="8px";var t=document.createElement("span");t.textContent=fmtD(S.link)+" · "+S.title;t.style.cssText="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";el.appendChild(t);if(ss){var g=document.createElement("span");g.textContent=ss;g.style.cssText="flex:none;font-size:12px;font-weight:700;line-height:1.5;color:var(--accent);background:var(--soft);border-radius:999px;padding:0 8px;white-space:nowrap";el.appendChild(g)}}
 /* ===== 2026-11-24 선생님: 📝 종합테스트 — 블록(1~8회차)이 끝나면 그 블록 문제 풀기 세트에서 4지선다 50 · 5지선다 50 · 서술형 50 문제은행을 자동으로 만들고, 한 번에 4지 10 · 5지 10 · 서술형 5 = 25문제를 랜덤 출제 ===== */
+window.ZGCFG=[{"id":"zg-to","title":"to부정사 종합테스트","sets":["m2-1022-2","m2-1112-8","m2-1117-10"],"open":1},{"id":"zg-con","title":"접속사 · 절 종합테스트","sets":["m2-1103-5","m2-1105-0"],"open":1},{"id":"zg-pn","title":"대명사(P.n) · One of 종합테스트","sets":["m2-1112-9","m2-1117-11","m2-1119-13"],"open":1},{"id":"zg-pp","title":"현재완료 종합테스트","sets":["m2-1124-14","m2-1124-15","m2-1126-16","m2-1126-17"],"open":1}];
 var ZT=null;
 function ztHash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function ztRng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
@@ -2508,6 +2509,13 @@ function ztBuild(){if(ZT)return ZT;ZT=[];try{var B=ztBlocks();if(!B.length)retur
    T.cnt=cnt;var nk=[];src.forEach(function(S){var g=window.__rvGroup?window.__rvGroup(S.link):"";if(g&&nk.indexOf(g)<0)nk.push(g)});T.kinds=nk;
    T.sub="1~8회차 · 문법 "+(nk.length||src.length)+"종류 · 4지선다 10 · 5지선다 10 · 서술형 5";
    if(!(cnt["4"]&&cnt["5"]&&cnt["w"]))T.items=[]}
+  ZT.push(T)});
+ /* 2026-12-01 선생님: 📝 문법별 종합테스트 — 선생님이 묶은 세트(2~4회분)로 만들고, 선생님이 요청할 때 open:1 로 열림. 문제은행·출제·등급은 블록 종합테스트와 같음 */
+ (window.ZGCFG||[]).forEach(function(c){var src=SETS.filter(function(S){return c.sets.indexOf(S.id)>=0});var T={id:c.id,zt:1,zg:1,title:c.title,done:!!c.open,seq:0,nsets:src.length,items:[]};
+  if(c.open&&src.length){var rnd=ztRng(ztHash(c.id+"|"+src.map(function(S){return S.id}).join(",")));var cnt={"4":0,"5":0,"w":0},seen={};
+   ["4","5","w"].forEach(function(k){var pools=src.map(function(S,si){var a=[];S.items.forEach(function(it){if(ztKind(it)===k)a.push([it,si])});for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a});
+    var got=0,guard=0;while(got<50&&guard<5000){guard++;var any=false;for(var p=0;p<pools.length&&got<50;p++){var P=pools[p];while(P.length){var x=P.shift(),it=x[0],key=k+"|"+it.q+"|"+(it.o||[]).join("/");if(seen[key])continue;seen[key]=1;T.items.push(Object.assign({},it,{__g:x[1]}));got++;any=true;break}}if(!any)break}cnt[k]=got});
+   T.cnt=cnt;T.kinds=src.map(function(S){return S.link.split("|")[1]});T.sub="문법별 · "+src.length+"회분 · 4지선다 10 · 5지선다 10 · 서술형 5";if(!(cnt["4"]&&cnt["5"]&&cnt["w"]))T.items=[]}
   ZT.push(T)})}catch(e){console.warn("zt",e)}return ZT}
 function drawZT(S){var key="zts:"+S.id,seen=[];try{seen=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}var nseen=seen.slice();
  function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -2523,10 +2531,13 @@ function ztSheet(S){var d=document.createElement("details");d.className="ztsheet
   var a=document.createElement("div");a.className="zta";a.textContent="정답: "+(it.w?it.ans[0]:"①②③④⑤".charAt(it.a)+" "+it.o[it.a]);w.appendChild(a);var e=document.createElement("small");e.textContent="💡 "+it.e;w.appendChild(e);d.appendChild(w)});return d}
 function ztRender(box,row0){var T=ztBuild();var h=document.createElement("div");h.className="kh";h.textContent="📝 종합테스트 · 블록(1~8회차)이 끝나면 열려요";box.appendChild(h);
  var info=document.createElement("div");info.className="ztinfo";info.innerHTML="한 번에 <b>25문제</b> (4지선다 10 · 5지선다 10 · 서술형 5) · 블록의 모든 문법이 섞여 나와요 · <b>18개 이상</b> 맞으면 통과";box.appendChild(info);
- var shown=0;T.slice().reverse().forEach(function(t){if(!t.done){if(!t.nsets&&!t.seq)return;var lk=document.createElement("div");lk.className="qtrow ztlock";var b=document.createElement("b");b.textContent="🔒 "+t.title;var s=document.createElement("small");s.textContent="8회차가 끝나면 열려요 · 지금 "+t.seq+" / 8회차";lk.append(b,s);box.appendChild(lk);shown++;return}
+ var shown=0;T.filter(function(t){return !t.zg}).slice().reverse().forEach(function(t){if(!t.done){if(!t.nsets&&!t.seq)return;var lk=document.createElement("div");lk.className="qtrow ztlock";var b=document.createElement("b");b.textContent="🔒 "+t.title;var s=document.createElement("small");s.textContent="8회차가 끝나면 열려요 · 지금 "+t.seq+" / 8회차";lk.append(b,s);box.appendChild(lk);shown++;return}
   if(!t.items.length)return;var r=rec(t.id);var bt=document.createElement("button");bt.type="button";bt.className="qtrow zt"+(r?" done":"");var b2=document.createElement("b");b2.style.cssText="display:flex;align-items:center;gap:8px";var tt=document.createElement("span");tt.textContent="📝 "+t.title;tt.style.cssText="flex:1;min-width:0";var bg=document.createElement("span");bg.textContent=t.blk+"블록 1~8회차";bg.style.cssText="flex:none;font-size:12px;font-weight:700;line-height:1.5;color:var(--accent);background:var(--soft);border-radius:999px;padding:0 8px;white-space:nowrap";b2.append(tt,bg);
   var sm=document.createElement("small");smset(sm,t,r);bt.append(b2,sm);bt.addEventListener("click",function(){openQz(t)});var w=document.createElement("div");w.className="qtw";w.appendChild(bt);histBlock(t).forEach(function(x){w.appendChild(x)});box.appendChild(w);shown++});
- if(!shown){var e=document.createElement("div");e.className="ztinfo";e.textContent="아직 끝난 블록이 없어요. 8회차까지 끝나면 종합테스트가 생겨요!";box.appendChild(e)}}
+ if(!shown){var e=document.createElement("div");e.className="ztinfo";e.textContent="아직 끝난 블록이 없어요. 8회차까지 끝나면 종합테스트가 생겨요!";box.appendChild(e)}
+ var G=T.filter(function(t){return t.zg&&t.done&&t.items.length});if(G.length){var h2=document.createElement("div");h2.className="kh";h2.style.marginTop="18px";h2.textContent="📝 문법별 종합테스트";box.appendChild(h2);
+  G.forEach(function(t){var r=rec(t.id);var bt=document.createElement("button");bt.type="button";bt.className="qtrow zt"+(r?" done":"");var b2=document.createElement("b");b2.style.cssText="display:flex;align-items:center;gap:8px";var tt=document.createElement("span");tt.textContent="📝 "+t.title;tt.style.cssText="flex:1;min-width:0";var bg=document.createElement("span");bg.textContent=t.nsets+"회분";bg.style.cssText="flex:none;font-size:12px;font-weight:700;line-height:1.5;color:var(--accent);background:var(--soft);border-radius:999px;padding:0 8px;white-space:nowrap";b2.append(tt,bg);
+   var sm=document.createElement("small");smset(sm,t,r);bt.append(b2,sm);bt.addEventListener("click",function(){openQz(t)});var w=document.createElement("div");w.className="qtw";w.appendChild(bt);histBlock(t).forEach(function(x){w.appendChild(x)});box.appendChild(w)})}}
 window.__ztList=function(){return ztBuild().map(function(t){return{id:t.id,blk:t.blk,done:t.done,seq:t.seq,nsets:t.nsets,cnt:t.cnt,kinds:t.kinds,n:t.items.length}})};
 window.__ztBank=function(id){var t=ztBuild().filter(function(x){return x.id===id})[0];return t?t.items:null};
 window.__ztDraw=function(id){var t=ztBuild().filter(function(x){return x.id===id})[0];return t?drawZT(t).items:null};
@@ -4134,10 +4145,10 @@ window.addEventListener('pagehide',sv);
 
 /* 퀴즈 */
 var PQ=[0,10,15,20],LV={again:0,good:1,better:2,perfect:3,unb:3};
-window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70];/* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
- if(nw>cur){var add=(ZT?PQZ:PQ)[nw]-(ZT?PQZ:PQ)[cur];ST.q[id]=nw;sv();gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT)}catch(e){}}
+window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70],ZG=/^zg-/.test(id||''),PQG=[0,20,30,45];/* 12-01 선생님: 문법별 종합테스트(zg-) 크라운 20·30·45 · UNBELIEVABLE 250·스킬 포인트 +1(처음 한 번)·행동력 +7·게이지 45% *//* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
+ if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT)}catch(e){}}
  if(cur===3&&nw===3){var pc=ST.pc||(ST.pc={});if((pc[id]||1)<2){pc[id]=2;sv();try{LVH.add&&LVH.add(5,'퀴즈 PERFECT 2번째')}catch(e){}}}
- if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}gain(ZT?500:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT;if(ZT)LVH.add(60,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT)}catch(e){}},nw>cur?1200:0)}
+ if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}gain(ZT?500:ZG?250:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(60,'UNBELIEVABLE');else if(ZG)LVH.add(45,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
  try{LVH.check&&LVH.check()}catch(e){}}catch(e){}};
 
 /* ---------- 시작 ---------- */
@@ -4346,8 +4357,8 @@ function bigWin(o){var old=document.getElementById('chKeyWin');if(old)old.remove
 function keyWin(){bigWin({icon:KEYSVG.replace('width="44" height="44"','width="132" height="132"').replace('id="chkg"','id="chkg2"').replace('url(#chkg)','url(#chkg2)'),title:'열쇠를 획득하였습니다!',sub:'Lv.10 해금 열쇠를 찾았어요 🎂<br>레벨 창에서 <b>⭐ 100개</b>와 함께 자물쇠를 열어보세요'})}
 var CROWN='<svg viewBox="0 0 80 64" width="140" height="112"><defs><linearGradient id="chcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#ffcf3a"/><stop offset="1" stop-color="#c98a10"/></linearGradient></defs><path d="M8 52 L4 18 L22 32 L40 8 L58 32 L76 18 L72 52 Z" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="52" width="64" height="8" rx="3" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3"/><circle cx="40" cy="42" r="5" fill="#ff4d6d" stroke="#8a5a0a" stroke-width="2"/><circle cx="22" cy="44" r="3.5" fill="#4ecdc4" stroke="#8a5a0a" stroke-width="2"/><circle cx="58" cy="44" r="3.5" fill="#54a0ff" stroke="#8a5a0a" stroke-width="2"/><circle cx="4" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="40" cy="8" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="76" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/></svg>';
 LVH.unbWin=function(title,i0,zt){var l=L(),up=i0&&l.lv>i0.lv,locked=l.g>=100&&lockedNext(l);
- var lines=['⭐ 별 '+(zt?500:100)+'개를 얻었습니다!'];
- if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +50%');
+ var lines=['⭐ 별 '+(zt==='zg'?250:zt?500:100)+'개를 얻었습니다!'];
+ if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +'+(zt==='zg'?45:zt?60:30)+'%');
  bigWin({icon:CROWN,title:'UNBELIEVABLE!',lines:lines,sub:(title?esc(title)+'<br>':'')+'PERFECT를 5번 달성했어요 👑'})};
 var hunting=false;
 window.__chHunt=function(cell){if(hunting||!window.__chHuntOn())return;hunting=true;var l=L();
@@ -14477,7 +14488,7 @@ function apNo(k,boss){CH.sfx('close');try{dlg([{n:'⚡ 행동력 부족',t:(boss
   if(why==='출석')apGain(2,'출석');
   else if(why==='앱 이용'||why==='필기장 보기'){if(a.tm<3){a.tm++;apGain(1,why==='앱 이용'?'앱 15분':'필기장 15분')}}
   else if(why==='숏츠'){a.sc++;if(a.sc%2===0&&a.sh<4){a.sh++;apGain(1,'쇼츠 2편')}else X.sv()}
-  else if(why==='UNBELIEVABLE')apGain(window.__ztU?10:5,'UNBELIEVABLE 👑');
+  else if(why==='UNBELIEVABLE')apGain(window.__ztU==='zg'?7:window.__ztU?10:5,'UNBELIEVABLE 👑');
  }catch(e){}};
  var _q=LVH.quiz;if(_q)LVH.quiz=function(cur,nw,zt){_q(cur,nw);try{var g=0;for(var z=(cur|0)+1;z<=(nw|0);z++)g+=(z===1?3:(z===3&&zt)?2:1);if(g>0)apGain(g,'퀴즈 '+['','GOOD','BETTER','PERFECT'][nw])}catch(e){}}})();
 /* 전투에 쓰기 */
