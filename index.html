@@ -5230,7 +5230,12 @@ var SMP={tick:{u:'snd/ui_tick.mp3',v:.3},select:{u:'snd/ui_select.mp3',v:.35},op
  bow_tw:{u:'snd/sk_snipe.mp3',v:.55,l:1,w:function(o){return !!o.big}},/* 저격: 크게 당겨 쏠 때만 딱 */
  sk_rain:{u:'snd/sk_poison.mp3',v:.5,l:1,w:function(o){return (o.n||0)<=5}},/* 독화살: 보글 */
  sk_evade:{u:'snd/sk_evade.mp3',v:.55},/* 회피 기동: 휙 */
- m_voice:{u:'snd/m_wolf.mp3',v:.7,w:function(o){return o.k==='roar'&&o.boss&&(o.s||0)>2.5}}/* 늑대왕(다이어 울프) 울음 */
+ m_voice:{u:'snd/m_wolf.mp3',v:.7,w:function(o){return o.k==='roar'&&o.boss&&(o.s||0)>2.5}},/* 늑대왕(다이어 울프) 울음 */
+ /* 12-01 저녁 2차에서 고른 탱커·궁수 소리 4개 (모든 반) */
+ sk_bash:{u:'snd/sk_bash.mp3',v:.7},/* 방패 배쉬 b: 짧고 단단한 타격 */
+ sk_taunt:{u:'snd/sk_taunt.mp3',v:.7},/* 도발 a: 낮은 기합 */
+ sk_guard:{u:'snd/sk_oath.mp3',v:.5},/* 수호의 맹세 b: 부드러운 신비한 선율 */
+ m_hit:{u:'snd/sk_ahit.mp3',v:.55,w:function(o){if(o.k!=='arrow'||o.big)return false;var t=Date.now();if(t-(window.__ahT||0)<300)return false;window.__ahT=t;return true}}/* 화살 명중 d (0.3초 안에 여러 발이면 한 번만, 나머지는 예전 소리) */
 };
 function smpLoad(n,c){var s=SMP[n];if(!s||s.st)return;s.st=1;try{fetch(s.u).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){c.decodeAudioData(ab,function(bf){s.b=bf},function(){s.st=2})}).catch(function(){s.st=2})}catch(e){s.st=2}}
 function smpPlay(n,c,t){var s=SMP[n];if(!s||!s.b)return false;try{var src=c.createBufferSource(),g=c.createGain();src.buffer=s.b;src.playbackRate.value=1+(Math.random()-.5)*.06;g.gain.value=s.v;src.connect(g);g.connect(FX);src.start(t);return true}catch(e){return false}}
@@ -6115,9 +6120,11 @@ function sellPanel(keep){if(!keep)SELL={};var w=W(),ord=[],cnt={};(w.items||[]).
  if(mats.length){h+='<div class="slmat"><div class="slmh">🐾 숲 전리품 <small>전투에서 얻은 재료는 팔 수 없어요 · 주인장에게 공짜로 주거나 바닥에 버릴 수 있어요</small></div>';
   mats.forEach(function(id){var d=CH.ITEMDB[id]||{},q=GIVE[id]||0;h+='<div class="vgrow slrow mat'+(q?' on':'')+'"><span class="ic">'+CH.itemIcon(id,d.ic,44)+'</span><div class="slinfo"><b>'+esc(d.nm||'재료')+'</b><small>'+cnt[id]+'개 있음 · '+(NOG(id)?'버리기만 가능':'판매 불가')+'</small></div><div class="slq"><button type="button" data-gm="'+id+'">－</button><b>'+q+'</b><button type="button" data-gp="'+id+'">＋</button></div></div>'});
   var gn=0,gg=0;Object.keys(GIVE).forEach(function(id){gn+=GIVE[id]||0;if(!NOG(id))gg+=GIVE[id]||0});h+='<div class="slmb"><button type="button" class="slgive"'+(gg?'':' disabled')+'>🎁 주인장 주기'+(gg?' '+gg+'개':'')+'</button><button type="button" class="sldrop"'+(gn?'':' disabled')+'>🍂 바닥에 버리기'+(gn?' '+gn+'개':'')+'</button></div><small class="slmn">바닥에 버린 물건은 2분 뒤에 사라져요 (그 안에 주우면 다시 가질 수 있어요)</small></div>'}
+ /* 12-01 선생님: 자동 장착한 랜턴·지도도 산 값의 절반에 팔 수 있게 (팔면 자동 장착이 풀리고, 다시 사야 켜짐) */var AUTOS=CH.sellAuto?['lamp','map'].filter(function(id){return CH.ITEMDB[id]&&CH.itemCount(id)>0}):[];if(AUTOS.length){h+='<div class="slmat"><div class="slmh">✨ 자동 장착 중 <small>산 값의 절반에 팔 수 있어요 · 팔면 꺼지고, 다시 사야 켜져요</small></div>';AUTOS.forEach(function(id){var d=CH.ITEMDB[id],pr=Math.floor((d.p||0)/2);h+='<div class="vgrow slrow mat"><span class="ic">'+CH.itemIcon(id,d.ic,44)+'</span><div class="slinfo"><b>'+esc(d.nm||'물건')+'</b><small>자동 장착 중 · 팔면 ⭐'+pr+'</small></div><div class="slq"><button type="button" data-auto="'+id+'" style="width:auto;padding:0 12px">팔기</button></div></div>'});h+='</div>'}
  var tot=0,kinds=0,num=0;Object.keys(SELL).forEach(function(id){if(SELL[id]>0){var d=CH.ITEMDB[id]||{};tot+=SELLP(id)*SELL[id];kinds++;num+=SELL[id]}});
  h+='</div>'+(ord.length?'<button type="button" class="slgo"'+(num?'':' disabled')+'>'+(num?'💰 '+kinds+'종류 '+num+'개 팔기 · ⭐'+tot+' 받기':'팔 물건을 체크해 주세요')+'</button>':'');
  var p=panel('💰 물건 판매하기',h),list=p.querySelector('.sllist'),sc0=list?list.scrollTop:0;
+ [].forEach.call(p.querySelectorAll('[data-auto]'),function(b){b.onclick=function(){var id=b.dataset.auto,d=CH.ITEMDB[id]||{},pr=Math.floor((d.p||0)/2);X.ask((d.nm||'물건')+'을(를) 팔까요?','⭐ '+pr+'개를 받아요. 팔면 자동 장착이 풀려요 (다시 사야 켜져요).','팔기','취소',function(){if(!CH.sellAuto||!CH.sellAuto(id))return;CH.sfx('sell');X.gain(pr,'💰 '+(d.nm||'물건')+' 판매');refreshPt();sellPanel(true)})}});
  if(keep&&sellPanel._sc&&list)list.scrollTop=sellPanel._sc;
  function re(){var l2=p.querySelector('.sllist');sellPanel._sc=l2?l2.scrollTop:0;CH.sfx('tick');sellPanel(true)}
  [].forEach.call(p.querySelectorAll('[data-ck]'),function(c){c.onchange=function(){var id=c.dataset.ck;if(c.checked)SELL[id]=cnt[id];else delete SELL[id];re()}});
@@ -14626,6 +14633,7 @@ setInterval(function(){try{var q=QS();if(!q.apBack||!WORLD||WORLD.map!=='v'||win
  CH.itemCount=function(id){if(AUTO[id])return own(id)?1:0;return _ic.apply(this,arguments)};
  CH.addItem=function(id,n){if(AUTO[id]){var was=own(id);setOwn(id);X.sv();if(!was)setTimeout(function(){try{X.toast('✨ '+CH.ITEMDB[id].nm+' 자동 장착! (창고 칸을 쓰지 않아요)')}catch(e){}},400);return true}return _add.apply(this,arguments)};
  CH.takeItem=function(id,n){if(AUTO[id])return own(id);return _take.apply(this,arguments)};
+ /* 12-01 선생님: 자동 장착한 랜턴·지도 팔기 (part5.js 판매 창에서 부름) */CH.sellAuto=function(id){if(!AUTO[id]||!own(id))return false;var s=S();try{delete s.own[id]}catch(_){}X.sv();return true};
  CH.canAdd=function(id,n){if(AUTO[id])return true;return _can.apply(this,arguments)};
  CH.room=function(id){if(AUTO[id])return 1;return _room.apply(this,arguments)};
  if(_fx)CH.gainFx=function(o){try{if(o&&o.sub&&/창고/.test(o.sub)&&o.title&&(o.title.indexOf(CH.ITEMDB.lamp.nm)===0||(CH.ITEMDB.map&&o.title.indexOf(CH.ITEMDB.map.nm)===0)))o.sub='✨ 자동 장착! 창고 칸을 쓰지 않아요'}catch(e){}return _fx.apply(this,arguments)};
