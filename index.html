@@ -8160,10 +8160,10 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
  setTimeout(function(){ov.classList.add('out');setTimeout(function(){ov.remove()},500);if(opt&&opt.enemyFirst){/* 11-23: 첫 턴은 적의 차례 */try{if(B.party)B.party.forEach(function(p){p.done=1})}catch(e){}msg('⚠️ 골렘들이 먼저 움직여요!','enemy',1400);setTimeout(endPlayerTurn,600)}else playerTurn()},1700)}
 window.__vgB={start:function(o){startBattle(o||{pos:[0,40],lead:'r1'})},st:function(){return BT},mons:MON,pic:mpic};window.__bst=function(){return BT};/* 11-25: 학생 페이지에서도 쓰는 전투 상태 읽기 (__vgB는 학생용에서 지워짐) */
 /* ---- 선생님 테스트: 퀘스트 진행 상황 ---- */
-(function(){try{var s=ST();if(!s.t5h){var q=QS();q.vis=q.vis||{};for(var i=0;i<5;i++)q.vis[i]=1;s.t5h=1;X.sv()}}catch(e){}})();
+(function(){try{var s=ST();if(false){var q=QS();q.vis=q.vis||{};for(var i=0;i<5;i++)q.vis[i]=1;s.t5h=1;X.sv()}}catch(e){}})();
 function questPanel(){var q=QS(),r=readyInfo(),HN=['하늘이네','마루네','보리네 식당','단비네','솔이네'],qq=q.q||0;
  function li(ok,t){return'<div class="qpr'+(ok?' ok':'')+'"><span>'+(ok?'✅':'⬜')+'</span><div>'+t+'</div></div>'}
- var h='<div class="vgsub">학생들에게는 보이지 않게 할 테스트용 화면이에요.</div><div class="qph">1단계 · 아저씨들 이야기 듣기</div>';
+ var h='<div class="qph">1단계 · 아저씨들 이야기 듣기</div>';
  h+=li(!!q.met,'오른쪽 아래 아저씨 5명 만나기');
  h+=li(r.v>=5,'집 5곳 방문 ('+r.v+'/5)<small>'+HN.map(function(n,i){return(q.vis&&q.vis[i]?'✔':'·')+' '+n}).join(' &nbsp;')+'</small>');
  h+=li(r.t>=12,'서로 다른 마을 사람 12명과 대화 ('+Math.min(12,r.t)+'/12'+(r.t<12?' · '+(12-r.t)+'명 남음':'')+')');
@@ -8197,7 +8197,7 @@ function lv10Show(){var s=ST();if(s.v10c||L().lv<10||document.querySelector('.v1
  e.querySelector('.v10b').onclick=function(){e.remove();X.upd();try{if(vOpen())resumeVillage();else{var vb=document.querySelector('.chvgo');if(vb)vb.click()}}catch(_){}};e.querySelector('.v10c').onclick=function(){e.remove();X.upd()}}
 setInterval(function(){try{if(L().lv>=10&&!ST().v10c)lv10Show()}catch(e){}},2500);
 /* ===== 선생님 테스트: Lv.9 + 열쇠 3개 (1번만) ===== */
-(function(){try{var s=ST();if(!s.t10s){s.t10s=1;var l=L();if(l.lv>=10)l.lv=9;var w=W();w.keys=w.keys||{};[1,2,3].forEach(function(n){if(!w.keys[n])w.keys[n]=Date.now()});X.sv()}}catch(e){}})();
+(function(){try{var s=ST();if(false){s.t10s=1;var l=L();if(l.lv>=10)l.lv=9;var w=W();w.keys=w.keys||{};[1,2,3].forEach(function(n){if(!w.keys[n])w.keys[n]=Date.now()});X.sv()}}catch(e){}})();
 try{LVH.badge&&LVH.badge($('chStage'))}catch(e){}
 
 
