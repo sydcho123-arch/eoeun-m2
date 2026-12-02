@@ -9166,7 +9166,7 @@ skTotal=function(){if(!hasArch())return _skTotal();var me=CTX,ot=me==='arch'?'he
    포인트는 둘이 한 주머니로 함께 씀 · 합류 때 1번 무료 초기화(쓴 크라운도 돌려줌, 「첫 무료 초기화」 횟수와 상관없음) */
 var SK40=40;
 function arch40(a){var X=_skTotal();a.x40=X;a.b40=Math.max(0,SK40-X);a.al0=a.lv||13;return a.b40}
-function skRefund(c){var back=0;inCtx(c,function(){var s=SKS();var ids=Object.keys(s).filter(function(id){try{return tLv(id)>0&&TT()[id]}catch(e){return false}}),n=0;ids.forEach(function(id){var Lv=tLv(id);if(TT()[id].ult)back+=450;else{n++;back+=n<=3?75:n<=6?150:225}for(var i=1;i<Lv;i++)back+=(typeof tUpStarId==='function'?tUpStarId(i,id):tUpStar(i))});for(var k in s)delete s[k];try{var g=ST().og1202;if(g&&g[c==='arch'?'arch':'hero'])g[c==='arch'?'arch':'hero']={l4:[],u:[]}}catch(e){}});return back}
+function skRefund(c){var back=0;inCtx(c,function(){var s=SKS();var ids=Object.keys(s).filter(function(id){try{return tLv(id)>0&&TT()[id]}catch(e){return false}}),n=0;ids.forEach(function(id){var Lv=tLv(id);if(TT()[id].ult)back+=450;else{n++;back+=n<=3?75:n<=6?150:225}for(var i=1;i<Lv;i++)back+=(typeof tUpStarId==='function'?tUpStarId(i,id):tUpStar(i))});for(var k in s)delete s[k];try{var g=ST().og1202;if(g&&g[c==='arch'?'arch':'hero'])g[c==='arch'?'arch':'hero']={l4:[],u:[]};var gu=ST().og1202u;if(gu)gu[c==='arch'?'arch':'hero']={}}catch(e){}});return back}
 function joinReset(){var a=ARC();if(!a||a.rs40)return -1;var back=skRefund('hero')+skRefund('arch');a.rs40=Date.now();a.rs40b=back;X.sv();if(back)try{X.gain(back,'🔄 동료 합류 · 스킬 무료 초기화')}catch(e){}try{X.toast('🔄 스킬을 초기화했어요! 포인트가 주머니로 돌아왔고 크라운 '+back+'개를 돌려받았어요',true)}catch(e){}return back}
 /* 11-30 23:51 선생님: 중2반 「너 인정」 학생 — 탱커 스킬 무료 초기화 1번 (쓴 크라운 돌려줌, 「첫 무료 초기화」 횟수와 상관없음) */
 (function(){var n=0;function go(){n++;try{if(typeof ST!=='function'||typeof QS!=='function'){if(n<60)setTimeout(go,1000);return}var s=ST();if(String(s.nm||'').trim()!=='너 인정')return;var q=QS();if(q.rsT1130)return;var back=skRefund('hero');q.rsT1130=Date.now();q.rsT1130b=back;X.sv();if(back)try{X.gain(back,'🔄 선생님 선물 · 탱커 스킬 무료 초기화')}catch(e){}setTimeout(function(){try{X.toast('🎁 선생님 선물! 탱커 스킬을 무료로 초기화했어요 · 포인트가 돌아왔고 크라운 '+back+'개를 돌려받았어요',true)}catch(e){}},1500)}catch(e){if(n<60)setTimeout(go,1000)}}setTimeout(go,4000)})();
@@ -9361,8 +9361,10 @@ skHas=function(id){return tLv(id)>0};
 
 function tOld(id,k){try{var g=ST().og1202;g=g&&g[CTX==='arch'?'arch':'hero'];return !!(g&&g[k]&&g[k].indexOf(id)>=0)}catch(e){return false}}
 function tOpenCost(id,paid){var r=TROW[id];return r===1?1:r===6?(paid&&tOld(id,'u')?8:10):r}
-function tUpCost(L,id){return L>=3?(id&&tOld(id,'l4')?3:4):L}
-function tUpStarId(L,id){return L>=3&&id&&tOld(id,'l4')?tUpStar(L)-100:tUpStar(L)}
+function tUlt(id){try{return !!(id&&TT()[id]&&TT()[id].ult)}catch(e){return false}}
+function tOldU(id){try{var g=ST().og1202u;g=g&&g[CTX==='arch'?'arch':'hero'];return (g&&g[id])||0}catch(e){return 0}}
+function tUpCost(L,id){if(tUlt(id)&&L>=tOldU(id))return [0,2,3,5][L]||5;return L>=3?(id&&tOld(id,'l4')?3:4):L}
+function tUpStarId(L,id){if(tUlt(id)&&L>=tOldU(id))return [0,150,250,400][L]||400;return L>=3&&id&&tOld(id,'l4')?tUpStar(L)-100:tUpStar(L)}
 function tUpStar(L){return [0,50,100,200][L]||200}
 skNeed=tOpenCost;
 skUsed=function(){return Object.keys(SKS()).reduce(function(a,id){var L=tLv(id);if(!L||!TT()[id])return a;var c=tOpenCost(id,1);for(var i=1;i<L;i++)c+=tUpCost(i,id);return a+c},0)};
@@ -9402,7 +9404,7 @@ skillTree=function(){var m=$('vgsk');if(!m){m=document.createElement('div');m.id
  function detail(id){var b=TT()[id],d=m.querySelector('.skdet'),L=tLv(id),has=L>0,can=skCanOpen(id),left=skTotal()-skUsed(),r=tRes(id,L||1),nx=has&&L<b.max?tRes(id,L+1):null;
   var tag=b.ult?'<em class="u">필살기 · 게이지 '+r.g+' · 쓰고 나면 '+({'천 개의 화살':9,'대지의 성벽':9}[b.nm]||8)+'턴 쉬어요</em>':!b.k?'<em class="p">패시브 · 항상 적용</em>':'<em class="a">액티브 · 게이지 '+r.g+' · 쉬는 턴 '+r.cd+'</em>';
   var lvl=b.max>1?(has?'Lv.'+L+' / '+b.max:'최대 Lv.'+b.max):'강화 없음';
-  var act='';if(has){if(nx){var uc=tUpCost(L);act='<button type="button" class="skup">⬆️ Lv.'+(L+1)+'로 강화 · 포인트 '+uc+' + ⭐'+tUpStar(L)+'</button>'}else act='<div class="skok">✅ '+(b.max>1?'최고 레벨!':'개방했어요')+'</div>'}
+  var act='';if(has){if(nx){var uc=tUpCost(L,id);act='<button type="button" class="skup">⬆️ Lv.'+(L+1)+'로 강화 · 포인트 '+uc+' + ⭐'+tUpStarId(L,id)+'</button>'}else act='<div class="skok">✅ '+(b.max>1?'최고 레벨!':'개방했어요')+'</div>'}
   else if(can){act='<button type="button" class="skopen">🔓 개방하기 · 포인트 '+tOpenCost(id)+' + ⭐'+skCost(id)+'</button>'}
   else act='<div class="sklk">🔒 '+(id==='U'?'바로 위 두 스킬(합류)을 모두 열어야 해요':(TPAR[id]&&TPAR[id].length>1?'위쪽 두 스킬 중 하나를 먼저 열어야 해요':'바로 위 스킬을 먼저 열어야 해요'))+'</div>';
   d.innerHTML='<div class="skdh"><i>'+b.ic+'</i><div><b>'+b.nm+' <small>'+lvl+'</small></b>'+tag+'</div><button type="button" class="skdx">✕</button></div><p>'+(has?'<span class="tnow">지금</span> ':'')+r.d+'</p>'+(nx?'<p class="tnext"><span>Lv.'+(L+1)+'</span> '+nx.d+'</p>':'')+act;
@@ -9410,7 +9412,7 @@ skillTree=function(){var m=$('vgsk');if(!m){m=document.createElement('div');m.id
   var ob=d.querySelector('.skopen'),ub=d.querySelector('.skup');
   if(ob)ob.onclick=function(){if(typeof apN==='function'&&apN()<1){CH.sfx('deny');X.toast('⚡ 행동력 1이 필요해요 (지금 ⚡'+apN()+')');return}var need=tOpenCost(id),cost=skCost(id);if(left<need){CH.sfx('deny');X.toast('✨ 스킬 포인트가 부족해요 ('+need+'개 필요 · 지금 '+left+'개)');return}if(ST().pt<cost){CH.sfx('deny');X.toast('⭐ 별이 부족해요 (⭐'+cost+' 필요)');return}
    X.ask((b.ult?'필살기 ':'')+'「'+b.nm+'」을(를) 개방할까요?','스킬 포인트 '+need+'개, ⭐ '+cost+'개, ⚡ 행동력 1을 써요. (남은 포인트 '+left+' · 별 '+ST().pt+'개)','개방하기','취소',function(){if(skHas(id))return;if(typeof apN==='function'&&apN()<1)return;X.spend(cost,'🌳 '+b.nm+' 개방');try{if(typeof apUse==='function')apUse(1)}catch(_){}SKS()[id]=1;X.sv();CH.sfx(b.ult?'quest':'equip');draw();CH.gainFx({small:true,head:b.ult?'⚡ 필살기 개방!':'🌳 스킬 개방',icon:'<span style="font-size:80px">'+b.ic+'</span>',title:b.nm,sub:tRes(id,1).d})})};
-  if(ub)ub.onclick=function(){var uc=tUpCost(L),us=tUpStar(L);if(left<uc){CH.sfx('deny');X.toast('✨ 스킬 포인트가 부족해요 ('+uc+'개 필요 · 지금 '+left+'개)');return}if(ST().pt<us){CH.sfx('deny');X.toast('⭐ 별이 부족해요 (⭐'+us+' 필요)');return}
+  if(ub)ub.onclick=function(){var uc=tUpCost(L,id),us=tUpStarId(L,id);if(left<uc){CH.sfx('deny');X.toast('✨ 스킬 포인트가 부족해요 ('+uc+'개 필요 · 지금 '+left+'개)');return}if(ST().pt<us){CH.sfx('deny');X.toast('⭐ 별이 부족해요 (⭐'+us+' 필요)');return}
    X.ask('「'+b.nm+'」을(를) Lv.'+(L+1)+'로 강화할까요?','스킬 포인트 '+uc+'개와 ⭐ '+us+'개를 써요. (남은 포인트 '+left+' · 별 '+ST().pt+'개)','강화하기','취소',function(){if(tLv(id)!==L)return;X.spend(us,'🌳 '+b.nm+' Lv.'+(L+1)+' 강화');SKS()[id]=L+1;X.sv();CH.sfx('equip');draw();X.toast('⬆️ '+b.nm+' Lv.'+(L+1)+'!')})}}};
 
 /* 11-26 11:12 선생님: 초6 B반 솧툌춋 — 스킬 초기화 + 스킬 개방·강화에 쓴 별 돌려주기 (한 번만 · 스킬 포인트는 자동으로 돌아옴) */
@@ -9447,6 +9449,8 @@ setTimeout(function(){try{if(window.__vgB)window.__vgB.tree=function(c){if(c==='
 (function(){var tries=0,iv=setInterval(function(){tries++;if(tries>40){clearInterval(iv);return}try{var st=X&&X.st&&X.st();if(!st)return;clearInterval(iv);if(st.og1202)return;var og={hero:{l4:[],u:[]},arch:{l4:[],u:[]}},back=0;
  ['hero','arch'].forEach(function(c){try{inCtx(c,function(){var s=SKS();if(!s)return;if(c==='arch'&&s.M1>2){back+=s.M1>=4?270:90;s.M1=2}Object.keys(s).forEach(function(id){if(!TT()[id])return;if(s[id]===4)og[c].l4.push(id);if(TT()[id].ult&&s[id]>=1)og[c].u.push(id)})})}catch(e){}});
  st.og1202=og;X.sv();if(back)setTimeout(function(){try{X.gain(back,'🏃 치고 빠지기 정리 (별 돌려받음)');X.toast('🏃 치고 빠지기가 최대 2단계로 바뀌어 3·4단계에 쓴 스킬 포인트와 별을 돌려드렸어요',true)}catch(e){}},3000)}catch(e){}},3000)})();
+(function(){var tries=0,iv=setInterval(function(){tries++;if(tries>40){clearInterval(iv);return}try{var st=X&&X.st&&X.st();if(!st)return;clearInterval(iv);if(st.og1202u)return;var og={hero:{},arch:{}};
+ ['hero','arch'].forEach(function(c){try{inCtx(c,function(){var s=SKS();if(!s)return;Object.keys(s).forEach(function(id){if(TT()[id]&&TT()[id].ult&&s[id]>=1)og[c][id]=s[id]})})}catch(e){}});st.og1202u=og;X.sv()}catch(e){}},3000)})();
 
 /* ===== 4단계: 주술사의 집 · 장비 강화 ===== */
 HOUSES.push({nm:'주술사의 집',fl:'#4a2a5a',wall:0x3a2448,kind:'shaman'});
@@ -14774,7 +14778,7 @@ try{(function(){var d=document,b=d.createElement('button');b.type='button';b.id=
   var ch=[];if(b.sh)ch.push('<span>🛡️ 방패를 들고 있어야 발동</span>');var r=range(b);if(r)ch.push('<span>📏 범위: '+r+'</span>');if(b.mul!=null)ch.push('<span>💥 위력: 공격력 ×'+seq(b.mul)+'</span>');if(b.g!=null)ch.push('<span>✨ 게이지 '+seq(b.g)+' 필요</span>');if(b.cd)ch.push('<span>⏳ 쿨타임 '+b.cd+'턴</span>');effs(b).forEach(function(e){ch.push('<span>'+e+'</span>')});
   var oc=0;try{oc=tOpenCost(id)}catch(e){}
   return'<div class="cxsk cx'+t[3]+(cur?'':' off')+'"><div class="cxh"><span class="cxi">'+b.ic+'</span><div><b>'+b.nm+'</b><small>'+t[0]+' '+t[1]+(cur?' · <em>배움 Lv.'+cur+(max>1?'/'+max:'')+'</em>':' · 아직 안 배움')+'</small></div></div>'
-   +(ch.length?'<div class="cxch">'+ch.join('')+'</div>':'')+'<div class="cxrows">'+rows+'</div><small class="cxcost">🌳 배우기 스킬 포인트 '+oc+'개'+(max>1?' · 강화 Lv.2·3·4 = 1·2·4개':' · 강화 없음')+'</small></div>'}
+   +(ch.length?'<div class="cxch">'+ch.join('')+'</div>':'')+'<div class="cxrows">'+rows+'</div><small class="cxcost">🌳 배우기 스킬 포인트 '+oc+'개'+(max>1?(b.ult?' · 강화 Lv.2·3·4 = 2·3·5개 (⭐150·250·400)':' · 강화 Lv.2·3·4 = 1·2·4개'):' · 강화 없음')+'</small></div>'}
  function skills(ctx,onlyHas){return inCtx(ctx,function(){var T=TT(),h='';ORD.forEach(function(id){var b=T[id];if(!b)return;var L=tLv(id);if(onlyHas&&!L)return;h+=one(id,b,L)});return h||'<p class="cxnone">아직 배운 스킬이 없어요 · 마을 캐릭터 메뉴 🌳 스킬 트리에서 배워요</p>'})}
  var GLOSS='<div class="cxgl"><b>📘 낱말 풀이</b><ul><li><b>공격력 ×1.5</b> = 내 공격력의 1.5배로 때려요</li><li><b>✨ 게이지</b> = 싸우면서 차오르는 스킬 게이지. 이만큼 모여야 쓸 수 있어요</li><li><b>⏳ 쿨타임</b> = 한 번 쓰고 나면 이만큼 턴이 지나야 다시 쓸 수 있어요</li><li><b>📏 범위</b> = 닿는 거리. 「2~5칸」은 너무 가까우면(1칸) 못 쏘고 5칸까지 닿아요</li><li><b>💫 기절</b> = 그 턴에 아무것도 못 해요 · <b>☠️ 독</b> = 매 턴 체력이 깎여요</li><li><b>Lv.1~4</b> = 스킬 포인트로 강화하면 더 세져요. 노란 줄이 지금 내 단계예요</li></ul></div>';
  window.CH=window.CH||{};CH.skillCodex=function(ctx,onlyHas){return GLOSS+skills(ctx,onlyHas)};
