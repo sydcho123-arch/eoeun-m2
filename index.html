@@ -11365,7 +11365,7 @@ try{window.__vgP=window.__vgP||{};window.__vgP.gaia=function(){gaiaDream(functio
 (function(){try{if(MON.wl13)MON.wl13.atk=70;if(MON.wl14)MON.wl14.atk=70;if(MON.dw&&!MON.dw._a1120){MON.dw._a1120=1;MON.dw.atk=Math.round(MON.dw.atk*1.2)}}catch(e){}})();
 /* #9 컴퓨터: 마우스 오른쪽 버튼 = 방금 한 것 취소 (전투: 스킬 고르기 취소 → 적 정보 닫기 → 이동 되돌리기 · 그 밖: 열린 창 닫기) */
 (function(){function vis(el){return el&&!el.hidden&&el.offsetParent!==null}
- addEventListener('contextmenu',function(e){try{var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();
+ var lpt='mouse';addEventListener('pointerdown',function(e){lpt=e.pointerType||'mouse'},true);/* 12-02: 휴대폰에서 길게 누르면 contextmenu가 와서 창이 닫히던 문제 — 마우스 오른쪽 버튼일 때만 취소 동작 */addEventListener('contextmenu',function(e){try{var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;e.preventDefault();if((e.pointerType&&e.pointerType!=='mouse')||lpt!=='mouse')return;
   var a=document.getElementById('chA');if(a&&a.className==='on'){var n=a.querySelector('.chabt .n')||a.querySelectorAll('.chabt button')[1];if(n&&n.textContent.trim()){n.click();return}}
   var b=document.querySelector('#vgb.on');if(b){var pk=b.querySelector('.bpick');if(pk){var x=pk.querySelector('[data-w="x"]');if(x)x.click();else pk.remove();return}
    var no=b.querySelector('.bskbar .no');if(vis(no)){no.click();return}
