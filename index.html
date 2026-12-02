@@ -5143,6 +5143,7 @@ Object.assign(S,{
  punch:function(t){S.swing(t,{f:500,v:.1});tone({t:t+.1,f:160,f2:60,d:.11,v:.4});noise({t:t+.1,ft:'lowpass',f:1400,d:.07,v:.25})},
  crit:function(t){tone({t:t,f:70,f2:30,d:.6,v:.5});noise({t:t,ft:'lowpass',f:2400,f2:200,d:.5,v:.3});[1568,2093,2637].forEach(function(f,k){tone({t:t+.03+k*.03,type:'triangle',f:f,d:.7,v:.07,rev:.6})});noise({t:t,ft:'highpass',f:6000,a:.01,d:.7,v:.08,rev:.5})},
  miss:function(t){noise({t:t,f:1200,f2:3000,q:1,a:.02,d:.15,v:.1});tone({t:t+.05,type:'triangle',f:880,f2:440,gl:.15,d:.16,v:.08})},
+ btok:function(t,o){var v=o&&o.sel?.075:.045;tone({t:t,f:o&&o.sel?460:380,f2:o&&o.sel?330:290,d:.05,v:v});noise({t:t,f:1500,q:2,d:.012,v:v*.4})},
  hurt:function(t){tone({t:t,f:150,f2:52,d:.18,v:.62});noise({t:t,ft:'lowpass',f:1300,d:.12,v:.42});noise({t:t,f:2200,q:2,d:.04,v:.14});tone({t:t+.03,type:'sawtooth',f:330,f2:180,gl:.2,d:.22,v:.06,lp:1100})},
  bite:function(t){tone({t:t,f:1300,f2:2200,gl:.06,d:.08,v:.08});tone({t:t+.06,f:1700,f2:1100,d:.07,v:.06});noise({t:t+.12,f:2800,q:3,d:.04,v:.25});noise({t:t+.17,f:2200,q:3,d:.04,v:.2})},
  croak:function(t){var o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(140,t);o.frequency.linearRampToValueAtTime(100,t+.35);
@@ -5258,7 +5259,7 @@ var SMP={tick:{u:'snd/ui_tick.mp3',v:.3},select:{u:'snd/ui_select.mp3',v:.35},op
 };
 function smpLoad(n,c){var s=SMP[n];if(!s||s.st)return;s.st=1;try{fetch(s.u).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){c.decodeAudioData(ab,function(bf){s.b=bf},function(){s.st=2})}).catch(function(){s.st=2})}catch(e){s.st=2}}
 function smpPlay(n,c,t){var s=SMP[n];if(!s||!s.b)return false;try{var src=c.createBufferSource(),g=c.createGain();src.buffer=s.b;src.playbackRate.value=1+(Math.random()-.5)*.06;g.gain.value=s.v;src.connect(g);g.connect(FX);src.start(t);return true}catch(e){return false}}
-/* 12-01: 녹음 소리 추가 등록 (w=조건, l=1이면 원래 소리 위에 겹침) */CH.smp=function(n,e){SMP[n]=e;SMP.__l=0};CH.sfx=function(name,o){if(mode<1)return;var c=ctx();if(!c||c.state==='closed'||(!S[name]&&!SMP[name]))return;/* 12-02: 녹음 파일만 있는 소리(전쟁 소리)도 나게 */if(!SMP.__l){SMP.__l=1;for(var k in SMP)if(k!=='__l')smpLoad(k,c)}var sm=SMP[name];if(sm&&(!sm.w||sm.w(o||{}))&&smpPlay(name,c,c.currentTime+.005)&&!sm.l)return;try{S[name](c.currentTime+.005,o||{})}catch(e){}};
+/* 12-01: 녹음 소리 추가 등록 (w=조건, l=1이면 원래 소리 위에 겹침) */CH.smp=function(n,e){SMP[n]=e;SMP.__l=0};CH.sfx=function(name,o){if(mode<1)return;if(name==='select'||name==='tick'||name==='tap'){var _bo=null;try{_bo=document.querySelector('#vgb.on')}catch(_e){}if(_bo){var _n=Date.now();var _s=name==='select';if(!_s&&_n-(CH.__btT||0)<150)return;CH.__btT=_n;name='btok';o={sel:_s}}}var c=ctx();if(!c||c.state==='closed'||(!S[name]&&!SMP[name]))return;/* 12-02: 녹음 파일만 있는 소리(전쟁 소리)도 나게 */if(!SMP.__l){SMP.__l=1;for(var k in SMP)if(k!=='__l')smpLoad(k,c)}var sm=SMP[name];if(sm&&(!sm.w||sm.w(o||{}))&&smpPlay(name,c,c.currentTime+.005)&&!sm.l)return;try{S[name](c.currentTime+.005,o||{})}catch(e){}};
 /* ===== 배경음악 ===== */
 function C(r,q){var Q={M:[0,4,7],m:[0,3,7],M7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10]}[q||'M'];return Q.map(function(x){return r+x})}
 var Fl=function(t,m,d,v,g){tone({t:t,f:hz(m),a:.04,hold:Math.max(0,d*.7),d:Math.max(.12,d*.5),v:v,dest:g,rev:.4,vib:[5.2,14],vd:.25});tone({t:t,type:'triangle',f:hz(m+12),a:.05,hold:Math.max(0,d*.5),d:.15,v:v*.12,dest:g})};
@@ -7499,7 +7500,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
     var core=new T.Mesh(new T.CylinderGeometry(big?.09:.05,big?.09:.05,1,10,1,true),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:1,blending:T.AdditiveBlending,depthWrite:false}));
     var outer=new T.Mesh(new T.CylinderGeometry(big?.32:.17,big?.32:.17,1,14,1,true),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
     var halo=new T.Mesh(new T.CylinderGeometry(big?.6:.3,big?.6:.3,1,14,1,true),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.18,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
-    [core,outer,halo].forEach(function(o){o.quaternion.copy(q);g.add(o)});sc.add(g);try{CH.sfx(big?'ult':'skill')}catch(_){}if(big){screenFlash('w');B.shake=.5}
+    [core,outer,halo].forEach(function(o){o.quaternion.copy(q);g.add(o)});sc.add(g);if(big){screenFlash('w');B.shake=.5}
     function setLen(l,w){[core,outer,halo].forEach(function(o){o.scale.set(w,Math.max(.01,l),w);o.position.copy(from.clone().add(dir.clone().multiplyScalar(l/2)))})}
     anim(.2,function(p){setLen(L0*p,1)},function(){/* 명중 */glowBall(to,col,big?.45:.25,.5);shards(to,col,big?12:6);ring(H.wx,H.wz,col,big?2.6:1.4);if(big){vib([60,40,140]);B.shake=.9;hitstop(110,.4)}else vib(30);
      var t0=0;anim(big?.45:.25,function(p){var w=1+.35*Math.sin(p*40);setLen(L0,w);outer.material.opacity=.55*(1-p*.3);halo.material.opacity=.18+.1*Math.sin(p*30)},function(){
@@ -7601,7 +7602,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
  function extraFx(u,k,d){if(k.web){H.web=1;setTimeout(function(){num(H,'🕸️ 거미줄! 다음 턴 이동 불가','stun');CH.sfx('stun')},420)}if(k.psn){H.psn=(H.psn&&H.psn.t>0)?{d:Math.max(H.psn.d,k.psn),t:Math.max(H.psn.t,k.pt||3)}:{d:k.psn,t:k.pt||3};/* 11/20: 독은 겹쳐 쌓이지 않음 (센 쪽만) */setTimeout(function(){num(H,'☠️ 독! '+(k.pt||3)+'턴 동안 매 턴 -'+k.psn,'psn');CH.sfx('poison')},480)}if(k.drain){var hv=Math.round(d*k.drain);u.hp=Math.min(u.max,u.hp+hv);setTimeout(function(){num(u,'🩸 +'+hv,'heal');upBar(u)},400)}if(k.summon){}}
  function lunge(u,k){var ox=u.wx,oz=u.wz;u.an.atk=0;tween(.42,function(p){u.an.atk=p;var q=Math.sin(p*Math.PI);u.wx=ox+u.f[0]*(k||.38)*q;u.wz=oz+u.f[1]*(k||.38)*q;place(u)},function(){u.wx=ox;u.wz=oz;u.an.atk=null;place(u)})}
  function useSk(u,k,cb){u.sg-=k.g;if(k.mp){u.mp=Math.max(0,(u.mp||0)-k.mp);fxAt(u,'bnum miss','🔷 -'+k.mp,2.4)}u.cdm[k.id]=k.cd||2;upBar(u);u.f=[Math.sign(H.x-u.x)||0,Math.sign(H.z-u.z)||0];if(u.f[0]&&u.f[1])u.f[1]=0;setSprite(u);
-  var big=u.boss||k.g>=60;msg('<span style="white-space:nowrap">'+(k.ic||'✨')+' '+u.nm+'의 <b>'+k.nm+'</b>!</span>','enemy',1300);CH.sfx(big?'ult':'skill');if(big){screenFlash('r');B.shake=.35}
+  var big=u.boss||k.g>=60;msg('<span style="white-space:nowrap">'+(k.ic||'✨')+' '+u.nm+'의 <b>'+k.nm+'</b>!</span>','enemy',1300);if(big){screenFlash('r');B.shake=.35}
   var fin=function(){setTimeout(function(){if(H.hp<=0&&!fallen()){defeat();return}cb()},500)};
   setTimeout(function(){
    B._pc=k.pc||0;B._msk=1;if(GSK(u,k,fin))return;
