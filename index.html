@@ -924,6 +924,7 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 .batk.bdir{border-color:#c8a060;background:linear-gradient(#6a5038,#3e2c1c)}
 /* 12-03 선생님: 머리 위 검은 줄 — 폰에서 이모지가 그림(i.emo)으로 바뀌면 체력 막대 모양이 씌워져 검은 막대로 보였음 */
 .bub i.emo{display:inline-block}
+/* 12-03 선생님: 몬스터 머리 위 스킬 게이지는 지저분해서 숨김 */.bub .msgb{display:none!important}
 /* 12-03 선생님: 고른 공격 대상 — 위쪽 한 줄 띠와 머리 위 🔻 */
 .btgt{position:absolute;left:50%;transform:translateX(-50%);z-index:6;max-width:calc(100% - 128px);font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;background:rgba(40,10,8,.82);border:2px solid #ff6a5a;border-radius:999px;padding:4px 14px;color:#fff;font-size:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.35)}.btgt[hidden]{display:none}.btgt .r{color:#ffb0a0}.btgt .k{color:#ffe04a}
 .bub .btsel{font-size:18px;line-height:1;margin-bottom:1px;animation:btgb .7s ease-in-out infinite alternate;filter:drop-shadow(0 1px 2px #000)}
@@ -7144,7 +7145,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
  m.innerHTML='<canvas class="bcv"></canvas><div class="bhp"></div><div class="bfx"></div>'+
   '<div class="btop"><div class="bturn">TURN <b>1</b><i class="bem"></i></div><div class="bwho"></div><div class="bmap" hidden>⚔️ '+MAPNM[kind]+'</div></div>'+(L().lv>=10?'<button type="button" class="bauto">🤖 자동 <b>OFF</b></button>':'')+
   '<div class="border"></div><div class="bme"></div><div class="bcard" hidden></div><div class="bmsg"></div>'+
-  '<div class="bbar"><button type="button" data-b="potion" class="bhid">🎒<small>아이템</small></button><button type="button" data-b="skill" class="bsk">✨<small>스킬</small></button><button type="button" data-b="turn" class="bhid">↻<small>방향</small></button>'+(opt.noFlee?'':'<button type="button" data-b="flee" class="bhid">'+(opt.boss?'🏳️<small>포기</small>':'🏃<small>도망 ⭐20</small>')+'</button>')+'<button type="button" data-b="end" class="bend">⏭<small>턴 끝</small></button></div>'+
+  '<div class="bbar"><button type="button" data-b="potion" class="bhid">🎒<small>아이템</small></button><button type="button" data-b="skill" class="bsk">✨<small>스킬</small></button>'+(opt.noFlee?'':'<button type="button" data-b="flee" class="bhid">'+(opt.boss?'🏳️<small>포기</small>':'🏃<small>도망 ⭐20</small>')+'</button>')+'<button type="button" data-b="end" class="bend">⏭<small>턴 끝</small></button></div>'+
   '<button type="button" class="bundo" hidden>↶ 이동 취소</button><div class="bzoom"><button type="button" data-z="1">＋</button><button type="button" data-z="-1">－</button></div>';
  lay('vgb',function(){if(BT&&!BT.over){try{layerOpen('vgb')}catch(e){}X.toast(opt.noFlee?'⚔️ 이 싸움에서는 물러설 곳이 없어요':'⚔️ 전투 중에는 나갈 수 없어요. 🏃 도망을 눌러 보세요')}});
  var cv=m.querySelector('.bcv'),ren=new T.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(1);ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;if(T.sRGBEncoding)ren.outputEncoding=T.sRGBEncoding;
@@ -8106,7 +8107,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',function(e){e.preventDefault();B.zoom=Math.max(3.6,Math.min(36,B.zoom*(e.deltaY>0?1.1:.9)));frustum()},{passive:false});
  function heroMenuB(){var old=m.querySelector('.bhm');if(old){old.remove();return}var p0=proj(H.wx,H.wy+.9*(H.S||1),H.wz),e=document.createElement('div');e.className='bhm';e.style.left=p0[0]+'px';e.style.top=p0[1]+'px';
-  e.innerHTML='<button type="button" data-hm="potion">🎒<small>아이템</small></button><button type="button" data-hm="turn">↻<small>방향</small></button>'+(opt.noFlee?'':B.units.some(function(q){return q.boss&&!q.dead})?'<button type="button" data-hm="flee">🏳️<small>포기</small></button>':'<button type="button" data-hm="flee">🏃<small>도망 ⭐20</small></button>');m.appendChild(e);CH.sfx('pop');
+  e.innerHTML='<button type="button" data-hm="potion">🎒<small>아이템</small></button>'+(opt.noFlee?'':B.units.some(function(q){return q.boss&&!q.dead})?'<button type="button" data-hm="flee">🏳️<small>포기</small></button>':'<button type="button" data-hm="flee">🏃<small>도망 ⭐20</small></button>');m.appendChild(e);CH.sfx('pop');
   [].forEach.call(e.querySelectorAll('[data-hm]'),function(b){b.onclick=function(ev){ev.stopPropagation();e.remove();var t=m.querySelector('.bbar [data-b="'+b.dataset.hm+'"]');if(t)t.click()}});setTimeout(function(){if(e.parentNode)e.remove()},5000)}
  /* ===== 데스크톱 전투 키보드 (2026-11-18 선생님 결정)
     방향키: 이동할 칸 / 공격할 적 / 스킬 대상 / 메뉴 고르기 · Enter: 확정 (공격할 적이 없으면 턴 끝)
