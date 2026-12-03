@@ -614,7 +614,7 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 #vgb.dead .bcv{filter:grayscale(1) brightness(.55) contrast(1.1)}
 #vgb .bhp,#vgb .bfx{position:absolute;inset:0;pointer-events:none}
 .bub{position:absolute;left:0;top:0;width:64px;margin-left:-32px;margin-top:-14px;display:flex;flex-direction:column;align-items:center;will-change:transform}
-.bub i{display:block;width:56px;height:8px;border-radius:3px;background:#2a0e0e;border:2px solid #1a0a06;box-shadow:0 0 0 1px #c8a060;overflow:hidden}
+.bub i:not(.emo){display:block;width:56px;height:8px;border-radius:3px;background:#2a0e0e;border:2px solid #1a0a06;box-shadow:0 0 0 1px #c8a060;overflow:hidden}
 .bub i b{display:block;height:100%;background:linear-gradient(#ff7a6a,#d8302a);transition:width .35s}
 .bub.me i b{background:linear-gradient(#8af07a,#2fb03a)}
 .bub.low i b{animation:blow .5s infinite alternate}
@@ -920,6 +920,13 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 
 /* 11-28 휴대폰 ⚔️ 공격 버튼 (턴 끝 위) */
 .batk{position:absolute;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-sizing:border-box;border-radius:14px;border:2px solid #ffb08a;background:linear-gradient(#e0503a,#a82418);color:#fff;font-size:22px;font-weight:800;line-height:1;box-shadow:0 3px 8px rgba(0,0,0,.35);padding:0}.batk small{font-size:11px;font-weight:800}.batk.dim{opacity:.55;filter:grayscale(.4)}.batk:active{transform:scale(.94)}
+/* 12-03 선생님: 방향 버튼(공격 버튼 위, 같은 크기) */
+.batk.bdir{border-color:#c8a060;background:linear-gradient(#6a5038,#3e2c1c)}
+/* 12-03 선생님: 머리 위 검은 줄 — 폰에서 이모지가 그림(i.emo)으로 바뀌면 체력 막대 모양이 씌워져 검은 막대로 보였음 */
+.bub i.emo{display:inline-block}
+/* 12-03 선생님: 고른 공격 대상 — 위쪽 한 줄 띠와 머리 위 🔻 */
+.btgt{position:absolute;left:50%;transform:translateX(-50%);z-index:6;max-width:calc(100% - 128px);font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;background:rgba(40,10,8,.82);border:2px solid #ff6a5a;border-radius:999px;padding:4px 14px;color:#fff;font-size:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.35)}.btgt[hidden]{display:none}.btgt .r{color:#ffb0a0}.btgt .k{color:#ffe04a}
+.bub .btsel{font-size:18px;line-height:1;margin-bottom:1px;animation:btgb .7s ease-in-out infinite alternate;filter:drop-shadow(0 1px 2px #000)}
 /* 11-29 21:48 선생님: 가로 전체화면 — 전리품·보상 목록이 가려지지 않게 */
 .gfxok{margin-top:14px;border:0;border-radius:12px;padding:10px 34px;font-size:19px;font-weight:900;color:#fff;background:linear-gradient(#5ac85a,#2a8a2a);box-shadow:0 4px 0 #145a14;cursor:pointer}
 @media (orientation:landscape) and (max-height:520px){
@@ -939,8 +946,8 @@ header.board .plaque{font-size:11px!important;padding:2px 10px!important;letter-
 .bub .btg{font-size:17px;line-height:1;margin-bottom:1px;animation:btgb .7s ease-in-out infinite alternate;filter:drop-shadow(0 1px 2px #000)}
 @keyframes btgb{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 .bub.dim{opacity:.35}
-.bub.hit i{box-shadow:0 0 0 2px #ff3a3a,0 0 8px #ff3a3a;position:relative}
-.bub.pick i{box-shadow:0 0 0 2px #fff}
+.bub.hit i:not(.emo){box-shadow:0 0 0 2px #ff3a3a,0 0 8px #ff3a3a;position:relative}
+.bub.pick i:not(.emo){box-shadow:0 0 0 2px #fff}
 .bub i .bpv{position:absolute;top:0;bottom:0;background:#fff;animation:bpvb .45s linear infinite alternate;text-decoration:none}
 @keyframes bpvb{from{opacity:1}to{opacity:.15}}
 .bub .bpvn{font-size:12px;font-weight:900;color:#ffe04a;text-shadow:0 1px 0 #000,0 0 4px #000;line-height:1.1;white-space:nowrap}
@@ -6906,7 +6913,7 @@ var DLV={sp12:11,ss11:11,cs13:13,cs14:13,qs15:14,wl13:13,wl14:13,w15:14,w15f:14,
 function dLv(u){if(window.__lv1128)return Math.max(1,(u&&u.lv)||1);var k=u&&u.k;if(!k&&u&&typeof MON!=='undefined')for(var x in MON)if(MON[x]===u){k=x;break}if(k&&DLV[k])return DLV[k];return Math.max(1,((u&&u.lv)||1)-1)}/* 11-28 선생님: 화면 레벨이 진짜 레벨 — boss1127.js에서 MON.lv를 화면 레벨로 바꾼 뒤에는 lv 그대로 *//* 표에 없는 몬스터는 원래 lv − 1 (16:56 확정, 이전 −2) */
 /* ===================== 숲 몬스터 · 턴제 전투 ===================== */
 var MIMG='vg/m_';var MPC={};
-function mpic(k){if(/^(r1|r2|f3|f4)$/.test(k))return MIMG+k+'_i0.webp';if(MPC[k])return MPC[k];try{var T=THREE,c=document.createElement('canvas');c.width=c.height=128;var R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setClearColor(0,0);
+function mpic(k){/* 12-03 선생님: 토끼·두꺼비 그림 파일이 반 앱에 없어 왼쪽 칸이 비어 있었음 → 다른 몬스터처럼 3D 모습으로 그려서 씀 */if(MPC[k])return MPC[k];try{var T=THREE,c=document.createElement('canvas');c.width=c.height=128;var R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setClearColor(0,0);
  var sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x6a5a4a,1.3));var dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(2,3,4);sc.add(dl);var g=CH.mon3d(T,k,true);g.rotation.y=.55;sc.add(g);g.userData.tick&&g.userData.tick(.016,{});
  var bb=new T.Box3().setFromObject(g),cen=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()),r=Math.max(sz.x,sz.y,sz.z);var cam=new T.PerspectiveCamera(30,1,.01,50);cam.position.set(cen.x+r*.6,cen.y+r*.5,cen.z+r*2.2);cam.lookAt(cen);R.render(sc,cam);MPC[k]=c.toDataURL();R.dispose();try{R.forceContextLoss()}catch(e){}}catch(e){MPC[k]=''}return MPC[k]}
 var MON={
@@ -8158,10 +8165,21 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
   if(k==='Escape'){stop();if(md==='dir'){KB.dir=0;return}if(md==='tgt'||md==='psk'){var n3=skbar&&skbar.querySelector('.no');n3&&n3.click();return}if(md==='card'){hideCard();return}if(md==='hm'){var oh=m.querySelector('.bhm');oh&&oh.remove();return}kbBar('flee');return}}
  window.addEventListener('keydown',kbKey,true);/* 11-28 00:16 선생님: 휴대폰 ⚔️ 공격 버튼 — 턴 끝 버튼 바로 위 · 같은 크기 · 누르면 컴퓨터 Enter처럼 사거리 안 가장 가까운 적을 바로 공격 (세로·가로 모두) */
  (function(){var ab=document.createElement('button');ab.type='button';ab.className='batk';ab.innerHTML='⚔️<small>공격</small>';ab.hidden=true;m.appendChild(ab);
+  /* 12-03 선생님: 「방향」 버튼 — 공격 버튼 바로 위에 같은 크기로, 내 턴이면 언제든(공격한 뒤에도) 한 번 누를 때마다 한 칸씩 돌아감 */var dbn=document.createElement('button');dbn.type='button';dbn.className='batk bdir';dbn.innerHTML='↻<small>방향</small>';dbn.hidden=true;m.appendChild(dbn);
+  /* 12-03 선생님: 공격할 몬스터를 고르면 ① 위쪽(TURN 아래) 한 줄 띠 「🔻 이름 Lv · 예상 피해」 ② 그 몬스터 머리 위 🔻 + 발밑 빨간 칸 — 화면을 가리지 않게 작게 (🔻은 게임에서 다른 뜻으로 안 쓰는 표시) */
+  var tgb=document.createElement('div');tgb.className='btgt';tgb.hidden=true;m.appendChild(tgb);var tgM=new T.Mesh(new T.PlaneGeometry(.92,.92),new T.MeshBasicMaterial({color:0xff2a2a,transparent:true,opacity:.42,depthWrite:false}));tgM.rotation.x=-Math.PI/2;tgM.renderOrder=3;tgM.visible=false;sc.add(tgM);var tgU=null,tgK='';
+  setInterval(function(){try{if(!m.isConnected)return;var u=B.sel,ok=u&&!u.dead&&!u.hero&&B.phase==='player'&&!B.acted&&!B.tsk&&!B.psk&&!B.over&&inAtk(u);
+   if(tgU&&tgU!==(ok?u:null)){try{var o0=tgU.el&&tgU.el.querySelector('.btsel');o0&&o0.remove()}catch(_){}tgU=null}
+   if(!ok){tgb.hidden=true;tgM.visible=false;tgK='';return}
+   if(tgU!==u){tgU=u;if(u.el&&!u.el.querySelector('.btsel')){var sp=document.createElement('span');sp.className='btsel';sp.textContent='🔻';u.el.insertBefore(sp,u.el.firstChild)}}
+   tgM.visible=true;tgM.position.set(u.wx,(u.wy!=null?u.wy:0)+.04,u.wz);
+   var pv=0;try{pv=dmgPrev(u).dmg|0}catch(_){}var k=u.nm+'|'+dLv(u)+'|'+pv+'|'+Math.max(0,u.hp|0);if(k!==tgK){tgK=k;tgb.innerHTML='🔻 <b>'+esc(u.nm)+'</b> Lv.'+dLv(u)+' · 예상 피해 <b class="r">-'+pv+'</b>'+(pv>=u.hp?' <span class="k">💀 쓰러져요</span>':'')}
+   var tb=m.querySelector('.bturn'),mr=m.getBoundingClientRect();if(tb){var rt=tb.getBoundingClientRect(),y=rt.bottom-mr.top+6;tgb.hidden=false;var bw=tgb.offsetWidth,bl=(mr.width-bw)/2;[].forEach.call(m.querySelectorAll('.borderT,.bmini,.bminiT'),function(e){var r2=e.getBoundingClientRect();if(!r2.width||r2.bottom-mr.top<y||r2.top-mr.top>y+30)return;if(r2.right-mr.left>bl&&r2.left-mr.left<bl+bw)y=Math.max(y,r2.bottom-mr.top+6)});tgb.style.top=y+'px'}tgb.hidden=false}catch(_){}},150);
+  dbn.onclick=function(ev){ev.stopPropagation();if(BT!==B||B.over||B.stop||B.auto||B.phase!=='player'){CH.sfx('deny');return}var F=[[0,1],[1,0],[0,-1],[-1,0]],i=F.findIndex(function(f){return f[0]===H.f[0]&&f[1]===H.f[1]});H.f=F[(i+1)%4];place(H);CH.sfx('tick');msg('↻ 방향을 바꿨어요 (뒤를 보이면 더 아파요!)','',1100)};
   ab.onclick=function(ev){ev.stopPropagation();if(BT!==B||B.over||B.stop||B.auto||B.phase!=='player'||B.acted)return;if(B.tsk){tskFire();return}if(B.psk&&skbar){var g0=skbar.querySelector('.go');if(g0)g0.click();else{CH.sfx('deny');msg('지금은 이 스킬을 쓸 수 없어요','',1100)}return}if(B.sel&&!B.sel.dead&&!B.sel.hero&&inAtk(B.sel)){var su=B.sel;try{var oh0=m.querySelector('.bhm');oh0&&oh0.remove();hideCard()}catch(_){}heroAttack(su);return}/* 12-01 선생님: 내가 고른 적을 먼저 공격 */var L=kbAtkList();if(!L.length){CH.sfx('deny');msg('사거리 안에 공격할 수 있는 적이 없어요 · 가까이 가 보세요','',1600);return}
    L.sort(function(a,b){var da=Math.abs(a.x-H.x)+Math.abs(a.z-H.z),db=Math.abs(b.x-H.x)+Math.abs(b.z-H.z);return da-db||a.hp-b.hp});var au=L[0];try{var oh=m.querySelector('.bhm');oh&&oh.remove();hideCard()}catch(_){}var fx=au.x-H.x,fz=au.z-H.z;H.f=Math.abs(fx)>=Math.abs(fz)?[Math.sign(fx),0]:[0,Math.sign(fz)];place(H);heroAttack(au)};
   var fine=false;try{fine=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches)}catch(_){}
-  var iv=setInterval(function(){try{if(!m.isConnected||B.over||BT!==B){ab.hidden=true;if(B.over||BT!==B)clearInterval(iv);return}var be=m.querySelector('.bend');/* 11-29 22:38 선생님: 「이동 취소」는 공격 버튼과 같은 네모 크기로 공격 버튼 바로 왼쪽(스킬 버튼 위) · 다섯 버튼 가로·세로 간격 똑같이 */var GAP=8;try{var skB=m.querySelector('.bbar .bsk'),mr0=m.getBoundingClientRect(),un=m.querySelector('.bundo');if(be&&skB){var rb=be.getBoundingClientRect(),rs=skB.getBoundingClientRect();GAP=Math.max(4,Math.round(rb.left-rs.right));var auB=m.querySelector('.bbar .bauto');if(auB&&auB.offsetWidth){auB.style.setProperty('margin','0','important');if(Math.abs(auB.offsetWidth-rb.width)>.5)auB.style.setProperty('width',rb.width+'px','important')}if(un&&!un.hidden){if(!un.classList.contains('sq')){un.classList.add('sq');un.innerHTML='↶<small>이동 취소</small>'}var us=un.style;us.left=(rs.left-mr0.left)+'px';us.top=(rb.top-mr0.top-rb.height-GAP)+'px';us.width=rb.width+'px';us.height=rb.height+'px'}}}catch(_){}var show=be&&kbVis(be)/* 12-01 선생님: 컴퓨터에서도 공격 버튼 */&&B.phase==='player'&&!B.acted&&!B.auto;ab.hidden=!show;if(!show)return;var skm=!!(B.tsk||B.psk);if(ab._skm!==skm){ab._skm=skm;ab.innerHTML=skm?'✨<small>스킬 발동</small>':'⚔️<small>공격</small>'}
+  var iv=setInterval(function(){try{if(!m.isConnected||B.over||BT!==B){ab.hidden=true;if(B.over||BT!==B)clearInterval(iv);return}var be=m.querySelector('.bend');/* 11-29 22:38 선생님: 「이동 취소」는 공격 버튼과 같은 네모 크기로 공격 버튼 바로 왼쪽(스킬 버튼 위) · 다섯 버튼 가로·세로 간격 똑같이 */var GAP=8;try{var skB=m.querySelector('.bbar .bsk'),mr0=m.getBoundingClientRect(),un=m.querySelector('.bundo');if(be&&skB){var rb=be.getBoundingClientRect(),rs=skB.getBoundingClientRect();GAP=Math.max(4,Math.round(rb.left-rs.right));var auB=m.querySelector('.bbar .bauto');if(auB&&auB.offsetWidth){auB.style.setProperty('margin','0','important');if(Math.abs(auB.offsetWidth-rb.width)>.5)auB.style.setProperty('width',rb.width+'px','important')}if(un&&!un.hidden){if(!un.classList.contains('sq')){un.classList.add('sq');un.innerHTML='↶<small>이동 취소</small>'}var us=un.style;us.left=(rs.left-mr0.left)+'px';us.top=(rb.top-mr0.top-rb.height-GAP)+'px';us.width=rb.width+'px';us.height=rb.height+'px'}}}catch(_){}var dshow=be&&kbVis(be)&&B.phase==='player'&&!B.auto;dbn.hidden=!dshow;if(dshow){var rd=be.getBoundingClientRect(),md=m.getBoundingClientRect();dbn.style.left=(rd.left-md.left)+'px';dbn.style.top=(rd.top-md.top-2*(rd.height+GAP))+'px';dbn.style.width=rd.width+'px';dbn.style.height=rd.height+'px'}var show=be&&kbVis(be)/* 12-01 선생님: 컴퓨터에서도 공격 버튼 */&&B.phase==='player'&&!B.acted&&!B.auto;ab.hidden=!show;if(!show)return;var skm=!!(B.tsk||B.psk);if(ab._skm!==skm){ab._skm=skm;ab.innerHTML=skm?'✨<small>스킬 발동</small>':'⚔️<small>공격</small>'}
    var r=be.getBoundingClientRect(),mr=m.getBoundingClientRect();ab.style.left=(r.left-mr.left)+'px';ab.style.top=(r.top-mr.top-r.height-GAP)+'px';ab.style.width=r.width+'px';ab.style.height=r.height+'px';ab.classList.toggle('dim',B.tsk?!B.tskSel:B.psk?!(skbar&&skbar.querySelector('.go')):!kbAtkList().length)}catch(_){}},120)})();KB.iv=setInterval(function(){try{kbSync()}catch(_){}},90);window.__kb=function(){return{md:kbMode(),c:KB.c,h:[H.x,H.z],vis:!!(KB.mesh&&KB.mesh.visible),moved:B.moved,acted:B.acted,ph:B.phase,turn:B.turn,arch:!!H.arch,sel:(m.querySelector('.kbsel')||{}).textContent||''}};
  try{if(window.matchMedia&&matchMedia('(pointer:fine)').matches)setTimeout(function(){if(!B.over&&!B.stop)msg('⌨️ 방향키로 칸·적 고르기 · <b>Enter</b> 확정 · <b>Space</b> 스킬 · <b>Ctrl</b> 아이템·방향 · <b>Esc</b> 도망','',3800)},6800)}catch(e){}
  function tap(cx,cy){if(B.over)return;if(!card.hidden&&card.querySelector('.bsks')){hideCard();CH.sfx('tick');return}var r0=cv.getBoundingClientRect();var oh=m.querySelector('.bhm');if(oh)oh.remove();
