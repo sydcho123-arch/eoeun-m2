@@ -10948,7 +10948,7 @@ function rkParse(t){try{t=decodeURIComponent(t)}catch(e){}var p=String(t||'').sp
 function rkLib(src,ok,cb){if(ok())return cb(true);var s=document.createElement('script');s.src=src;s.onload=function(){cb(!!ok())};s.onerror=function(){cb(false)};document.head.appendChild(s)}
 function rankQR(){CH.sfx('pop');var l=L(),p=panel('🏆 랭킹 등록','<div class="rkq"><div class="rkqr">QR을 만드는 중…</div><b>'+esc(rkCls())+' · '+esc(ST().nm||'이름없음')+'</b><span>Lv.'+l.lv+' · '+Math.floor(l.g||0)+'%</span><small>이 화면을 선생님께 보여 주세요! 선생님이 찍으면 전광판에 올라가요.</small></div>');
  rkLib('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',function(){return typeof qrcode==='function'},function(ok){var box=p.querySelector('.rkqr');if(!box)return;if(!ok){box.textContent='QR을 만들지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';return}
-  try{var q=qrcode(0,'M');q.addData(encodeURIComponent(rkPayload()));q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:3,scalable:true})}catch(e){box.textContent='QR을 만들지 못했어요.'}})}
+  try{if(window.__rkBkQR){window.__rkBkQR(p,box,encodeURIComponent(rkPayload()));return}var q=qrcode(0,'M');q.addData(encodeURIComponent(rkPayload()));q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:3,scalable:true})}catch(e){box.textContent='QR을 만들지 못했어요.'}})}
 function rkSorted(rows){return rows.slice().sort(function(a,b){return b[2]-a[2]||b[3]-a[3]||String(a[1]).localeCompare(String(b[1]))})}
 function rankBoard(){CH.sfx('pop');var R=rkSorted(RANKDATA.rows||[]),me=ST().nm||'',mc=rkCls(),h='';
  if(!R.length)h='<div class="rkempty">아직 등록된 순위가 없어요.<br>🏆 랭킹 등록을 눌러 QR을 선생님께 보여 주세요!</div>';
@@ -15102,6 +15102,52 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 window.__chBk={make:make,parse:parse,apply:apply,open:open};
 setTimeout(function(){try{var S=X.st(),n=Date.now(),dk=X.dk();if(S.ch&&(!S.bk||n-S.bk>3*864e5)&&S.bkn!==dk){S.bkn=dk;X.sv();X.toast('💾 내 기록 코드를 저장해 두면 사라져도 되살릴 수 있어요! (🏅 레벨 → 기록 저장)',true)}}catch(e){}},6000);
 })();
+</script>
+<script>
+/* ===== 2026-12-06 선생님: 랭킹 QR에 내 기록 백업도 함께 — 아이디가 초기화되면 선생님이 보관한 QR로 「내 기록 코드(EE1Z)」를 만들어 되살림
+   QR 글자 = encodeURIComponent(R2 랭킹) [Byte] + " EB쪽/전체/표시/길이 " + base45(deflate-raw(백업)) [Alphanumeric]
+   백업 = JSON{c:반,t:시각,s:ST(별 기록 log·하루 기록 d·강화 기록 enhLog 뺌),z:[[퀴즈id,최고,문항수,마지막,푼 횟수,PERFECT수(최대6),UNB]]} + "\n" + 검증값
+   기록이 많으면 QR을 여러 장으로 나눔(넘기면서 모두 찍기) ===== */
+(function(){
+var X=window.__CHX;if(!X)return;
+var LABEL=(typeof CLASS_LABEL!=='undefined'?CLASS_LABEL:'');
+var SALT='eoeun-bk-2026',PER=1350;
+var B45='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+function b45(u){var o='';for(var i=0;i<u.length;i+=2){if(i+1<u.length){var x=u[i]*256+u[i+1];o+=B45[x%45]+B45[Math.floor(x/45)%45]+B45[Math.floor(x/2025)]}else{var y=u[i];o+=B45[y%45]+B45[Math.floor(y/45)]}}return o}
+function hsh(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
+function js(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function isP(s,n){return n===25?s>=24:s>=n}
+function qsum(S){var ids={},out=[],Q=S.q||{},U=S.u||{};
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),m=/^qz[lhu]?:(.+)$/.exec(k||'');if(m)ids[m[1]]=1}}catch(e){}
+ Object.keys(Q).concat(Object.keys(U)).forEach(function(k){ids[k]=1});
+ Object.keys(ids).forEach(function(id){var r=js('qz:'+id)||{},H=js('qzh:'+id)||{},L=js('qzl:'+id)||[];if(!L.length&&H.h)L=H.h;
+  var best=r.best||0,n=r.n||0,pf=0,pp=0;L.forEach(function(e){if(!e)return;if(e.s>best)best=e.s;if(!n&&e.n)n=e.n;if(e.n>0&&e.s>=e.n)pf++;if(isP(e.s,e.n))pp++});
+  if(!pf&&n>0&&best>=n)pf=1;
+  var u=0;try{u=(localStorage.getItem('qzu:'+id)||pp>=5)?1:0}catch(e){}
+  var a=[id,best,n,r.last!=null?r.last:best,H.c||L.length||(n?1:0),Math.min(6,pf),u,Q[id]||0,U[id]?1:0];while(a.length>1&&!a[a.length-1])a.pop();out.push(a)});
+ return out}
+function rnd(o){if(Array.isArray(o)){for(var i=0;i<o.length;i++)o[i]=rnd(o[i]);return o}if(o&&typeof o==='object'){for(var k in o)o[k]=rnd(o[k]);return o}if(typeof o==='number'&&o%1!==0&&Math.abs(o)<1e9)return Math.round(o*100)/100;return o}
+function pack(){var s=JSON.parse(JSON.stringify(X.st()));delete s.log;delete s.d;try{if(s.vg)delete s.vg.enhLog}catch(e){}
+ var z=qsum(s);delete s.q;delete s.u;rnd(s);var j=JSON.stringify({c:LABEL,t:Date.now(),s:s,z:z});return j+'\n'+hsh(j+SALT)}
+function zip(str){var st=new CompressionStream('deflate-raw'),w=st.writable.getWriter();w.write(new TextEncoder().encode(str));w.close();return new Response(st.readable).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+function draw(box,txt,i,parts,tag){var q=qrcode(0,'M');if(i===0&&txt)q.addData(txt,'Byte');var d=parts[i];q.addData(' EB'+(i+1)+'/'+parts.length+'/'+tag+'/'+d.length+' '+d,'Alphanumeric');q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:3,scalable:true})}
+function plain(box,txt){var q=qrcode(0,'M');q.addData(txt);q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:3,scalable:true})}
+window.__rkBkPack=pack;window.__rkBkB45=b45;window.__rkBkZip=zip;
+window.__rkBkQR=function(p,box,txt){
+ if(typeof CompressionStream==='undefined'||typeof TextEncoder==='undefined'){plain(box,txt);return}
+ var str;try{str=pack()}catch(e){plain(box,txt);return}
+ zip(str).then(function(u){var t=b45(u),parts=[],tag=(Date.now()%46656).toString(36).toUpperCase();
+  var N=Math.max(1,Math.ceil(t.length/PER)),sz=Math.ceil(t.length/N);for(var i=0;i<N;i++)parts.push(t.slice(i*sz,(i+1)*sz));
+  var cur=0;draw(box,txt,0,parts,tag);
+  var info=document.createElement('div');info.className='rkbk';
+  if(N>1){info.innerHTML='<div class="rkbkn"><button type="button" data-d="-1">◀</button><b>QR <i>1</i> / '+N+'</b><button type="button" data-d="1">▶</button></div><div class="rkbkt">💾 내 기록 백업이 들어 있어서 QR이 <b>'+N+'장</b>이에요.<br>▶ 를 눌러 넘기면서 <b>모두</b> 찍어 주세요!</div>';
+   info.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-d]');if(!b)return;e.preventDefault();cur=(cur+(+b.getAttribute('data-d'))+N)%N;try{draw(box,txt,cur,parts,tag)}catch(_){}info.querySelector('i').textContent=cur+1;try{CH.sfx('pop')}catch(_){}})}
+  else info.innerHTML='<div class="rkbkt">💾 내 기록 백업도 이 QR에 함께 들어 있어요.</div>';
+  try{box.parentNode.insertBefore(info,box.nextSibling)}catch(e){}
+ }).catch(function(){try{plain(box,txt)}catch(e){box.textContent='QR을 만들지 못했어요.'}})};
+try{var css=document.createElement('style');css.textContent='.rkbk{margin:2px 0 4px;text-align:center}.rkbkn{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0}.rkbkn button{width:44px;height:34px;border-radius:10px;border:2px solid #a9784a;background:#fff7d6;box-shadow:0 2px 0 #7d5632;font-size:16px;color:#8a5a00;cursor:pointer}.rkbkn b{font-size:16px;color:#8a5a00}.rkbkt{font-size:12.5px;color:#8a5a00;line-height:1.45}';document.head.appendChild(css)}catch(e){}
+})();
+
 </script>
 <div id="pgver" style="text-align:center;font-size:10px;color:#a89a84;padding:6px 0 10px">v1118-1655</div><script>setTimeout(function(){try{var v=document.getElementById("pgver");if(window.__verE&&window.__verE.length){v.textContent="v1118-1655 ⚠ "+window.__verE[0]}else{v.textContent="v1118-1655 ✓"+(document.querySelector(".rkb1")?" R":" r0")}}catch(e){}},3000)</script><style id="student-mode">.chgift,.chgift2,.chgift3,.chgift4,.chgift5,.mnqp{display:none!important}</style><script>(function(){function z(){try{["__vgT","__vgP","__vgB","__vg"].forEach(function(k){try{delete window[k]}catch(e){window[k]=undefined}})}catch(e){}}z();setTimeout(z,0);setTimeout(z,1500);addEventListener("load",z)})();</script></body>
 </html>
