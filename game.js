@@ -5632,7 +5632,7 @@ function openForest(sp,zone){if(zone)zoneSet(zone);else zoneSet(FZ);var Z=ZONES[
  setTimeout(function(){var q=QS();q.zv=q.zv||{};if(!q.zv[FZ]){q.zv[FZ]=Date.now();X.sv();zoneBanner(Z.nm)}},700)}
 function zoneBanner(t){var o=document.createElement('div');o.className='zban';o.innerHTML='<small>새로운 지역</small><b>'+esc(t)+'</b>';document.body.appendChild(o);CH.sfx('enter');setTimeout(function(){o.classList.add('out')},2200);setTimeout(function(){o.remove()},2900)}
 function closeForest(){clearDrops();stopWorld();var m=$('vgf');if(m)m.classList.remove('on');if(FZ!=='1-1'){var Z=ZONES[FZ],back=Z.exits[0];openForest(back.sp,back.to)}else openVillage(false,[33.4,-32.8])}
-function goZone(e){if(CAMP&&CAMP.woke&&FZ==='1-4'&&e&&e.to!=='village'){return}/* 11/20: 여왕거미 둥지(동굴 1-3)는 Lv.13부터 */if(e&&e.to==='c3'&&!QS().boss_qs15){var lv=1;try{lv=window.__chLv.info().lv}catch(_){}if(lv<13){CH.sfx('deny');var tn=Date.now();if(!window.__c3T||tn-window.__c3T>3000){window.__c3T=tn;/* 11-30 선생님: 말풍선 대신 확인 버튼이 있는 안내창 */try{X.ask('🕸️ 여왕거미 둥지 · Lv.13부터','안쪽에서 무시무시한 기운이 흘러나온다… 지금 내 실력으로는 위험해.\n\n여왕거미 둥지(동굴 1-3)는 Lv.13부터 들어갈 수 있어요.\n지금 Lv.'+lv+' · 레벨을 더 올리고 다시 와요!','알겠어요','닫기',null);var aa=document.getElementById('chA');var nb=aa&&aa.querySelector('.n');if(nb)nb.style.display='none'}catch(_){think('안쪽에서 무시무시한 기운이 흘러나온다… 지금 내 실력으로는 위험해. (여왕거미 둥지는 Lv.13부터 들어갈 수 있어요 · 지금 Lv.'+lv+')')}}try{var W=WORLD;if(W&&W.P)W.P.z=Math.max(W.P.z,-17.4)}catch(_){}return}}/* 11-27 선생님: 지하 1-3·1-4는 Lv.18부터 */if(e&&(e.to==='u3'||e.to==='u4')){var lu=1;try{lu=window.__chLv.info().lv}catch(_){}if(lu<18){CH.sfx('deny');var tu=Date.now();if(!window.__u3T||tu-window.__u3T>3000){window.__u3T=tu;think('앞에서 엄청난 기운이 느껴진다… 아직은 무리야. (이 앞은 Lv.18부터 들어갈 수 있어요 · 지금 Lv.'+lu+')')/* 11-30 선생님: 아직 안 간 곳 이름은 미리 보이지 않게 */}try{var W2=WORLD;if(W2&&W2.P)W2.P.z=Math.max(W2.P.z,-17.4)}catch(_){}return}}if(e.to==='village'){unlay('vgf',closeForest);return}if(!ZONES[e.to]){CH.sfx('deny');X.toast('🚧 '+e.lb+'는 아직 준비 중이에요! (다음 단계에서 열려요)');return}
+function goZone(e){if(CAMP&&CAMP.woke&&FZ==='1-4'&&e&&e.to!=='village'){return}/* 11/20: 여왕거미 둥지(동굴 1-3)는 Lv.13부터 */if(e&&e.to==='c3'&&!QS().boss_qs15){var lv=1;try{lv=window.__chLv.info().lv}catch(_){}if(lv<13){CH.sfx('deny');var tn=Date.now();if(!window.__c3T||tn-window.__c3T>3000){window.__c3T=tn;/* 11-30 선생님: 말풍선 대신 확인 버튼이 있는 안내창 */try{X.ask('🕸️ 여왕거미 둥지 · Lv.13부터','안쪽에서 무시무시한 기운이 흘러나온다… 지금 내 실력으로는 위험해.\n\n여왕거미 둥지(동굴 1-3)는 Lv.13부터 들어갈 수 있어요.\n지금 Lv.'+lv+' · 레벨을 더 올리고 다시 와요!','알겠어요','닫기',null);var aa=document.getElementById('chA');var nb=aa&&aa.querySelector('.n');if(nb)nb.style.display='none'}catch(_){think('안쪽에서 무시무시한 기운이 흘러나온다… 지금 내 실력으로는 위험해. (여왕거미 둥지는 Lv.13부터 들어갈 수 있어요 · 지금 Lv.'+lv+')')}}try{var W=WORLD;if(W&&W.P)W.P.z=Math.max(W.P.z,-17.4)}catch(_){}return}}/* 11-27 선생님: 지하 1-3·1-4는 Lv.18부터 */if(e&&(e.to==='u3'||e.to==='u4')){var lu=1;try{lu=window.__chLv.info().lv}catch(_){}if(lu<18){CH.sfx('deny');var tu=Date.now();if(!window.__u3T||tu-window.__u3T>3000){window.__u3T=tu;/* 12-14 선생님: 말풍선 대신 확인 버튼이 있는 안내창 (1-3·1-4 Lv.18) */try{X.ask('⬇️ 이 앞은 Lv.18부터','앞에서 엄청난 기운이 느껴진다… 아직은 무리야.\n\n이 앞(지하 1-3)은 Lv.18부터 들어갈 수 있어요.\n지금 Lv.'+lu+' · 레벨을 더 올리고 다시 와요!','알겠어요','닫기',null);var ab=document.getElementById('chA');var nb2=ab&&ab.querySelector('.n');if(nb2)nb2.style.display='none'}catch(_){think('앞에서 엄청난 기운이 느껴진다… 아직은 무리야. (이 앞은 Lv.18부터 들어갈 수 있어요 · 지금 Lv.'+lu+')')}/* 11-30 선생님: 아직 안 간 곳 이름은 미리 보이지 않게 */}try{var W2=WORLD;if(W2&&W2.P)W2.P.z=Math.max(W2.P.z,-17.4)}catch(_){}return}}if(e.to==='village'){unlay('vgf',closeForest);return}if(!ZONES[e.to]){CH.sfx('deny');X.toast('🚧 '+e.lb+'는 아직 준비 중이에요! (다음 단계에서 열려요)');return}
  clearDrops();stopWorld();var tz=e.to,Z2=ZONES[tz],sp=e.sp||Z2.spawn;try{if(/^u[2-5]$/.test(tz)){var qv=QS();qv.uSeen=qv.uSeen||{};if(!qv.uSeen[tz]){qv.uSeen[tz]=1;X.sv()}}}catch(_){}
  var m=$('vgf');if(m)m.classList.remove('on');try{if(LY.some(function(x){return x.n==='vgf'})){LRAW.vgf=function(){};layerClose('vgf')}}catch(_){}setTimeout(function(){openForest(sp,tz)},60)}
 /* 11-30 선생님: 지하의 아직 안 가 본 곳은 표지판·버튼에 번호만 (예: ⬇️ 지하 1-3) — 들어가 본 뒤에 이름이 보임 */
@@ -7504,7 +7504,7 @@ function qSteps(){var q=QS(),r=readyInfo(),qq=q.q||0,e=EQ(),HN=['하늘이네','
  if(!q.u5done)return{ch:C2,nm:'지하 낭떠러지',desc:'계단이 무너졌어요. 마을로는 돌아갈 수 없고, 나가기 버튼은 칠판으로만 나가요. 앞으로 나아가요.',items:[it(q.boss_gm19,q.boss_gm19?'1-3 도끼창 골렘 장군 쓰러뜨리기':'더 깊은 곳으로 내려가기',q.boss_gm19?'':'지하 낭떠러지 1-1 ~ 1-3'),it(q.boss_gb20,q.boss_gb20?'1-4 고대 골렘 쓰러뜨리기':'가장 깊은 곳(1-4)으로'),it(false,'푸른 수정구','빛의 제단')],seq:1};
  var rv=q.rv||{};if(q.lv19end)return{ch:'Lv.19까지의 이야기 — 끝',nm:'Lv.20 준비 중',desc:'두 사람은 물의 나라로 떠났어요. 다음 이야기를 기다려 주세요.',items:[]};
  if(!rv.arr)return{ch:'1장 · 불타 버린 마을',nm:'마을로',desc:'이틀 만에 깨어났어요. 바람에 탄내가 섞여 있어요.',items:[it(false,'별빛 마을로 돌아가기')]};
- return{ch:'1장 · 불타 버린 마을',nm:'남은 것들',desc:'마을이 불에 탔어요. 둘러보며 무슨 일이 있었는지 알아봐요.',items:[it(rv.dan,'단비네 집터'),it(rv.forge,rv.forge?'무너진 대장간 · 루비 누나의 갑옷 챙기기':'무너진 대장간'),it(rv.chief,'촌장님 댁'),it(rv.sham,'주술사 할머니의 집'),it(rv.snp,rv.snp?'다친 군사들의 이야기':'남쪽 성문 근처 둘러보기',rv.snp?'남쪽 성문 근처':''),(function(){var c=window.__rvPpl?window.__rvPpl():{n:0,t:0};return it(c.t&&c.n>=c.t,'마을 사람들 이야기 듣기 ('+c.n+' / '+c.t+'명)','다친 사람들에게 말을 걸어 보세요')})(),(function(){var c=[];try{c=window.__chLv.conds(20).slice(0,5)}catch(e){}var n=c.filter(function(x){return x.ok!=null?x.ok:x.v>=1}).length;return it(c.length&&n===c.length,'떠날 준비 ('+n+' / '+c.length+')','Lv.19 게이지 100% · Lv.10 이후 앱 2시간 · 필기장 2시간 · 숏츠 30회 · 문법 12개 BETTER 이상 (문법마다 1세트)')})(),it(rv.end,'남쪽 성문에서 마을 떠나기')]}}
+ return{ch:'1장 · 불타 버린 마을',nm:'남은 것들',desc:'마을이 불에 탔어요. 둘러보며 무슨 일이 있었는지 알아봐요.',items:[it(rv.dan,'단비네 집터'),it(rv.forge,rv.forge?'무너진 대장간 · 루비 누나의 갑옷 챙기기':'무너진 대장간'),it(rv.chief,'촌장님 댁'),it(rv.sham,'주술사 할머니의 집'),it(rv.snp,rv.snp?'다친 군사들의 이야기':'남쪽 성문 근처 둘러보기',rv.snp?'남쪽 성문 근처':''),it(rv.podae,rv.podae?'왕궁길 문 앞 · 그을린 해 무늬 포대기':'왕궁길 문 앞 둘러보기','촌장님 댁 옆'),(function(){var c=window.__rvPpl?window.__rvPpl():{n:0,t:0};return it(c.t&&c.n>=c.t,'마을 사람들 이야기 듣기 ('+c.n+' / '+c.t+'명)','다친 사람들에게 말을 걸어 보세요')})(),(function(){var c=[];try{c=window.__chLv.conds(20).slice(0,5)}catch(e){}var n=c.filter(function(x){return x.ok!=null?x.ok:x.v>=1}).length;return it(c.length&&n===c.length,'떠날 준비 ('+n+' / '+c.length+')','Lv.19 게이지 100% · Lv.10 이후 앱 2시간 · 필기장 2시간 · 숏츠 30회 · 문법 12개 BETTER 이상 (문법마다 1세트)')})(),it(rv.end,'남쪽 성문에서 마을 떠나기')]}}
 /* 11-30 선생님: 아직 안 나온 일은 보이지 않게 (스포 방지) — 순서대로 하는 퀘스트는 끝낸 것 + 지금 할 것 1개만 */
 function qVis(S){if(!S)return S;var L=S.items,hid=S.more?1:0;if(S.seq){var c=0;L=L.filter(function(x){if(x.ok)return true;if(!c){c=1;return true}hid=1;return false})}return{L:L,hid:hid}}
 questPanel=function(){var S=qSteps();if(!S){X.toast('📜 아직 받은 퀘스트가 없어요 · 마을 사람들에게 말을 걸어 봐요');return}
@@ -9084,7 +9084,7 @@ setTimeout(function(){var _g=goZone;goZone=function(e){var u=typeof FZ==='string
   if(FZ==='pz'&&e&&e.to==='village'){if(fstLock()){CH.sfx('deny');var tn3=Date.now();if(!window.__fsT||tn3-window.__fsT>2500){window.__fsT=tn3;think('지금은 축제 기간이야! 마을로는 축제가 끝나고 돌아가자.')}try{var W3=WORLD;if(W3&&W3.P)W3.P.z=Math.min(W3.P.z,48.5)}catch(_){}return}toVillageAt([8.2,-38.6]);return}
   if(u&&e&&e.to==='village'&&!window.__uExit){CH.sfx('deny');think('…길이 막혔다. 여기서는 마을로 돌아갈 수 없어.');return}
   if(u&&e&&e.to==='u4'&&!QS().boss_gm19){CH.sfx('deny');var tn=Date.now();if(!window.__u3T||tn-window.__u3T>3000){window.__u3T=tn;think('거대한 도끼창 골렘 장군이 아래로 가는 길을 막고 서 있다… 저 녀석을 쓰러뜨려야 지나갈 수 있어.')}try{var W=WORLD;if(W&&W.P)W.P.z=Math.max(W.P.z,-16.6)}catch(_){}return}
-  if(u&&e&&TRIAL[e.to]&&TRIAL[e.to].from===FZ&&!trialDone(e.to)){CH.sfx('deny');var tn2=Date.now();if(!window.__trT||tn2-window.__trT>2500){window.__trT=tn2;think('푸른 빛의 벽이 통로를 막고 있다… 옆의 석판: 「골렘의 시련을 통과한 자만이 지나갈 수 있다」')}try{var W2=WORLD;if(W2&&W2.P)W2.P.z=Math.max(W2.P.z,-16.6)}catch(_){}return}
+  /* 12-14 선생님: 1-3·1-4는 Lv.18 안내가 시련 안내보다 먼저 나오게 (Lv.17이면 석판 말풍선만 보이고 Lv.18 안내가 안 나오던 것) */if(u&&e&&(e.to==='u3'||e.to==='u4')){var l18=1;try{l18=window.__chLv.info().lv}catch(_){}if(l18<18)return _g.apply(this,arguments)}if(u&&e&&TRIAL[e.to]&&TRIAL[e.to].from===FZ&&!trialDone(e.to)){CH.sfx('deny');var tn2=Date.now();if(!window.__trT||tn2-window.__trT>2500){window.__trT=tn2;think('푸른 빛의 벽이 통로를 막고 있다… 옆의 석판: 「골렘의 시련을 통과한 자만이 지나갈 수 있다」')}try{var W2=WORLD;if(W2&&W2.P)W2.P.z=Math.max(W2.P.z,-16.6)}catch(_){}return}
   if(e&&e.to==='u5'&&!window.__uGo)return;
   return _g.apply(this,arguments)};
  var _c=closeForest;closeForest=function(){if(FZ==='pz'&&WORLD&&WORLD.zone==='pz'){if(fstLock()){try{lay('vgf',closeForest)}catch(_){}X.ask('📋 칠판으로 나갈까요?','축제 기간에는 마을로 돌아갈 수 없어요. 칠판으로 나갔다가 다시 들어오면 왕궁 광장 축제에서 이어져요.','📋 칠판으로 나가기','계속 즐기기',function(){uLeave();setTimeout(function(){try{X.toast('📋 칠판으로 나왔어요 · 다시 들어가면 축제 광장에서 이어져요')}catch(e){}},450)});return}toVillageAt([8.2,-38.6]);return}
@@ -10451,6 +10451,10 @@ function RV(){var q=QS();q.rv=q.rv||{};return q.rv}
 ZONES.rv={nm:'불타 버린 별빛 마을',size:90,ruin:1,nMon:0,pool:['r1'],path:VPATH,ponds:[],spawn:[0,35],
  exits:[]/* 12-09 선생님: 불타 버린 마을에서는 숲 1-1로 못 나감 — 남쪽 성문으로만 */,traps:{spike:0,spore:0,acorn:0,dmg:0},chests:[]};
 CH.ITEMDB.rubyar={ic:'🛡️',nm:'루비 누나의 갑옷',slot:'bd',def:4,hp:90,nosell:1,p:0,d:'루비 누나가 아버지의 망치로 두드려 만든 갑옷. 재가 묻었지만 멀쩡하다. 안쪽에 작게 「무사히 돌아와」라고 새겨져 있다'};
+CH.ITEMDB.podae={ic:'🌞',nm:'그을린 해 무늬 포대기',nosell:1,nosale:1,p:0,d:'왕궁길 문 앞, 쓰러진 요람에서 쏟아져 있던 하얀 이불. 귀퉁이에 금실로 수놓은 해 무늬가 그을린 채 남아 있다. 끝까지 문을 지킨 경비병이 부탁하며 건네주었다'};
+/* 12-14 선생님: 포대기 조각 — 남쪽 성문을 나가려면 꼭 있어야 함(Lv.19 진행 조건). 가방이 꽉 차 있으면 나중에 받기 · 이미 Lv.19를 지난 기록이면 저절로 넣어 막히지 않게 */
+function podaeGive(){var rv=RV();rv.podae=1;try{if(CH.itemCount('podae')<1){if(CH.canAdd('podae',1))CH.addItem('podae',1);else{var q=QS();q.pend=q.pend||[];if(!q.pend.some(function(x){return x[0]==='podae'}))q.pend.push(['podae',1])}}}catch(e){}X.sv()}
+setTimeout(function(){try{var q=QS(),rv=q.rv||{};if((rv.end||q.lv19end)&&!rv.podae){q.rv=rv;podaeGive()}}catch(e){}},1500);
 CH.ITEMDB.rubyknot={ic:'🎀',nm:'루비 누나의 매듭 장식',slot:'ac',def:1,hp:30,luk:1,nosell:1,p:0,d:'붉은 실로 단단히 엮은 매듭. 편지와 함께 놓여 있던 루비 누나의 선물'};
 /* 숲·동굴: 몬스터가 하나도 없음 (다 도망치거나 죽음) */
 var _fm=forestMons;forestMons=function(A){if(QS().ruin&&!(typeof FZ==='string'&&FZ[0]==='u'))return;return _fm.apply(this,arguments)};
@@ -10520,7 +10524,7 @@ function buildRuin(A){var T=A.T,r=A.rnd,q=QS(),B=bk(),FX={ember:[],smoke:[]};A.m
   x.globalCompositeOperation='destination-out';for(var i=0;i<26;i++){x.beginPath();x.arc(150+Math.random()*46,Math.random()*128,4+Math.random()*16,0,7);x.fill()}for(var i=0;i<8;i++){x.beginPath();x.arc(Math.random()*192,Math.random()<.5?0:128,3+Math.random()*9,0,7);x.fill()}
   var fp=new T.Group();fp.position.set(10.4,0,-37.2);fp.rotation.set(0,-.5,-.95);var pole=new T.Mesh(new T.CylinderGeometry(.06,.07,3.6,6),new T.MeshLambertMaterial({color:0x2a1e14}));pole.position.y=1.8;fp.add(pole);
   var fl=new T.Mesh(new T.PlaneGeometry(2,1.33),new T.MeshLambertMaterial({map:new T.CanvasTexture(c),transparent:true,side:T.DoubleSide}));fl.position.set(1.02,3,0);fp.add(fl);A.sc.add(fp);A.ANIM.push(function(t){fl.rotation.y=Math.sin(t/900)*.25});
-  A.trigger(8.2,-37.8,2.3,'👶 왕궁길 앞의 빈 요람',cradleTalk,false)})();
+  A.trigger(8.2,-37.8,2.3,RV().podae?'👶 왕궁길 앞의 빈 요람':'👂 왕궁길 문 앞 · 누군가 신음한다',cradleTalk,false)})();
  /* 2026-11-22 그을음 하나 없는 흰 옷자락 (흰옷의 대신 복선) */
  (function(){if(RV().white)return;var cl=new T.Mesh(new T.PlaneGeometry(1.5,.8,6,3),new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}));cl.rotation.x=-Math.PI/2;cl.rotation.z=.5;cl.position.set(3.4,.09,-39.2);A.sc.add(cl);
   var gl=new T.PointLight(0xffffff,.9,5,2);gl.position.set(3.4,1,-39.2);A.sc.add(gl);A.ANIM.push(function(t){gl.intensity=.7+Math.sin(t/600)*.25});window.__rvWhite=function(){cl.visible=false;gl.visible=false};
@@ -10556,6 +10560,7 @@ function buildRuin(A){var T=A.T,r=A.rnd,q=QS(),B=bk(),FX={ember:[],smoke:[]};A.m
  var PL2=[],SOL=[0x8a2a2a,0x5a5e6a,0x4a5a8a],VIL=[0x8a6a4a,0x6a7a5a,0x9a5a6a,0x5a6a8a,0x7a5a3a,0xb89a6a],ry=rngS(777);
  function spot(){for(var t=0;t<20;t++){var x=(ry()-.5)*76,z=(ry()-.5)*76;if(Math.abs(x+28.5)<5)continue;if(Math.hypot(x,z)<4)continue;if(BLD.some(function(b){return Math.hypot(x-b[0],z-b[1])<Math.max(b[2],b[3])*.6}))continue;return[x,z]}return[(ry()-.5)*60,(ry()-.5)*60]}
  for(var k=0;k<30;k++){var p=spot();PL2.push([p[0],p[1],ry()*6.28,'lie',SOL[k%3],.9])}
+ /* 12-14 선생님: 촌장님 댁 옆 왕궁길 문 앞 — 끝까지 자리를 지킨 왕궁 경비병 10명 (그중 한 명은 아직 숨이 붙어 있음) */[[5.2,-34.4],[10.6,-34.8],[12.6,-36.8],[11.9,-39.6],[9.2,-40.4],[13.4,-33.2],[5.8,-32.2],[9.8,-32.6],[3.6,-36.2,1]].forEach(function(p,k){PL2.push([p[0],p[1],ry()*6.28,'lie',0x4a5a8a,.92])});PL2.push([7.4,-35.9,2.5,'sit',0x4a5a8a,.92]);
  [[-1.5,37],[1.6,38.2],[-3.2,39],[3.8,36.4],[.4,35],[-5,37.6],[5.4,38.4],[-2,33.2],[6.8,35.2]].forEach(function(p,k){PL2.push([p[0],p[1],ry()*6.28,k%3?'lie':'sit',SOL[k%3],.92])});
  for(var k=0;k<26;k++){var p=spot();PL2.push([p[0],p[1],ry()*6.28,k%3===0?'lie':k%3===1?'sit':'bow',VIL[k%VIL.length],ry()<.25?.68:.88])}
  for(var k=0;k<14;k++){var p=spot();PL2.push([p[0],p[1],ry()*6.28,'stand',VIL[(k+2)%VIL.length],.88])}
@@ -10640,7 +10645,7 @@ function arrive(A){var q=QS(),rv=RV(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨
    {n:me,t:'…이게… 무슨…'},ar?{n:an,t:'……단비. 단비야…!!'}:null].filter(Boolean),null,function(){rv.arr=1;X.sv();if(ar)danbiScene();else{window.__storyOn=0;rv.dan=1;X.sv();ruinTip()}});return}
  cine(A,false);setTimeout(ruinTip,600)}
 function ruinTip(){var rv=RV();if(rv.end)return;var left=todo();if(left.length)think('(마을을 둘러보자… '+left.join(' · ')+')',300);else think('(…이제 남쪽 성문으로 가자)',300)}
-function todo(){var rv=RV(),L=[];if(!rv.forge)L.push('대장간');if(!rv.chief)L.push('촌장님 댁');if(!rv.sham)L.push('주술사의 집');if(!rv.snp)L.push('다친 군사들의 이야기');var c=pplCnt();if(c.n<c.t)L.push('마을 사람들 이야기 ('+c.n+'/'+c.t+'명)');return L}
+function todo(){var rv=RV(),L=[];if(!rv.podae)L.push('왕궁길 문 앞(촌장님 댁 옆)');if(!rv.forge)L.push('대장간');if(!rv.chief)L.push('촌장님 댁');if(!rv.sham)L.push('주술사의 집');if(!rv.snp)L.push('다친 군사들의 이야기');var c=pplCnt();if(c.n<c.t)L.push('마을 사람들 이야기 ('+c.n+'/'+c.t+'명)');return L}
 /* 11-23 선생님: 마을 사람들 이야기 체크리스트 (몇 명 들었는지) */
 function pplCnt(){var rv=RV(),h=rv.pp||{},n=0;PEOPLE.forEach(function(p){if(h[p[3]])n++});return{n:n,t:PEOPLE.length}}
 window.__rvPpl=function(){try{return pplCnt()}catch(e){return{n:0,t:0}}};
@@ -10693,12 +10698,14 @@ function shamScene(){var rv=RV(),me=NM();if(rv.sham){think('할머니… 알고 
   hasArch()?{n:AN(),t:'…왕궁 물건이 이런 데 있을 리가 없는데. 그 할머니… 그냥 장사꾼은 아니었던 모양이야.'}:null,
   {n:me,t:'(딸랑이를 조심스럽게 품에 넣었다. 언젠가… 할머니를 다시 만나면 물어봐야지)'}].filter(Boolean),null,function(){rv.sham=1;rv.rattle=1;X.sv();window.__storyOn=0;ruinTip()})}
 /* 6-2) 왕궁길 앞의 빈 요람 (2026-11-21) */
-function cradleTalk(){var rv=RV(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 늘 함께 */,saw=false;try{saw=!!(QS().pz&&QS().pz.balc)}catch(e){}if(rv.cradle){think('공주님, 왕자님… 부디 무사하기를.');return}window.__storyOn=1;
+function cradleTalk(){var rv=RV(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 늘 함께 */,saw=false;try{saw=!!(QS().pz&&QS().pz.balc)}catch(e){}if(rv.cradle&&!rv.podae){window.__storyOn=1;dlg(podaeLines(me,an,ar),null,function(){podaeGive();window.__storyOn=0;try{CH.sfx('quest')}catch(e){}X.toast('🌞 그을린 해 무늬 포대기를 받았어요',true);ruinTip()});return}if(rv.cradle){think('공주님, 왕자님… 부디 무사하기를.');return}window.__storyOn=1;
  dlg([{n:'',t:'(무너진 왕궁길 문 앞, 길 한가운데에 작은 바구니 요람 하나가 옆으로 쓰러져 있다)'},{n:'',t:'(안은… 비어 있다. 바구니 안에 깔려 있던 하얀 이불만 반쯤 쏟아져 있다. 이불 귀퉁이에는 금실로 수놓은 해 무늬가 그을린 채 남아 있다)'},
   {n:me,t:saw?'(이 해 무늬… 왕궁의 문장이다. 잔치 첫날, 발코니에서 반짝이던 그 아기들의 포대기에도…)':'(이 해 무늬… 광장 왕궁 깃발에 있던 거랑 똑같아. 왕궁의 문장이다)'},
   {n:'',t:'(그 옆에는 반쯤 타 버린 파란 왕궁 깃발이 부러진 깃대에 매달린 채, 뜨거운 바람에 힘없이 흔들리고 있다)'},
   ar?{n:an,t:'…누군가 아기를 안고 왕궁에서 여기까지 도망쳐 온 거다. 바구니는 버리고, 아기만 품에 안고.'}:null,
-  {n:me,t:'(공주님이랑 왕자님은… 무사할까. 그 반짝이던 아기들은 지금 어디에 있을까)'}].filter(Boolean),null,function(){rv.cradle=1;X.sv();window.__storyOn=0})}
+  {n:me,t:'(공주님이랑 왕자님은… 무사할까. 그 반짝이던 아기들은 지금 어디에 있을까)'}].concat(rv.podae?[]:podaeLines(me,an,ar)).filter(Boolean),null,function(){rv.cradle=1;if(!rv.podae){podaeGive();try{CH.sfx('quest')}catch(e){}X.toast('🌞 그을린 해 무늬 포대기를 받았어요',true);ruinTip()}X.sv();window.__storyOn=0})}
+/* 12-14 선생님: 아직 숨이 붙은 왕궁길 경비병이 탱커에게 포대기를 부탁함 */
+function podaeLines(me,an,ar){var G='숨이 붙은 왕궁길 경비병';return [{n:'',t:'(그때— 요람 곁, 쓰러진 경비병들 사이에서 가느다란 신음이 새어 나왔다)'},{n:G,t:'(부러진 창을 끝까지 쥔 채, 무너진 돌기둥에 기대 있다. 숨이 가늘다) …거기… 누구요…'},{n:me,t:'정신 차리세요! 금방 사람을—'},{n:G,t:'…됐소. 나는… 틀렸어. 그보다… 그 이불… 봤소?'},{n:G,t:'그날 밤… 연기 속에서… 흐릿한 그림자 하나가… 아기를 안고… 남쪽으로 갔소. 붙잡으려 했는데… 몸이… 말을 듣지 않더군.'},{n:G,t:'그 이불은… 왕궁의 해 무늬요. 여기 두면… 재가 되고 말 거요.'},{n:G,t:'…이걸… 가져가 주게. 언젠가… 그 아이를 만나거든…'},{n:'',t:'(경비병의 손이 이불 귀퉁이를 꼭 쥐었다가— 스르르 풀렸다)'},{n:me,t:'(…그을린 해 무늬 포대기를 조심스럽게 접어 품에 넣었다)'},ar?{n:an,t:'…끝까지 문을 지켰구나. 이 사람도.'}:null,{n:me,t:'(아기를 안은 그림자가… 남쪽으로. 언젠가— 꼭 전해 드릴게요)'}]}
 function whiteTalk(){var rv=RV(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 늘 함께 */,saw=false;try{saw=!!(QS().pz&&QS().pz.balc)}catch(e){}if(rv.white){think('(…그 흰 천은 뭐였을까. 기억해 두자)');return}window.__storyOn=1;
  dlg([{n:'',t:'(무너진 문기둥 아래에 흰 천 한 조각이 떨어져 있다. 누군가의 옷자락 같다)'},{n:'',t:'(주변은 온통 재와 그을음인데… 이 천만은 눈처럼 희다. 그을음 한 점, 구겨진 자국 하나 없다)'},
   {n:me,t:saw?'(이 옷자락… 발코니 뒤편에 서 있던, 혼자 웃지 않던 그 흰옷의 대신…?)':'(불길 한가운데 있었을 텐데… 어떻게 이렇게 깨끗할 수가 있지?)'},
@@ -10757,7 +10764,7 @@ var EPI=[{img:__IMG[157],t:'두 사람은 잿더미가 된 마을을 뒤로했�
  {img:__IMG[158],t:'가장 빠른 길은,<br>마수가 들끓는 숲을 곧장 가로지르는 길이었다.'},
  {img:__IMG[159],t:'물의 나라에 닿은 두 사람은 용병이 되었다.<br>「단비라는 아이를 아시오?」<br>…아는 사람은 아무도 없었다.'},
  '그리고 시간이 흐른다…',
- '📖 <b>Lv.19까지의 이야기 — 끝</b><br><br><small>Lv.20의 이야기는 곧 열려요</small>'];
+ '📖 <b>프롤로그</b><br><b>「남쪽 성문을 나서며」</b><br><br>— 끝 —<br><br><small>Lv.20의 이야기는 곧 열려요</small>'];
 var EPSEC=6000,EPMUS='farewell';
 (function(){var st=document.createElement('style');st.textContent='.epcard{width:min(92vw,430px);background:#f8efdc;border-radius:16px;padding:12px 12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6);color:#4a3220;text-align:center;opacity:0;transform:translateY(10px) scale(.98);transition:opacity 1.1s,transform 1.1s}.epi.in .epcard{opacity:1;transform:none}'
  +'.epcard svg{width:100%;display:block;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}.epct{font-size:15px;font-weight:800;letter-spacing:2px;color:#8a5a2a;margin:2px 0 8px}.epct:before,.epct:after{content:" ✦ ";color:#d8a85a}'
@@ -10783,7 +10790,7 @@ setTimeout(function(){var _ov=openVillage;openVillage=function(fromBoard,spawn){
  var _g=goZone;goZone=function(e){if(QS().ruin&&e&&e.to==='village'&&typeof FZ==='string'&&FZ[0]!=='u'){try{clearDrops()}catch(_){}var m=$('vgf');if(m)m.classList.remove('on');try{if(LY.some(function(x){return x.n==='vgf'})){LRAW.vgf=function(){};layerClose('vgf')}}catch(_){}stopWorld();setTimeout(function(){window.__uGo=1;try{openForest([20,-16],'rv')}finally{window.__uGo=0}},60);return}return _g.apply(this,arguments)};
  /* 숲 1-4에서 깨어나는 장면이 끊겼으면 다시 */
  var _b14=buildF14;buildF14=function(A){_b14(A);var q=QS();if(q.ruin&&!q.rvWake)setTimeout(function(){if(WORLD&&WORLD.API===A)wakeTalk()},1200)}},220);
-try{CH.rvT={dan:danbiScene,snp:sniperTalk,leave:leaveScene,epi:epilogue,go:function(){var q=QS();q.ruin=q.ruin||Date.now();q.rvWake=1;X.sv();toVillageNow()}}}catch(e){}
+try{CH.rvT={cradle:cradleTalk,rv:RV,todo:todo,dan:danbiScene,snp:sniperTalk,leave:leaveScene,epi:epilogue,go:function(){var q=QS();q.ruin=q.ruin||Date.now();q.rvWake=1;X.sv();toVillageNow()}}}catch(e){}
 /* 12-09 선생님: 깨어난 뒤 마을까지 직접 달리기 · 1-2에서 「동물도 몬스터도 못 봤다」 · 숲 1-1에서 나가면 「텅 빈 숲을 정신없이…」 뒤 마을 장면 · 불타 버린 마을에서는 숲으로 못 돌아감(남쪽 성문으로만) */
 setTimeout(function(){var NXT={'1-4':'1-3','1-3':'1-2','1-2':'1-1','1-1':'village'};
  function run12(){var q=QS(),me=NM(),an=AN();if(q.rvRun12)return;window.__storyOn=1;dlg([{n:me,t:'…이상해요. 여기까지 달려오는 동안 토끼 한 마리, 늑대 한 마리도 못 봤어요.'},{n:an,t:'몬스터도 하나 없구나. 숲 전체가 숨을 죽인 것 같아… 짐승들까지 다 도망친 거다.'},{n:me,t:'(새소리 하나 없는 숲. 탄내만 점점 짙어진다)'},{n:an,t:'멈추지 마라. 마을이 코앞이다!'}],null,function(){q.rvRun12=1;X.sv();window.__storyOn=0})}
