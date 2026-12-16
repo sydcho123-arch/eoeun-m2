@@ -933,9 +933,9 @@ window.addEventListener('pagehide',sv);
 /* 퀴즈 */
 var PQ=[0,10,15,20],LV={again:0,good:1,better:2,perfect:3,unb:3};
 window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70],ZG=/^zg-/.test(id||''),PQG=[0,20,30,45];/* 12-01 21:42 선생님 다시 정함: 크라운 20·30·45 · 게이지 5·8·10% · UNBELIEVABLE 170·행동력 +6·게이지 30% *//* (이전) 12-01 선생님: 문법별 종합테스트(zg-) 크라운 20·30·40 · UNBELIEVABLE 170·스킬 포인트 +1(처음 한 번)·행동력 +6·게이지 30% (17:23 낮춤) · 게이지 GOOD 3·BETTER 4·PERFECT 5% *//* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
- if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();window.__evNo=ZT||(typeof ZG!=='undefined'&&ZG);gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT,ZG)}catch(e){}}
+ if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();window.__evNo=ZT;gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT,ZG)}catch(e){}}
  if(cur===3&&nw===3){var pc=ST.pc||(ST.pc={});if((pc[id]||1)<2){pc[id]=2;sv();try{LVH.add&&LVH.add(5,'퀴즈 PERFECT 2번째')}catch(e){}}}
- if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}window.__evNo=ZT||(typeof ZG!=='undefined'&&ZG);gain(ZT?(window.__evOn&&window.__evOn()?700:500):ZG?170:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(50,'UNBELIEVABLE');else if(ZG)LVH.add(30,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
+ if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}window.__evNo=ZT;gain(ZT?(window.__evOn&&window.__evOn()?700:500):ZG?170:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(50,'UNBELIEVABLE');else if(ZG)LVH.add(30,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
  try{LVH.check&&LVH.check()}catch(e){}}catch(e){}};
 
 /* ---------- 시작 ---------- */
@@ -8183,7 +8183,7 @@ try{window.__vgP=window.__vgP||{};window.__vgP.gaia=function(){gaiaDream(functio
 
 /* ===== 🎉 중학교 기말고사 종료 이벤트 (2026-12-17 하루만 · 12-17 08:25 선생님 지시) =====
    - 문제 풀기 · 출석체크 · 10일 연속 출석 보너스 · 필기장 보기 · 숏츠 보기로 받는 크라운 2배
-   - 종합테스트(블록·문법별) 등급 보상은 그대로, 종합테스트 UNBELIEVABLE은 500 → 700
+   - 블록 종합테스트 등급 보상은 그대로, 블록 종합테스트 UNBELIEVABLE은 500 → 700 · 문법별 종합테스트는 등급·UNBELIEVABLE 모두 2배 (12-17 08:31 선생님)
    - 레벨 게이지는 그대로 · 2026-12-18 0시(한국 시간)가 되면 저절로 끝 */
 (function(){var T0=Date.parse('2026-12-17T00:00:00+09:00'),T1=Date.parse('2026-12-18T00:00:00+09:00');
  function on(){var t=Date.now();return t>=T0&&t<T1}window.__evOn=on;
