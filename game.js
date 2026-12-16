@@ -736,7 +736,7 @@ function plainT(t){return String(t==null?'':t).replace(/<br\s*\/?>/gi,'\n').repl
 document.addEventListener('pointerdown',function(){var t=$('chToast');if(t&&t.className.indexOf('on')>=0)hideT()},true);
 function logp(n,why){ST.log.unshift({t:Date.now(),n:n,w:why});ST.log=ST.log.slice(0,60)}
 function burst(anchor,n){var a=anchor||$('chPill')||$('chNew')||$('chPt');if(!a)return;var r=a.getBoundingClientRect();if(!r.width)return;a.classList.remove('chpop');void a.offsetWidth;a.classList.add('chpop');var cx=r.left+r.width/2,cy=r.top+r.height/2,k=Math.min(14,6+Math.round((n||1)/2));for(var i=0;i<k;i++){var s=document.createElement('span');s.className='chspark';s.textContent=i%3?'⭐':'✨';var ang=Math.PI*2*i/k+Math.random()*.5,d=36+Math.random()*44;s.style.cssText='left:'+cx+'px;top:'+cy+'px;--dx:'+Math.round(Math.cos(ang)*d)+'px;--dy:'+Math.round(Math.sin(ang)*d)+'px;font-size:'+(12+Math.round(Math.random()*10))+'px;animation-delay:'+Math.round(Math.random()*120)+'ms';document.body.appendChild(s);(function(e){setTimeout(function(){e.remove()},1100)})(s)}}
-function gain(n,why,big){if(n<=0)return;try{var mu=window.__ptMul&&window.__ptMul(why);if(mu>1){var x=n*mu,ip=Math.floor(x+1e-9);ST.evF=(ST.evF||0)+(x-ip);if(ST.evF>=1-1e-9){var w=Math.floor(ST.evF+1e-9);ip+=w;ST.evF-=w}n=ip;why=(why||'')+' ❄️×'+mu}}catch(_){}ST.pt+=n;logp(n,why);sv();upd();toast('⭐ +'+n+'  '+why,big);setTimeout(function(){burst(null,n)},60)}
+function gain(n,why,big){if(n<=0)return;try{var mu=window.__ptMul&&window.__ptMul(why);if(mu>1){var x=n*mu,ip=Math.floor(x+1e-9);ST.evF=(ST.evF||0)+(x-ip);if(ST.evF>=1-1e-9){var w=Math.floor(ST.evF+1e-9);ip+=w;ST.evF-=w}n=ip;why=(why||'')+' '+(window.__evIc||'❄️')+'×'+mu}}catch(_){}ST.pt+=n;logp(n,why);sv();upd();toast('⭐ +'+n+'  '+why,big);setTimeout(function(){burst(null,n)},60)}
 function spend(n,why){ST.pt-=n;logp(-n,why);sv();upd()}
 CH.gain=gain;
 
@@ -933,9 +933,9 @@ window.addEventListener('pagehide',sv);
 /* 퀴즈 */
 var PQ=[0,10,15,20],LV={again:0,good:1,better:2,perfect:3,unb:3};
 window.__chQuiz=function(id,g,title){try{if(g==='perfect'||g==='unb'){ST.pf=(ST.pf||0)+1;sv()}if(g==='unb'){if(ST.ub==null){ST.ub=Object.keys(ST.u||{}).length;sv()}/* 11-30 선생님: UNBELIEVABLE 스킬 포인트는 세트마다 처음 한 번만 (이미 받은 포인트는 그대로) */if(!(ST.u||{})[id]){ST.ub=ST.ub+1;sv();if(/^zt-/.test(id||'')){ST.skb=(ST.skb||0)+1;sv()}/* 11-28 선생님: 종합테스트 UNBELIEVABLE은 스킬 포인트 +2 (1개 더) */try{var zt2=/^zt-/.test(id||'');window.CH&&CH.sfx&&setTimeout(function(){try{window.__CHX.toast('🌳 UNBELIEVABLE! 스킬 포인트 +'+(zt2?2:1),true)}catch(e){}},2600)}catch(e){}}}var cur=ST.q[id]||0,nw=LV[g]||0,ZT=/^zt-/.test(id||''),PQZ=[0,30,50,70],ZG=/^zg-/.test(id||''),PQG=[0,20,30,45];/* 12-01 21:42 선생님 다시 정함: 크라운 20·30·45 · 게이지 5·8·10% · UNBELIEVABLE 170·행동력 +6·게이지 30% *//* (이전) 12-01 선생님: 문법별 종합테스트(zg-) 크라운 20·30·40 · UNBELIEVABLE 170·스킬 포인트 +1(처음 한 번)·행동력 +6·게이지 30% (17:23 낮춤) · 게이지 GOOD 3·BETTER 4·PERFECT 5% *//* 11-26 17:22 선생님: 📝 종합테스트(zt-) 보상 — 크라운 GOOD 30·BETTER 50·PERFECT 70 · UNBELIEVABLE 크라운 200·게이지 50% · 행동력 PERFECT +2·UNBELIEVABLE +6 */
- if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT,ZG)}catch(e){}}
+ if(nw>cur){var PT=ZT?PQZ:ZG?PQG:PQ,add=PT[nw]-PT[cur];ST.q[id]=nw;sv();window.__evNo=ZT||(typeof ZG!=='undefined'&&ZG);gain(add,'퀴즈 '+({1:'GOOD',2:'BETTER',3:'PERFECT'}[nw])+(title?' · '+title:''));try{LVH.quiz&&LVH.quiz(cur,nw,ZT,ZG)}catch(e){}}
  if(cur===3&&nw===3){var pc=ST.pc||(ST.pc={});if((pc[id]||1)<2){pc[id]=2;sv();try{LVH.add&&LVH.add(5,'퀴즈 PERFECT 2번째')}catch(e){}}}
- if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}gain(ZT?500:ZG?170:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(50,'UNBELIEVABLE');else if(ZG)LVH.add(30,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
+ if(g==='unb'&&!ST.u[id]){ST.u[id]=1;sv();setTimeout(function(){var i0=null;try{i0=LVH.info&&LVH.info()}catch(e){}window.__evNo=ZT||(typeof ZG!=='undefined'&&ZG);gain(ZT?(window.__evOn&&window.__evOn()?700:500):ZG?170:100,'👑 UNBELIEVABLE 달성!'+(title?' · '+title:''),true);try{window.__ztU=ZT?1:ZG?'zg':0;if(ZT)LVH.add(50,'UNBELIEVABLE');else if(ZG)LVH.add(30,'UNBELIEVABLE');/* 11-28: 종합테스트 크라운 500 · 게이지 60% · 행동력 +10 · 스킬 포인트 +2 */else LVH.add&&LVH.add(false?20:30,'UNBELIEVABLE')}catch(e){}window.__ztU=0;try{LVH.unbWin&&LVH.unbWin(title,i0,ZT?1:ZG?'zg':0)}catch(e){}},nw>cur?1200:0)}
  try{LVH.check&&LVH.check()}catch(e){}}catch(e){}};
 
 /* ---------- 시작 ---------- */
@@ -8180,6 +8180,18 @@ try{window.__vgP=window.__vgP||{};window.__vgP.gaia=function(){gaiaDream(functio
  var chip=null;function tick(){if(on()){if(!chip){chip=document.createElement('div');chip.className='evchip';chip.textContent='❄️ 수능날 첫눈 이벤트 · 별 ×1.5 · 오늘 밤 11:59까지';document.body.appendChild(chip)}chip.style.display=document.querySelector('.vgscr.on,#vgb.on')?'none':''}else if(chip){chip.remove();chip=null}}
  function settle(){try{if(Date.now()<T1)return;var s=X.st();if(s.evFin||!(s.evF>0))return;s.evFin=1;var r=Math.round(s.evF);s.evF=0;X.sv();if(r>0)X.gain(r,'❄️ 첫눈 이벤트 마무리 (남은 0.5 반올림)')}catch(e){}}
  setInterval(function(){tick();settle()},5000);setTimeout(function(){tick();if(!on())return;try{var s=X.st();if(!s.ev1119){s.ev1119=1;X.sv();snow();X.gain(50,'❄️ 수능날 첫눈 이벤트 접속 선물',true);setTimeout(function(){X.toast('❄️ 오늘 하루 별을 모으면 1.5배! (밤 11시 59분까지)',true)},2600)}}catch(e){console.error(e)}},2500)})();
+
+/* ===== 🎉 중학교 기말고사 종료 이벤트 (2026-12-17 하루만 · 12-17 08:25 선생님 지시) =====
+   - 문제 풀기 · 출석체크 · 10일 연속 출석 보너스 · 필기장 보기 · 숏츠 보기로 받는 크라운 2배
+   - 종합테스트(블록·문법별) 등급 보상은 그대로, 종합테스트 UNBELIEVABLE은 500 → 700
+   - 레벨 게이지는 그대로 · 2026-12-18 0시(한국 시간)가 되면 저절로 끝 */
+(function(){var T0=Date.parse('2026-12-17T00:00:00+09:00'),T1=Date.parse('2026-12-18T00:00:00+09:00');
+ function on(){var t=Date.now();return t>=T0&&t<T1}window.__evOn=on;
+ var old=window.__ptMul;
+ window.__ptMul=function(why){var no=window.__evNo;window.__evNo=0;if(on()){window.__evIc='🎉';if(no)return 1;return /^(📅 출석체크|🔥 10일 연속 출석 보너스|필기장 보기|숏츠 끝까지 보기|퀴즈 |👑 UNBELIEVABLE)/.test(why||'')?2:1}window.__evIc='❄️';return old?old(why):1};
+ var st=document.createElement('style');st.textContent='.evchip.ev1217{background:linear-gradient(#fff6d8,#ffd979);color:#6a3a00;border-color:#fff}';document.head.appendChild(st);
+ var chip=null;function tick(){if(on()){if(!chip){chip=document.createElement('div');chip.className='evchip ev1217';chip.textContent='🎉 중학교 기말고사 종료 이벤트 · 크라운 ×2 · 오늘 밤 11:59까지';document.body.appendChild(chip)}chip.style.display=document.querySelector('.vgscr.on,#vgb.on')?'none':''}else if(chip){chip.remove();chip=null}}
+ setInterval(tick,5000);setTimeout(function(){tick();if(!on())return;try{var s=X.st();if(!s.ev1217){s.ev1217=1;X.sv();X.toast('🎉 중학교 기말고사 종료 이벤트! 오늘 밤 11시 59분까지 문제·출석·필기장·숏츠 크라운 2배',true)}}catch(e){console.error(e)}},2600)})();
 
 /* 마을에서 폰 뒤로가기 → 바로 칠판으로 나가지 않고 물어보기 (2026-11-19 18:50 선생님 요청)
    💾 저장하고 나가기(저장 창 → 저장하면 바로 나감) · 🚪 그냥 나가기 · ▶ 계속하기
