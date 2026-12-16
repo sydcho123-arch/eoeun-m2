@@ -2909,7 +2909,7 @@ function sellPanel(keep){if(!keep)SELL={};var w=W(),ord=[],cnt={};(w.items||[]).
  if(CH.keyCount&&CH.keyCount())h+='<div class="vgrow dim"><span class="ic">🔑</span><div><b>열쇠 '+CH.keyCount()+'개</b><small>열쇠는 팔 수 없어요</small></div></div>';
  if(!ord.length)h+='<div class="chnote2">팔 수 있는 물건이 없어요.</div>';
  if(mats.length){h+='<div class="slmat"><div class="slmh">🐾 숲 전리품 <small>전투에서 얻은 재료는 팔 수 없어요 · 주인장에게 공짜로 주거나 바닥에 버릴 수 있어요</small></div>';
-  mats.forEach(function(id){var d=CH.ITEMDB[id]||{},q=GIVE[id]||0;h+='<div class="vgrow slrow mat'+(q?' on':'')+'"><span class="ic">'+CH.itemIcon(id,d.ic,44)+'</span><div class="slinfo"><b>'+esc(d.nm||'재료')+'</b><small>'+cnt[id]+'개 있음 · '+(d.homeH?'직접 키운 약초 · 팔 수 없어요':NOG(id)?'버리기만 가능':'판매 불가')+'</small></div><div class="slq"><button type="button" data-gm="'+id+'">－</button><b>'+q+'</b><button type="button" data-gp="'+id+'">＋</button></div></div>'});
+  mats.forEach(function(id){var d=CH.ITEMDB[id]||{},q=GIVE[id]||0;h+='<div class="vgrow slrow mat'+(q?' on':'')+'"><span class="ic">'+CH.itemIcon(id,d.ic,44)+'</span><div class="slinfo"><b>'+esc(d.nm||'재료')+'</b><small>'+cnt[id]+'개 있음 · '+(d.homeH?'직접 키운 약초 · 팔 수 없어요':NOG(id)?'버리기만 가능':'판매 불가')+'</small><span class="slgq"><button type="button" data-g10="'+id+'">＋10</button><button type="button" data-gall="'+id+'">전부</button></span></div><div class="slq"><button type="button" data-gm="'+id+'">－</button><b>'+q+'</b><button type="button" data-gp="'+id+'">＋</button></div></div>'});
   var gn=0,gg=0;Object.keys(GIVE).forEach(function(id){gn+=GIVE[id]||0;if(!NOG(id))gg+=GIVE[id]||0});h+='<div class="slmb"><button type="button" class="slgive"'+(gg?'':' disabled')+'>🎁 주인장 주기'+(gg?' '+gg+'개':'')+'</button><button type="button" class="sldrop"'+(gn?'':' disabled')+'>🍂 바닥에 버리기'+(gn?' '+gn+'개':'')+'</button></div><small class="slmn">바닥에 버린 물건은 2분 뒤에 사라져요 (그 안에 주우면 다시 가질 수 있어요)</small></div>'}
  /* 12-01 선생님: 자동 장착한 랜턴·지도도 산 값의 절반에 팔 수 있게 (팔면 자동 장착이 풀리고, 다시 사야 켜짐) */var AUTOS=CH.sellAuto?['lamp','map'].filter(function(id){return CH.ITEMDB[id]&&CH.itemCount(id)>0}):[];if(AUTOS.length){h+='<div class="slmat"><div class="slmh">✨ 자동 장착 중 <small>산 값의 절반에 팔 수 있어요 · 팔면 꺼지고, 다시 사야 켜져요</small></div>';AUTOS.forEach(function(id){var d=CH.ITEMDB[id],pr=Math.floor((d.p||0)/2);h+='<div class="vgrow slrow mat"><span class="ic">'+CH.itemIcon(id,d.ic,44)+'</span><div class="slinfo"><b>'+esc(d.nm||'물건')+'</b><small>자동 장착 중 · 팔면 ⭐'+pr+'</small></div><div class="slq"><button type="button" data-auto="'+id+'" style="width:auto;padding:0 12px">팔기</button></div></div>'});h+='</div>'}
  var tot=0,kinds=0,num=0;Object.keys(SELL).forEach(function(id){if(SELL[id]>0){var d=CH.ITEMDB[id]||{};tot+=SELLP(id)*SELL[id];kinds++;num+=SELL[id]}});
@@ -2925,8 +2925,9 @@ function sellPanel(keep){if(!keep)SELL={};var w=W(),ord=[],cnt={};(w.items||[]).
  var mx=p.querySelector('#slMax');if(mx)mx.onclick=function(){Object.keys(SELL).forEach(function(id){SELL[id]=cnt[id]});re()};
  [].forEach.call(p.querySelectorAll('[data-gp]'),function(b){b.onclick=function(){var id=b.dataset.gp;GIVE[id]=Math.min(cnt[id],(GIVE[id]||0)+1);re()}});
  [].forEach.call(p.querySelectorAll('[data-gm]'),function(b){b.onclick=function(){var id=b.dataset.gm;GIVE[id]=Math.max(0,(GIVE[id]||0)-1);if(!GIVE[id])delete GIVE[id];re()}});
+ [].forEach.call(p.querySelectorAll('[data-g10]'),function(b){b.onclick=function(){var id=b.dataset.g10;GIVE[id]=Math.min(cnt[id],(GIVE[id]||0)+10);re()}});[].forEach.call(p.querySelectorAll('[data-gall]'),function(b){b.onclick=function(){var id=b.dataset.gall;GIVE[id]=cnt[id];re()}});/* 12-16 선생님: ＋10 · 전부 */
  function gl(g){return Object.keys(GIVE).filter(function(id){return GIVE[id]>0&&!(g&&NOG(id))}).map(function(id){return(CH.ITEMDB[id]||{}).nm+' '+GIVE[id]+'개'}).join(', ')}
- var gv=p.querySelector('.slgive');if(gv)gv.onclick=function(){X.ask('주인장에게 공짜로 줄까요?',gl(1)+'을(를) 별 없이 그냥 줘요. 다시 돌려받을 수 없어요.','주기','취소',function(){var gt=0;Object.keys(GIVE).forEach(function(id){if(GIVE[id]>0&&!NOG(id)&&CH.takeItem(id,GIVE[id])&&(CH.ITEMDB[id]||{}).tier)gt+=GIVE[id]});GIVE={};CH.sfx('get');if(SMODE!=='smith'&&gt&&CH.shopGift){X.toast('🎁 주인장에게 줬어요');sellPanel();CH.shopGift(gt);return}var sm=topOn();if(sm)say(sm,SMODE==='smith'?'<small>루비 누나</small><br>오, 재료네! 공짜로 주는 거야? 고마워! 💪 잘 쓸게~':'음냐… 공짜? 그럼 받아 두지~ 고마워~','keep');X.toast('🎁 주인장에게 줬어요');sellPanel()})};
+ var gv=p.querySelector('.slgive');if(gv)gv.onclick=function(){X.ask('주인장에게 공짜로 줄까요?',gl(1)+'을(를) 별 없이 그냥 줘요. 다시 돌려받을 수 없어요.','주기','취소',function(){var gt=0,lt=0,LI=CH.lootIdsF?CH.lootIdsF():{};Object.keys(GIVE).forEach(function(id){var g=GIVE[id];if(g>0&&!NOG(id)&&CH.takeItem(id,g)){if((CH.ITEMDB[id]||{}).tier)gt+=g;if(LI[id])lt+=g}});GIVE={};CH.sfx('get');if(SMODE==='smith'&&lt&&CH.rubyGift){X.toast('🎁 루비 누나에게 줬어요');sellPanel();if(!CH.rubyGift(lt)){var sm0=topOn();if(sm0)say(sm0,'<small>루비 누나</small><br>오, 전리품이네! 공짜로 주는 거야? 고마워! 💪 잘 쓸게~','keep')}return}if(SMODE!=='smith'&&gt&&CH.shopGift){X.toast('🎁 주인장에게 줬어요');sellPanel();CH.shopGift(gt);return}var sm=topOn();if(sm)say(sm,SMODE==='smith'?'<small>루비 누나</small><br>오, 재료네! 공짜로 주는 거야? 고마워! 💪 잘 쓸게~':'음냐… 공짜? 그럼 받아 두지~ 고마워~','keep');X.toast('🎁 주인장에게 줬어요');sellPanel()})};
  var dp=p.querySelector('.sldrop');if(dp)dp.onclick=function(){X.ask('바닥에 버릴까요?',gl()+'을(를) 바닥에 버려요. 2분 뒤에 사라져요.','버리기','취소',function(){var k=0;Object.keys(GIVE).forEach(function(id){var q=GIVE[id];if(q>0&&CH.takeItem(id,q)){CH.groundDrop&&CH.groundDrop(id,q,k++)}});GIVE={};CH.sfx('drop');X.toast('🍂 바닥에 버렸어요. 2분 안에 주우면 다시 가질 수 있어요');sellPanel()})};
  var go=p.querySelector('.slgo');if(go)go.onclick=function(){if(!num)return;var hids=Object.keys(SELL).filter(function(id){return SELL[id]>0&&(CH.ITEMDB[id]||{}).hid});
   if(hids.length&&!go._ok){hidAsk(hids,function(){go._ok=1;go.onclick();go._ok=0});return}
@@ -3062,7 +3063,7 @@ function grandpaTalk(){var q=QS();
 function guardTalk(){var q=QS(),e=EQ(),wp=!!e.wp,ar=!!(e.hd||e.bd||e.gl||e.bt);
  if(q.forest){dlg([{n:'경비병',t:'우린 아무것도 못 본 거다. 조심해서 다녀와!'}]);return}
  if(q.q<2){dlg([{n:'경비병',t:pick(TALK.guardT)}]);return}
- if(!wp||!ar){dlg([{n:'경비병',t:'단비 아빠를 찾겠다고? 기특하구나. 하지만 '+(!wp&&!ar?'무기도 방어구도':!wp?'무기도':'방어구도')+' 없이 숲에? 어림없다!'}]);return}
+ if(!wp||!ar){dlg([{n:'경비병',t:'단비 아빠를 찾겠다고? 기특하구나. 하지만 '+(!wp&&!ar?'무기도 방어구도':!wp?'무기도':'방어구도')+' 없이 숲에? 어림없다!'}].concat(!ar?[{n:'경비병',t:(e.sh?'방패는 방어구가 아니다! ':'')+'<b>투구 · 갑옷 · 장갑 · 신발</b> 중에 하나는 꼭 입고 와라.'}]:[]));return}/* 12-16 선생님 */
  q.ga=(q.ga||0)+1;X.sv();
  if(q.ga<3){dlg([{n:'경비병',t:q.ga===1?'장비는 제법 갖췄군. 그래도 안 돼! 숲은 위험하다!':'몇 번을 말해! 안 된다니까!'}]);return}
  if(q.ga===3){dlg([{n:'경비병',t:'…끈질기군. 크흠… 사실… 방법이 있긴 한데…'}]);return}
@@ -7676,22 +7677,36 @@ try{ST().man10=ST().man10||1}catch(e){}
    1번째 프로틴 1 · 2번째 강화의 물약 1 · 3번째 "100개 더 가져오면… 뭘 또 줄지도?" + 최하급 물약 1 · 4번째 바람의 부츠 +3 (끝) ===== */
 var LOOTX={enh:1,qsac:1,dwfang:1};
 function lootIds(){var o={};try{Object.keys(MON).forEach(function(k){var m=MON[k];if(!m)return;var l=[];if(m.drop)l.push(m.drop[0]);(m.extra||[]).forEach(function(x){l.push(x[0])});l.forEach(function(id){var d=CH.ITEMDB[id];if(id&&d&&!LOOTX[id]&&!/^potion/.test(id)&&!d.slot&&!d.use&&!d.nosell)o[id]=1})})}catch(e){}return o}
-function lootCount(){var ids=lootIds();return(W().items||[]).reduce(function(a,x){return a+(ids[x.id]?(x.n||1):0)},0)}
-function lootTake(n){var ids=lootIds(),l=(W().items||[]).filter(function(x){return ids[x.id]}).sort(function(a,b){return(b.n||1)-(a.n||1)}),c={};l.forEach(function(x){c[x.id]=(c[x.id]||0)+(x.n||1)});var left=n;Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(id){if(left<=0)return;var t=Math.min(left,c[id]);for(var i=0;i<t;i++)CH.takeItem(id,1);left-=t});return n-left}
-function lootGive(who){var q=QS(),st=q.loot100||0,nm=who==='smith'?'대장장이 루비 누나':'상점 아저씨';
- var RW=[['protein',1],['enh',1],['potion5',1],['bt3',1]][st];
- var ask=who==='smith'?['…그거 다 마수한테서 뜯어낸 거야? 양이 엄청나네.','그 전리품 100개, 나한테 넘길래? 쇠 녹여 쓸 데가 많거든. 공짜로 달라는 건 아니고.']:['흐아암… 어? 그 보따리 뭐야? 마수 전리품이잖아!','그거 100개만 나한테 줘 봐. 쿨… 아니, 진짜야. 섭섭하지 않게 해 줄게.'];
- dlg([{n:nm,t:ask[0]},{n:nm,t:ask[1]}],[{t:'🎁 전리품 100개 주기',fn:function(){if(lootCount()<100){CH.sfx('deny');return}if(!CH.canAdd(RW[0],RW[1])){CH.storeFull&&CH.storeFull('',null);X.toast('📦 창고에 빈 칸이 있어야 받을 수 있어요');return}
-   lootTake(100);CH.addItem(RW[0],RW[1]);if(RW[0]==='bt3'){q.enh=q.enh||{};q.enh.bt3=Math.max(q.enh.bt3||0,3)}q.loot100=st+1;X.sv();CH.sfx('chest');
-   var say=[[{n:nm,t:'오, 진짜 100개네! 약속은 약속이지. 자, <b>🥤 프로틴</b> 한 병! 힘이 쭉쭉 날 거야.'}],
+function lootBox(){try{return QS().box||{}}catch(e){return{}}}
+/* 12-16 선생님: 집 🧰 재료 상자에 넣어 둔 전리품도 함께 셈 (창고에서 먼저, 모자라면 상자에서 가져감) */
+function lootCount(){var ids=lootIds(),b=lootBox();return(W().items||[]).reduce(function(a,x){return a+(ids[x.id]?(x.n||1):0)},0)+Object.keys(b).reduce(function(a,k){return a+(ids[k]?Math.max(0,b[k]||0):0)},0)}
+function lootTake(n){var ids=lootIds(),c={};(W().items||[]).forEach(function(x){if(ids[x.id])c[x.id]=(c[x.id]||0)+(x.n||1)});var left=n;Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(id){if(left<=0)return;var t=Math.min(left,c[id]);for(var i=0;i<t;i++)CH.takeItem(id,1);left-=t});
+ if(left>0){var b=lootBox();Object.keys(b).filter(function(k){return ids[k]&&b[k]>0}).sort(function(a,z){return b[z]-b[a]}).forEach(function(k){if(left<=0)return;var t=Math.min(left,b[k]);b[k]-=t;left-=t})}X.sv();return n-left}
+CH.lootIdsF=lootIds;
+var RB_RW=[['protein',1],['enh',1],['potion5',1],['bt3',1]],RB_NM='대장장이 루비 누나';
+function rbSay(st,nm){return [[{n:nm,t:'오, 진짜 100개네! 약속은 약속이지. 자, <b>🥤 프로틴</b> 한 병! 힘이 쭉쭉 날 거야.'}],
     [{n:nm,t:'또 100개?! 너 정말 대단하다… 좋아, 이건 아무한테나 안 주는 건데. <b>🧪 강화의 물약</b>이야. 강화가 무조건 성공하지.'}],
     [{n:nm,t:'세 번째 100개라니… 이제 줄 게 별로 없는데. 자, <b>🧪 최하급 물약</b>이라도 받아.'},{n:nm,t:'근데 말이야… 혹시 100개를 <b>더</b> 가져오면, 내가 뭘 또 줄지 누가 알아? 흐흐.'}],
-    [{n:nm,t:'…진짜 또 가져왔네. 좋아, 이건 진짜 좋은 건데… 아껴 둔 거야.'},{n:nm,t:'<b>👟 바람의 부츠 +3</b>! 세 번이나 강화한 거라고. 깃털처럼 가볍고 바람보다 빨라. 이제 정말 더는 없어!'}]][st];
-   dlg(say);try{CH.gainFx({small:true,head:'🎁 숨은 보상!',icon:CH.itemIcon(RW[0],'',72),title:(CH.ITEMDB[RW[0]]||{}).nm+(RW[0]==='bt3'?' +3':''),sub:'전리품 100개를 건넸어요'})}catch(e){}}},
+    [{n:nm,t:'…진짜 또 가져왔네. 좋아, 이건 진짜 좋은 건데… 아껴 둔 거야.'},{n:nm,t:'<b>👟 바람의 부츠 +3</b>! 세 번이나 강화한 거라고. 깃털처럼 가볍고 바람보다 빨라. 이제 정말 더는 없어!'}]][st]}
+function rbAward(nm,done){var q=QS(),st=q.loot100||0;if(st>=4)return false;var RW=RB_RW[st];
+ CH.addItem(RW[0],RW[1]);if(RW[0]==='bt3'){q.enh=q.enh||{};q.enh.bt3=Math.max(q.enh.bt3||0,3)}q.loot100=st+1;X.sv();CH.sfx('chest');
+ dlg(rbSay(st,nm),null,done||null);try{CH.gainFx({small:true,head:'🎁 숨은 보상!',icon:CH.itemIcon(RW[0],'',72),title:(CH.ITEMDB[RW[0]]||{}).nm+(RW[0]==='bt3'?' +3':''),sub:'전리품 100개를 건넸어요'})}catch(e){}return true}
+function lootGive(who){var q=QS(),st=q.loot100||0,nm=who==='smith'?RB_NM:'상점 아저씨';
+ var RW=RB_RW[st];
+ var ask=who==='smith'?['…그거 다 마수한테서 뜯어낸 거야? 양이 엄청나네.','그 전리품 100개, 나한테 넘길래? 쇠 녹여 쓸 데가 많거든. 공짜로 달라는 건 아니고.']:['흐아암… 어? 그 보따리 뭐야? 마수 전리품이잖아!','그거 100개만 나한테 줘 봐. 쿨… 아니, 진짜야. 섭섭하지 않게 해 줄게.'];
+ dlg([{n:nm,t:ask[0]},{n:nm,t:ask[1]}],[{t:'🎁 전리품 100개 주기',fn:function(){if(lootCount()<100){CH.sfx('deny');return}if(!CH.canAdd(RW[0],RW[1])){CH.storeFull&&CH.storeFull('',null);X.toast('📦 창고에 빈 칸이 있어야 받을 수 있어요');return}
+   lootTake(100);rbAward(nm)}},
   {t:'🙅 아직은 싫어요',fn:function(){}}])}
+/* 12-16 선생님: 대장간 판매창 「🎁 주인장 주기」로 루비 누나에게 준 전리품도 누적 — 100개마다 다음 보상 (잠꾸러기 상점 주인과 같은 방식) */
+function rbPend(){var q=QS();if(!((q.rubyP||0)>0))return false;var st=q.loot100||0;if(st>=4){q.rubyP=0;X.sv();return false}var RW=RB_RW[st];
+ if(!CH.canAdd(RW[0],RW[1])){dlg([{n:RB_NM,t:'줄 게 있는데… 창고에 빈 칸이 없네? 한 칸 비우고 나를 다시 눌러 줘!'}]);return true}
+ q.rubyP--;X.sv();rbAward(RB_NM,function(){if((QS().rubyP||0)>0)setTimeout(rbPend,700)});return true}
+CH.rubyGift=function(n){var q=QS();q.rubyG=(q.rubyG||0)+n;while((q.loot100||0)+(q.rubyP||0)<4&&q.rubyG>=100){q.rubyG-=100;q.rubyP=(q.rubyP||0)+1}X.sv();return rbPend()};
 document.addEventListener('click',function(e){try{var k=e.target&&e.target.closest&&e.target.closest('.vgkeeper');if(!k||L().lv<10)return;var q=QS();if((q.loot100||0)>=4)return;var who=k.classList.contains('smk')?'smith':'shop';if(who==='shop'){if(CH.shopGiftPend&&CH.shopGiftPend()){e.stopPropagation();e.preventDefault()}return}/* 상점 주인은 2026-11-20 #2 누적 선물로 바뀜 */
+ if((q.rubyP||0)>0&&rbPend()){e.stopPropagation();e.preventDefault();return}
  if(lootCount()>=100){e.stopPropagation();e.preventDefault();lootGive(who);return}
  if(lootCount()>=50&&!q.lootHint&&Math.random()<.35){q.lootHint=1;X.sv();e.stopPropagation();e.preventDefault();dlg([{n:who==='smith'?'대장장이 루비 누나':'상점 아저씨',t:who==='smith'?'마수 전리품을 꽤 모았네? …100개쯤 모이면 한번 보여 줘 봐.':'쿨… 음? 전리품 냄새… 100개쯤 모아 오면 내가 좋은 거 줄지도… 쿨…'}])}}catch(_){}},true);
+try{var _slg=document.createElement('style');_slg.textContent='.slgq{display:flex;gap:6px;margin-top:5px}.slgq button{border:0;border-radius:8px;padding:4px 11px;font-size:12px;font-weight:800;background:#f2e6cc;color:#3a2410}.slgq button[data-gall]{background:linear-gradient(#ffe68a,#f2b830)}';document.head.appendChild(_slg)}catch(e){}
 
 /* ===== 🏆 랭킹 등록(QR) · 📊 레벨 전광판 (2026-11-18 선생님 요청 — 우선 고2 A반에서 모양 확인)
    학생: 칠판 반 이름표 오른쪽 🏆 → 내 이름·레벨·게이지가 담긴 QR / 선생님: 📷로 찍어 모은 뒤 코드를 Claude에게 → RANKDATA 갱신 ===== */
@@ -10812,7 +10827,7 @@ setTimeout(function(){var NXT={'1-4':'1-3','1-3':'1-2','1-2':'1-1','1-1':'villag
  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,TITLE:1,NOSCRIPT:1};
  var on=false;
  function fix(n){try{var t=n.nodeValue;if(!t||(t.indexOf('⭐')<0&&t.indexOf('별')<0))return;var p=n.parentNode;if(!p||SKIP[p.nodeName])return;
-  var t2=t.replace(RX,'$1크라운');var plain=p.nodeName==='OPTION'||(p.namespaceURI&&p.namespaceURI.indexOf('svg')>=0);
+  var t2=t.replace(/별로(\s*)(없|안 들어)/g,'\u0001로$1$2').replace(RX,'$1크라운').replace(/크라운로(?=[\s,.!?…~)]|$)/g,'크라운으로').replace(/\u0001/g,'별');/* 12-16 선생님: 「별로 없다」 같은 말은 그대로 · 「크라운로」→「크라운으로」 */var plain=p.nodeName==='OPTION'||(p.namespaceURI&&p.namespaceURI.indexOf('svg')>=0);
   if(t2.indexOf('⭐')<0||plain){t2=t2.split('⭐').join(plain?'👑':'⭐');if(t2!==t)n.nodeValue=t2;return}
   var parts=t2.split('⭐'),f=document.createDocumentFragment();parts.forEach(function(s,i){if(i){var im=document.createElement('img');im.className='crn';im.src=COIN;im.alt='크라운';f.appendChild(im)}if(s)f.appendChild(document.createTextNode(s))});p.replaceChild(f,n)}catch(e){}}
  function walk(root){try{if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||SKIP[root.nodeName])return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),L=[],x;while((x=w.nextNode()))L.push(x);L.forEach(fix)}catch(e){}}
