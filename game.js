@@ -1114,7 +1114,7 @@ function conds(n){var l=L(),t=l.tot;
 function b10(l){var t=l.tot;if(!l.b10){if(l.lv>=10)l.b10={app:Math.min(t.app,7200),nb:Math.min(t.nb,7200),sv:Math.min(t.sv,40),est:1};else return{app:t.app,nb:t.nb,sv:t.sv}}return l.b10}
 function allQuizB(){/* 12-09 선생님: 남쪽 성문 — 문법별로 BETTER 이상 1세트씩, 문법 12개 이상 (문법이 12개보다 적으면 전부) */try{var q=window.__qzStatus?window.__qzStatus():null;if(!q||!q.length)return{ok:false,n:0,t:0};var all={},ok={};q.forEach(function(s){var k=s.k||s.id;all[k]=1;if(s.g==='better'||s.g==='perfect')ok[k]=1});var t=Math.min(12,Object.keys(all).length),n=Object.keys(ok).length;return{ok:n>=t,n:Math.min(n,t),t:t}}catch(e){return{ok:false,n:0,t:0}}}
 LVH.L=L;LVH.conds=conds;
-LVH.open=function(n){var l=L();l.keys[n]=1;l.un[n]=1;settle(l,'Lv.'+n+' 해금');X.sv();badge();try{renderLv()}catch(e){}};
+LVH.open=function(n){if(n>=20){try{X.toast('🔒 다음 이야기는 준비 중이에요. 조금만 기다려 주세요!',true)}catch(e){}return}/* 12-16 선생님: 다음 해금은 준비 중 — 넘어가지 않게 막음 */var l=L();l.keys[n]=1;l.un[n]=1;settle(l,'Lv.'+n+' 해금');X.sv();badge();try{renderLv()}catch(e){}};
 function check(){var l=L();if(l.lv===9&&!l.keys[10]){var c=conds(10),ok=c.every(function(x){return x.ok!=null?x.ok:x.v>=1});if(ok){l.keys[10]=1;X.sv();X.toast('🔑 Lv.10 해금 열쇠를 얻었어요! 레벨 창에서 ⭐100과 함께 자물쇠를 여세요',true);badge()}}}
 LVH.check=check;
 LVH.info=function(){var l=L();return{lv:l.lv,g:l.g}};
@@ -1173,7 +1173,7 @@ CH.bigWin=bigWin;CH.KEYSVG=KEYSVG;CH.clink=clink;LVH.L=L;
 
 
 var UCOST=100;
-function unlock(n){var l=L();if(!l.keys[n]||l.un[n])return;if(n===10&&(l.g||0)<100){X.toast('🔒 레벨 게이지를 100%까지 채워야 자물쇠를 돌릴 수 있어요 (지금 '+Math.floor(l.g||0)+'%)',true);return}if(X.st().pt<UCOST){X.toast('⭐ 별이 부족해요. 자물쇠를 열려면 ⭐'+UCOST+'개가 필요해요 (지금 '+X.st().pt+'개)');return}X.spend(UCOST,'🔓 Lv.'+n+' 자물쇠 열기');l.un[n]=1;if(l.g>GCAP)l.g=GCAP;l.capW=0;l.capN=0;X.toast('🔓 Lv.'+n+' 자물쇠가 열렸어요!',true);settle(l);X.sv();badge();renderLv()}
+function unlock(n){var l=L();if(!l.keys[n]||l.un[n])return;if(n>=20)return;if(n===10&&(l.g||0)<100){X.toast('🔒 레벨 게이지를 100%까지 채워야 자물쇠를 돌릴 수 있어요 (지금 '+Math.floor(l.g||0)+'%)',true);return}if(X.st().pt<UCOST){X.toast('⭐ 별이 부족해요. 자물쇠를 열려면 ⭐'+UCOST+'개가 필요해요 (지금 '+X.st().pt+'개)');return}X.spend(UCOST,'🔓 Lv.'+n+' 자물쇠 열기');l.un[n]=1;if(l.g>GCAP)l.g=GCAP;l.capW=0;l.capN=0;X.toast('🔓 Lv.'+n+' 자물쇠가 열렸어요!',true);settle(l);X.sv();badge();renderLv()}
 
 /* ---------- 칠판 배지 ---------- */
 var tapN=0,tapT=0;
@@ -10729,9 +10729,9 @@ function leaveAsk(){var rv=RV(),q=QS();if(rv.end){think('…이제 이곳에는 
 /* 11-23 선생님: 남쪽 성문 — Lv.19 게이지 100% · Lv.10 이후 앱 2시간 · 필기장 2시간 · 숏츠 70회 · 모든 세트 BETTER↑ · ⭐200 */
 function gateConds(){var c=null;try{c=window.__chLv.conds(20)}catch(e){}if(!c)return[];c=c.slice(0,5);/* 12-09 선생님: ⭐200 내기 조건 없앰 */return c}
 function gateWin(){var c=gateConds(),ok=c.length&&c.every(function(x){return x.ok!=null?x.ok:x.v>=1});
- var o=document.createElement('div');o.className='rvgate';o.innerHTML='<div class="rvg-b"><div class="rvg-h">🚪 남쪽 성문</div><div class="rvg-s">'+(ok?'모든 준비가 끝났어요. 이제 마을을 떠날 수 있어요.':'…아직 떠날 때가 아닌 것 같아.')+'</div>'+
+ var o=document.createElement('div');o.className='rvgate';o.innerHTML='<div class="rvg-b"><div class="rvg-h">🚪 남쪽 성문</div><div class="rvg-s">'+(ok?'모든 준비가 끝났어요! 🔒 하지만 다음 이야기는 아직 준비 중이에요. 조금만 기다려 주세요.':'…아직 떠날 때가 아닌 것 같아.')+'</div>'+
   c.map(function(x){var y=x.ok!=null?x.ok:x.v>=1;return '<div class="rvg-c'+(y?' ok':'')+'"><span>'+(y?'✅':'⬜')+'</span><div><b>'+x.t+'</b><i><u style="width:'+Math.round(Math.min(1,x.v)*100)+'%"></u></i><small>'+x.s+'</small></div></div>'}).join('')+
-  '<div class="rvg-f">'+(ok?'<button data-go>🚶 마을 떠나기</button>':'')+'<button data-x>'+(ok?'조금 더 둘러보기':'닫기')+'</button></div></div>';
+  '<div class="rvg-f">'+(ok?'<button disabled style="opacity:.55;cursor:default">🔒 준비 중</button>':'')+'<button data-x>'+(ok?'조금 더 둘러보기':'닫기')+'</button></div></div>';
  document.body.appendChild(o);try{CH.sfx(ok?'quest':'deny')}catch(e){}
  function close(){o.remove()}o.querySelector('[data-x]').onclick=close;o.addEventListener('pointerdown',function(e){if(e.target===o)close()});
  var g=o.querySelector('[data-go]');if(g)g.onclick=function(){close();X.sv();leaveScene()};
