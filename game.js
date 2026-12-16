@@ -1732,7 +1732,7 @@ var WSEL=null,WQ=1;function renderStore(){var m=panel(),w=W(),l=L(),h='';wmx();
   for(var i=0;i<WMAX;i++){var it=list[i];if(i>=w.n)h+='<div class="chslot lk"><span>🔒</span></div>';else if(it&&it.key)h+='<div class="chslot on">'+keyIcon(it.key,40)+'<small>열쇠 '+it.key+'번</small></div>';else if(it)h+='<div class="chslot on'+(WSEL===i?' wsel':'')+((function(){try{var d0=CH.ITEMDB[it.id]||{};return(CH.enhLv&&CH.enhLv(it.id)>0)||(d0.mat&&d0.tier>=1&&d0.tier<=5)}catch(_){return false}})()?' hasenh':'')+(CH.gearCls?CH.gearCls(it.id):'')+'" data-wi="'+i+'">'+CH.itemIcon(it.id,it.ic,38)+'<small>'+esc(CH.baseNm?CH.baseNm((CH.ITEMDB&&CH.ITEMDB[it.id])||it):(((CH.ITEMDB&&CH.ITEMDB[it.id])||it).nm||''))+'</small>'+(CH.gradeOf&&CH.gradeOf(it.id)?'<em class="chrare gr-'+CH.gradeOf(it.id)+'">'+CH.gradeNm(it.id)+'</em>':'')+((it.n||1)>1?'<i class="chcnt">×'+it.n+'</i>':'')+(function(){var e=0;try{e=CH.enhLv?CH.enhLv(it.id):0}catch(_){}var d1=CH.ITEMDB[it.id]||{},tr=(d1.mat&&d1.tier>=1&&d1.tier<=5)?'<i class="chtier">'+d1.tier+'</i>':'';/* 11-24 14:34 선생님: 강화 단계 = 왼쪽 아래 「N강」 · 강화 재료 단계 = 오른쪽 아래 숫자 */return(e>0?'<i class="chenh">'+e+'강</i>':'')+tr})()+'</div>';else h+='<div class="chslot"><span>빈 칸</span></div>'}
   h+='</div>';
   var sit=WSEL!=null&&list[WSEL]&&!list[WSEL].key?list[WSEL]:null;if(!sit)WSEL=null;
-  if(sit){var sd=(CH.ITEMDB&&CH.ITEMDB[sit.id])||sit,mx=sit.n||1;if(WQ>mx)WQ=mx;if(WQ<1)WQ=1;h+='<div class="chwact"><div class="chwai">'+CH.itemIcon(sit.id,sit.ic,36)+'<span><b>'+esc(sd.nm||'')+(mx>1?' ×'+mx:'')+'</b><small>'+esc(sd.d||'')+'</small></span></div><div class="chwab">'+(mx>1?'<button type="button" data-wq="-1">－</button><em>'+WQ+'개</em><button type="button" data-wq="1">＋</button><button type="button" data-wq="all">전부</button>':'')+'<button type="button" class="chdrop">🗑️ 버리기</button><button type="button" class="chwx">닫기</button></div></div>'}
+  if(sit){var sd=(CH.ITEMDB&&CH.ITEMDB[sit.id])||sit,mx=sit.n||1;if(WQ>mx)WQ=mx;if(WQ<1)WQ=1;h+='<div class="chwact"><div class="chwai">'+CH.itemIcon(sit.id,sit.ic,36)+'<span><b>'+esc(sd.nm||'')+(mx>1?' ×'+mx:'')+'</b><small>'+esc(sd.d||'')+'</small></span></div><div class="chwab">'+(mx>1?'<button type="button" data-wq="-1">－</button><em>'+WQ+'개</em><button type="button" data-wq="1">＋</button><button type="button" data-wq="all">전부</button>':'')+''+(CH.isMust&&CH.isMust(sit.id)?'<span class="chmust">🔒 꼭 챙겨야 해서 버릴 수 없어요</span>':'<button type="button" class="chdrop">🗑️ 버리기</button>')+'<button type="button" class="chwx">닫기</button></div></div>'}
   else h+='<div class="chnote2">👆 물건을 누르면 <b>버리기</b> 버튼이 나와요</div>';
   if(CH.freeSlots()<1&&w.n<WMAX)h+='<div class="chnote2 warn">창고가 꽉 찼어요! 다음 열쇠나 재료를 얻으려면 먼저 창고를 넓혀야 해요.</div>';
   if(w.n<WMAX)h+='<button type="button" class="chwbtn" data-w="up">➕ 2칸 넓히기 (⭐'+WUP+')</button>';else h+='<div class="chnote2 good">창고를 최대 '+WMAX+'칸까지 넓혔어요!</div>';
@@ -1741,7 +1741,7 @@ var WSEL=null,WQ=1;function renderStore(){var m=panel(),w=W(),l=L(),h='';wmx();
  [].forEach.call(m.querySelectorAll('[data-wi]'),function(c){c.onclick=function(ev){ev.stopPropagation();var i=+c.dataset.wi;WSEL=WSEL===i?null:i;WQ=1;try{CH.sfx('tick')}catch(e){}renderStore()}});
  [].forEach.call(m.querySelectorAll('[data-wq]'),function(c){c.onclick=function(ev){ev.stopPropagation();var v=c.dataset.wq;WQ=v==='all'?999:WQ+(+v);renderStore()}});
  var wx=m.querySelector('.chwx');if(wx)wx.onclick=function(ev){ev.stopPropagation();WSEL=null;renderStore()};
- var dr=m.querySelector('.chdrop');if(dr)dr.onclick=function(ev){ev.stopPropagation();var lst=[];[1,2,3].forEach(function(n){if(w.keys[n])lst.push({key:n})});items().forEach(function(x){lst.push(x)});var it=lst[WSEL];if(!it||it.key)return;var d=(CH.ITEMDB&&CH.ITEMDB[it.id])||it,n=Math.min(WQ,it.n||1);
+ var dr=m.querySelector('.chdrop');if(dr)dr.onclick=function(ev){ev.stopPropagation();var lst=[];[1,2,3].forEach(function(n){if(w.keys[n])lst.push({key:n})});items().forEach(function(x){lst.push(x)});var it=lst[WSEL];if(!it||it.key)return;if(CH.isMust&&CH.isMust(it.id)){X.toast('🔒 꼭 챙겨야 하는 물건이라 버릴 수 없어요');return}var d=(CH.ITEMDB&&CH.ITEMDB[it.id])||it,n=Math.min(WQ,it.n||1);
   var gOk=CH.groundOk&&CH.groundOk();/* 11-24 14:25 선생님: 밖이면 바닥에 버리고 2분 안에 다시 줍기 */X.ask('정말 버릴까요?',(d.nm||'물건')+' '+n+'개를 '+(gOk?'바닥에 버려요. 2분 안에 주우면 다시 가질 수 있어요.':'버려요. 버린 물건은 되찾을 수 없어요.'),'버리기','취소',function(){if(CH.takeItem(it.id,n)){if(gOk)try{CH.groundDrop(it.id,n,0)}catch(e){}WSEL=null;WQ=1;try{CH.sfx('swish')}catch(e){}X.sv();renderStore();X.toast(gOk?'🍂 '+(d.nm||'물건')+' '+n+'개를 바닥에 버렸어요. 2분 안에 주우면 다시 가질 수 있어요':'🗑️ '+(d.nm||'물건')+' '+n+'개를 버렸어요')}})};
  var bb=m.querySelector('[data-w]');if(bb)bb.onclick=function(){var a=bb.dataset.w,s=ST();
   if(a==='buy'){closeStore();buyStore();return}
@@ -2897,7 +2897,7 @@ function hidAsk(ids,ok){var sm=topOn&&topOn(),who=SMODE==='smith'?'루비 누나
   setTimeout(function(){bub('난 진짜로 안팔았으면 좋겠는데~');
    X.ask('💬 '+who+': 난 진짜로 안팔았으면 좋겠는데~','이건 어디서도 다시 구할 수 없는 물건이야.','그래도 팔래','그럼 안 팔래',function(){
     setTimeout(function(){bub('알겠어 고마워');X.toast('💬 '+who+': 알겠어 고마워');ok()},60)},function(){bub('휴~ 잘 생각했어!')})},60)},function(){bub('그치? 잘 생각했어~')})}
-function sellPanel(keep){if(!keep)SELL={};var w=W(),ord=[],cnt={};(w.items||[]).forEach(function(it){if(!(it.id in cnt)){cnt[it.id]=0;ord.push(it.id)}cnt[it.id]+=(it.n||1)});var DROPX={festlamp:1,oldhammer:1,rubysword:1,rubyar:1,rubyknot:1,rfplan:1,rfband:1,lamp:1,map:1};/* 11-24 14:25 선생님: 강화의 물약 등 못 파는 재료도 바닥에 버리기·줍기는 가능 */ord=ord.filter(function(id){var d=CH.ITEMDB[id]||{};if(d.nosale)return false;if(d.nosell&&!d.hsell&&!d.slot&&!DROPX[id]&&(d.mat||d.homeH||/^enh/.test(id)))return true;/* 11-24 선생님: 아버지의 유산 등 절대 못 파는 물건 */return!d.nosell||d.hsell});
+function sellPanel(keep){if(!keep)SELL={};var w=W(),ord=[],cnt={};(w.items||[]).forEach(function(it){if(!(it.id in cnt)){cnt[it.id]=0;ord.push(it.id)}cnt[it.id]+=(it.n||1)});var DROPX={festlamp:1,oldhammer:1,rubysword:1,rubyar:1,rubyknot:1,rfplan:1,rfband:1,lamp:1,map:1};/* 11-24 14:25 선생님: 강화의 물약 등 못 파는 재료도 바닥에 버리기·줍기는 가능 */ord=ord.filter(function(id){var d=CH.ITEMDB[id]||{};if(d.nosale)return false;if(CH.isMust&&CH.isMust(id))return false;/* 12-16 선생님: 꼭 챙길 물건은 팔기·버리기·주기 목록에 안 나옴 */if(d.nosell&&!d.hsell&&!d.slot&&!DROPX[id]&&(d.mat||d.homeH||/^enh/.test(id)))return true;/* 11-24 선생님: 아버지의 유산 등 절대 못 파는 물건 */return!d.nosell||d.hsell});
  var NOG=function(id){var d=CH.ITEMDB[id]||{};return!!(d.nosell&&!d.hsell)};var mats=ord.filter(function(id){var d=CH.ITEMDB[id]||{};return(d.mat&&!d.hsell)||NOG(id)});ord=ord.filter(function(id){var d=CH.ITEMDB[id]||{};return(!d.mat||d.hsell)&&!NOG(id)});if(!keep)GIVE={};Object.keys(GIVE).forEach(function(id){if(!cnt[id])delete GIVE[id];else GIVE[id]=Math.min(GIVE[id],cnt[id])});
  Object.keys(SELL).forEach(function(id){if(!cnt[id])delete SELL[id];else SELL[id]=Math.min(SELL[id],cnt[id])});
  var h='<div class="vgsub">산 물건은 산 값의 30%에 팔아요 (숨겨진 보물은 정해진 값). 숲·동굴에서 얻은 재료는 팔 수 없고, 주거나 버릴 수 있어요. ✅ 체크하고 개수를 정한 뒤 한 번에 팔 수 있어요. (입고 있는 장비는 먼저 벗어야 해요)</div>';
@@ -4966,6 +4966,7 @@ function buildBattle(opt){var T=THREE,HORDE=!opt.pool&&!opt.boss&&!window.WAR_ON
   m.appendChild(ov);var cf='';for(var i=0;i<40;i++)cf+='<b class="cf" style="--l:'+(Math.random()*100).toFixed(1)+'%;--c:'+['#ffd84a','#ff7a5a','#7cf09a','#6ac8ff','#ff9ad8','#fff'][i%6]+';--dx:'+((Math.random()-.5)*160|0)+'px;--du:'+(2+Math.random()*1.8).toFixed(2)+'s;--dl:'+(Math.random()*.8).toFixed(2)+'s;--r:'+(Math.random()*360|0)+'deg"></b>';ov.insertAdjacentHTML('beforeend',cf);
   ov.querySelector('.bwb').onclick=function(e){e.stopPropagation();this.disabled=true;CH.sfx('get');giveLoot(Object.keys(loot).map(function(id){return{id:id,n:loot[id]}}),function(){endBattle('win')})}}
  function giveLoot(list,done,picked){
+  /* 12-16 선생님: 보스 전리품(꼭 챙길 물건)은 먼저 — 창고가 꽉 차면 내려놓을 물건을 고르게 */if(!picked&&CH.mustSplit){var _ms=CH.mustSplit(list);if(_ms.must.length){CH.mustQueue(_ms.must,function(){giveLoot(_ms.rest,done)});return}}
   /* #52 빈 칸이 모자라면: 이미 있는 칸에 쌓이는 만큼은 바로 넣고, 새 칸이 필요한 물건은 무엇을 넣을지 고르게 (2026-11-20) */
   if(!picked&&W().n&&CH.lootPick){var rest=[],need=0;list.forEach(function(it){var S=CH.stk(it.id),sr=Math.max(0,CH.room(it.id)-CH.freeSlots()*S),a=Math.min(it.n,sr);if(a>0)CH.addItem(it.id,a);var r=it.n-a;if(r>0){rest.push({id:it.id,n:r});need+=Math.ceil(r/S)}});
    if(!rest.length){X.toast('📦 전리품을 창고에 넣었어요!',true);done();return}
@@ -5567,7 +5568,7 @@ var FORGE='<svg class="skbg" viewBox="0 0 400 640" preserveAspectRatio="xMidYMid
 /* ---- 상점·대장간 사기 (주민등록증 필요) ---- */
 /* 11/20 #1: 대장간은 먼저 클래스(⚔️ 탱커 · 🏹 궁수)를 고르고, 그 클래스에 맞는 부위만 보여 줌 */
 var BCLS='hero';var BSLOT={wp:'⚔️ 무기',sh:'🛡️ 방패',hd:'🪖 머리',bd:'👕 몸',gl:'🧤 손',bt:'👢 발'};
-function bSlots(c){var o=[];['wp','sh','hd','bd','gl','bt'].forEach(function(sl){var any=Object.keys(CH.ITEMDB).some(function(id){var d=CH.ITEMDB[id];return d&&d.slot===sl&&!d.mat&&!d.nosell&&!d.noshop&&d.p&&(c==='arch'?!!d.arch:!d.arch)});if(any)o.push(sl)});return o}
+function bSlots(c){var o=[];['wp','sh','hd','bd','gl','bt'].forEach(function(sl){var any=Object.keys(CH.ITEMDB).some(function(id){var d=CH.ITEMDB[id];return d&&d.slot===sl&&!d.mat&&!d.nosell&&!d.noshop&&d.p&&(c==='arch'?(!!d.arch||sl==='bt'):!d.arch)});if(any)o.push(sl)});return o}
 function PP(d){var m=1;try{if(typeof uTime==='function'&&uTime())m=1.2}catch(e){}return Math.round(d.p*m)}/* 11-22: 지하 가이아의 자판기는 20% 비쌈 */
 function buyPanel(){var w=W(),s=ST(),sm=SMODE==='smith',hasId=!!QS().id;if(sm){if(BCLS==='arch'&&!hasArch())BCLS='hero';var SL=bSlots(BCLS);if(SL.indexOf(BTAB)<0)BTAB=SL[0]||'wp'}if(!sm)BTAB='etc';
  var h='<div class="vgsub">⭐ '+s.pt+' · 창고 빈 칸 '+free()+'칸 <small>(같은 물건은 한 칸에 5개 · 강화 재료는 99개까지 쌓여요)</small></div>';
@@ -5575,7 +5576,7 @@ function buyPanel(){var w=W(),s=ST(),sm=SMODE==='smith',hasId=!!QS().id;if(sm){i
  if(sm){h+='<div class="eqtabs bcls">'+[['hero','⚔️ 탱커 ('+esc(ST().nm||'나')+')']].concat(hasArch()?[['arch','🏹 궁수 ('+esc(archName())+')']]:[]).map(function(t){return'<button type="button" data-bc="'+t[0]+'" class="'+(BCLS===t[0]?'on':'')+'" style="font-size:15px;padding:9px 12px">'+t[1]+'</button>'}).join('')+'</div>';h+='<div class="eqtabs">'+bSlots(BCLS).map(function(sl){return'<button type="button" data-bt="'+sl+'" class="'+(BTAB===sl?'on':'')+'">'+BSLOT[sl]+'</button>'}).join('')+'</div>'}
  h+='<div class="vglist">';
 
- Object.keys(CH.ITEMDB).forEach(function(id){var d=CH.ITEMDB[id];if(d.mat||(d.nosell&&!d.shopok)||d.noshop||!d.p)return;/* 11-25 랜턴·지도는 못 팔지만 상점에서 살 수 있게 */if(BTAB==='etc'?(d.slot||d.arch):(d.slot!==BTAB||(BCLS==='arch'?!d.arch:!!d.arch)))return;
+ Object.keys(CH.ITEMDB).forEach(function(id){var d=CH.ITEMDB[id];if(d.mat||(d.nosell&&!d.shopok)||d.noshop||!d.p)return;/* 11-25 랜턴·지도는 못 팔지만 상점에서 살 수 있게 */if(BTAB==='etc'?(d.slot||d.arch):(d.slot!==BTAB||(BTAB!=='bt'&&(BCLS==='arch'?!d.arch:!!d.arch))))return;
   h+='<div class="vgrow'+(hasId?'':' noid')+'"><span class="ic">'+CH.itemIcon(id,d.ic,46)+'</span><div><b>'+d.nm+'</b><small>'+(d.slot?'<em class="eqst">'+statTxt(d)+'</em> ':'')+d.d+(CH.itemCount(id)?' · 창고에 '+CH.itemCount(id)+'개':'')+'</small></div><button type="button" data-g="'+id+'">⭐'+PP(d)+'</button></div>'});
  h+='</div><div class="chnote2">'+(sm?'산 장비는 창고에 들어가요. 내 캐릭터를 누르고 <b>🛡️ 장비 맞추기</b>에서 입어요. 물약·도구는 <b>잠꾸러기 상점</b>에서 팔아요.':'산 물건은 창고에 들어가요. 무기·방어구는 <b>⚒️ 대장간</b>에서 팔아요.')+'</div>';
  var p=panel(sm?'⚔️ 무기·방어구 사기':'🛒 물건 구매하기',h),scrn=sm?$('vgk'):$('vgs');
@@ -6579,6 +6580,50 @@ var BOXMAX=20;function boxKinds(){var q=QS();q.box=q.box||{};return Object.keys(
 function boxPanel(){var q=QS();q.box=q.box||{};var mats=(W().items||[]).filter(function(x){return beastPart(x.id)}),h='<div class="vgsub">🐾 <b>짐승의 부산물</b>과 🌲 <b>집 짓기 재료</b>를 넣을 수 있어요. 무기·방어구·<b>보스 전리품</b>은 안 돼요. 최대 <b>'+BOXMAX+'종류</b>까지 (지금 '+boxKinds().length+' / '+BOXMAX+'종류) · 창고 칸을 차지하지 않고, 상자 속 재료로 바로 요리할 수 있어요.</div><button type="button" class="boxck">🍳 이 재료로 바로 요리하기</button>'+(mats.length?'<button type="button" class="boxall">📥 창고의 재료 전부 넣기</button>':'')+'<div class="vglist">';var ks=Object.keys(q.box).filter(function(k){return q.box[k]>0});if(!ks.length)h+='<div class="enhnone">상자가 비어 있어요</div>';ks.forEach(function(k){var d=CH.ITEMDB[k];h+='<div class="vgrow"><span class="ic">'+CH.itemIcon(k,d.ic,44)+'</span><div><b>'+d.nm+' ×'+q.box[k]+'</b><small>'+(boxBuild(k)?'🌲 집 짓기 재료':beastPart(k)?(d.tier?'🐾 짐승의 부산물 · '+d.tier+'단계 강화 재료':'🐾 짐승의 부산물'):'예전에 넣어 둔 것 · 꺼내기만 할 수 있어요')+'</small></div><button type="button" data-bx="'+k+'">꺼내기</button></div>'});
  var p=panel('🧰 재료 상자',h+'</div>');var ck=p.querySelector('.boxck');if(ck)ck.onclick=function(e){e.stopPropagation();CH.sfx('tick');cookPanel()};var a=p.querySelector('.boxall');if(a)a.onclick=function(e){e.stopPropagation();var full=0;mats.forEach(function(x){if(!(q.box[x.id]>0)&&boxKinds().length>=BOXMAX){full++;return}var n=CH.itemCount(x.id);if(n&&CH.takeItem(x.id,n))q.box[x.id]=(q.box[x.id]||0)+n});X.sv();CH.sfx('equip');boxPanel();if(full)X.toast('🧰 상자에는 최대 '+BOXMAX+'종류까지만 들어가요 · '+full+'종류는 못 넣었어요')};
  [].forEach.call(p.querySelectorAll('[data-bx]'),function(b){b.onclick=function(e){e.stopPropagation();var k=b.dataset.bx,n=Math.min(q.box[k],CH.room(k));if(n<=0){CH.sfx('deny');X.toast('📦 창고에 자리가 없어요');return}CH.addItem(k,n);q.box[k]-=n;X.sv();CH.sfx('equip');boxPanel()}})}
+/* ===== 12-16 선생님: 꼭 챙겨야 하는 물건 (보스 전리품 · 이야기 물건)
+   · 버리기 · 팔기 · 🧰 재료 상자 넣기 모두 안 됨 (나중에 집이 불타면 상자도 사라지니까)
+   · 얻을 때 창고가 꽉 차 있으면 「내려놓을 물건 고르기」 창 — 고른 물건은 재료 상자로(넣을 수 있는 재료일 때), 아니면 버려짐
+   · 받기 전에 앱을 닫아도 QS().mustQ 에 남아 있다가 다음에 다시 받음 ===== */
+var MUSTID={dwfang:1,qsac:1,qsilk:1,gaxe:1,gcore:1,rfband:1,rfplan:1,oldhammer:1,rubysword:1,rubyar:1,rubyknot:1,festlamp:1,podae:1};
+CH.isMust=function(id){return!!MUSTID[id]};
+(function(){var _bp=beastPart;beastPart=function(id){if(MUSTID[id])return false;return _bp.apply(this,arguments)}})();
+CH.mustSplit=function(list){var m=[],r=[];(list||[]).forEach(function(x){if(x&&MUSTID[x.id])m.push([x.id,x.n||1]);else r.push(x)});return{must:m,rest:r}};
+var MBUSY=0,MCB=[];
+function MQS(){var q=QS();if(!q.mustQ)q.mustQ=[];return q.mustQ}
+CH.mustQueue=function(list,cb){var Q=MQS();(list||[]).forEach(function(x){Q.push([x[0],x[1]||1])});X.sv();if(cb)MCB.push(cb);mustRun()};
+CH.mustGet=function(id,n,cb){CH.mustQueue([[id,n||1]],cb)};
+function mustFire(){var L=MCB;MCB=[];L.forEach(function(f){try{f()}catch(e){console.error(e)}})}
+function mustRun(){if(MBUSY)return;var Q=MQS();
+ while(Q.length){var x=Q[0],d=CH.ITEMDB[x[0]];
+  if(!d||(x[0]==='podae'&&CH.itemCount('podae')>0)){Q.shift();X.sv();continue}
+  if(W().n&&CH.canAdd(x[0],x[1])){CH.addItem(x[0],x[1]);Q.shift();X.sv();continue}
+  break}
+ if(!Q.length||!W().n){mustFire();return}
+ MBUSY=1;mustPick(Q[0],function(){MBUSY=0;mustRun()})}
+CH.mustRun=mustRun;
+function mustDest(id){var q=QS();if(!q.home||q.ruin||!beastPart(id))return'';var b=q.box||{};return(b[id]>0||boxKinds().length<BOXMAX)?'box':''}
+function mustPick(x,after){var id=x[0],n=x[1],d=CH.ITEMDB[id]||{},SEL=-1,SURE=0,box=document.createElement('div');box.className='lootpick mustpick';document.body.appendChild(box);
+ box.addEventListener('click',function(e){e.stopPropagation()});box.addEventListener('pointerdown',function(e){e.stopPropagation()});box.addEventListener('touchstart',function(e){e.stopPropagation()},{passive:true});
+ function mx(){try{return L().lv>=10?20:12}catch(e){return 20}}
+ function draw(){var w=W(),L0=(w.items||[]),cand=[];L0.forEach(function(it,i){if(!MUSTID[it.id])cand.push(i)});if(SEL>=0&&cand.indexOf(SEL)<0){SEL=-1;SURE=0}
+  var up=(w.n||0)<mx(),sel=SEL>=0?L0[SEL]:null,dst=sel?mustDest(sel.id):'';
+  box.innerHTML='<div class="lpw"><b>📦 창고가 꽉 찼어요!</b><div class="mpget">'+CH.itemIcon(id,d.ic,44)+'<span><b>'+(CH.baseNm?CH.baseNm(d):d.nm)+(n>1?' ×'+n:'')+'</b><small>🔒 꼭 챙겨야 하는 물건이에요 · 두고 갈 수 없어요</small></span></div>'+
+   '<p>창고에서 <b>내려놓을 물건 한 칸</b>을 골라 주세요.<br>🐾 짐승 부산물 · 🌲 집 짓기 재료는 <b>🧰 집 재료 상자</b>로 가고, 그 밖의 물건은 <b>버려져요</b>.</p><div class="lpl">'+
+   (cand.length?cand.map(function(i){var it=L0[i],dd=CH.ITEMDB[it.id]||it,e=0;try{e=CH.enhLv?CH.enhLv(it.id):0}catch(_){}var ds=mustDest(it.id);return'<button type="button" class="lpr'+(SEL===i?' on':'')+'" data-mi="'+i+'"><span class="lpc">'+(SEL===i?'✅':'⬜')+'</span>'+CH.itemIcon(it.id,dd.ic,40)+'<span class="lpn"><b>'+(CH.baseNm?CH.baseNm(dd):dd.nm)+((it.n||1)>1?' ×'+it.n:'')+(e>0?' <em class="mpe">+'+e+'강</em>':'')+'</b><small>'+(ds==='box'?'→ 🧰 재료 상자로':'→ 🗑️ 버려져요')+'</small></span></button>'}).join(''):'<div class="enhnone">내려놓을 수 있는 물건이 없어요</div>')+
+   '</div>'+(up?'<button type="button" class="mpup">📦 창고 넓히기 (⭐50 · +2칸) · 지금 ⭐'+ST().pt+'</button>':'')+
+   '<button type="button" class="lpgo'+(SURE?' mpsure':'')+'"'+(sel?'':' disabled')+'>'+(!sel?'👆 내려놓을 물건을 골라 주세요':dst==='box'?'🧰 재료 상자로 보내기':SURE?'🗑️ 정말 버리기 (되찾을 수 없어요)':'🗑️ 이 물건 버리기')+'</button></div>';
+  [].forEach.call(box.querySelectorAll('[data-mi]'),function(b){b.onclick=function(e){e.stopPropagation();var i=+b.dataset.mi;SEL=SEL===i?-1:i;SURE=0;try{CH.sfx('tick')}catch(_){}draw()}});
+  var u=box.querySelector('.mpup');if(u)u.onclick=function(e){e.stopPropagation();if(ST().pt<50){try{CH.sfx('deny')}catch(_){}X.toast('⭐ 별이 부족해서 넓힐 수 없어요 (⭐50 필요)');return}X.spend(50,'📦 창고 넓히기');w.n=Math.min(mx(),(w.n||0)+2);X.sv();try{CH.sfx('buy')}catch(_){}check()};
+  box.querySelector('.lpgo').onclick=function(e){e.stopPropagation();if(!sel)return;var ds=mustDest(sel.id);if(ds!=='box'&&!SURE){SURE=1;try{CH.sfx('deny')}catch(_){}draw();return}
+   var k=sel.id,c=sel.n||1,nm=(CH.ITEMDB[k]||sel).nm||'물건';if(!CH.takeItem(k,c))return;if(ds==='box'){var q=QS();q.box=q.box||{};q.box[k]=(q.box[k]||0)+c;X.toast('🧰 '+nm+' '+c+'개를 재료 상자로 보냈어요')}else X.toast('🗑️ '+nm+' '+c+'개를 버렸어요');X.sv();SEL=-1;SURE=0;try{CH.sfx('swish')}catch(_){}check()}}
+ function check(){if(W().n&&CH.canAdd(id,n)){CH.addItem(id,n);var Q=MQS();if(Q.length&&Q[0][0]===id)Q.shift();X.sv();box.remove();try{CH.sfx('get')}catch(_){}X.toast('🔒 '+(d.nm||'물건')+(n>1?' '+n+'개':'')+'을(를) 창고에 넣었어요',true);setTimeout(after,60);return}draw()}
+ check()}
+/* 예전 기록 정리: 재료 상자 · 「나중에 받기」에 들어가 있는 꼭 챙길 물건 → 창고로 (게임 화면이 열려 있을 때만) */
+function mustMig(){try{var q=QS();if(!q)return;var Q=MQS(),ch=0,b=q.box||{};Object.keys(b).forEach(function(k){if(MUSTID[k]&&b[k]>0){Q.push([k,b[k]]);b[k]=0;ch=1}});
+ if(q.pend&&q.pend.length){var keep=[];q.pend.forEach(function(g){if(g&&MUSTID[g[0]]){Q.push([g[0],g[1]||1]);ch=1}else keep.push(g)});q.pend=keep}if(ch)X.sv()}catch(e){console.error(e)}}
+function mustReady(){try{return!!document.querySelector('.vgscr.on')&&!window.__storyOn&&!document.querySelector('.vgdlg,.lootpick,#vgb.on')}catch(e){return false}}
+setInterval(function(){try{if(MBUSY||!mustReady())return;mustMig();if(MQS().length)mustRun()}catch(e){}},3000);
+(function(){try{var st=document.createElement('style');st.textContent='.mustpick{z-index:9800}.mustpick .mpget{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:#fff1c8;border:2px solid #e8b84a}.mustpick .mpget span{display:flex;flex-direction:column}.mustpick .mpget small{color:#a0521a;font-size:11.5px;font-weight:700}.mustpick .mpe{font-style:normal;color:#c0392b;font-size:11px}.mustpick .mpup{padding:9px;border:2px solid #c8963a;border-radius:12px;background:#fff;font-weight:800;color:#6a4426}.mustpick .lpgo[disabled]{opacity:.55;filter:grayscale(.5)}.mustpick .lpgo.mpsure{background:linear-gradient(#e0503a,#a82418)}.chmust{font-size:12px;font-weight:800;color:#a0521a;padding:6px 8px;border-radius:10px;background:#fff1c8}';document.head.appendChild(st)}catch(e){}})();
 /* 요리 */
 var COOK=[['atk','🍖 개구리 다리 구이','다음 전투 공격력 +10%',[['leg',2]]],['hp','🍲 멧돼지 엄니 스튜','다음 전투 최대 체력 +15%',[['tusk',1],['leg',1]]],['agi','🦇 박쥐 날개 튀김','다음 전투 회피 +5%',[['bwing',2]]]];
 /* #13 요리는 창고 + 🧰 재료 상자 재료를 함께 써요 (상자에 넣어 둔 것부터 씀) */
@@ -6726,7 +6771,7 @@ function dwEnd(){var q=QS();if(q.sDwEnd||!$('vgf')||!$('vgf').classList.contains
  dlg([{n:'',t:'(쓰러진 다이어 울프가 마지막 힘으로 고개를 든다. 그 눈에는 분노가 아니라… 깊은 슬픔이 담겨 있다)'},{n:'다이어 울프',t:'…강하구나, 인간의 아이여. 너라면… 어쩌면.'},{n:'다이어 울프',t:'나는 왕이었다. 여기서 아주 먼, 깊은 숲의 왕. 그러나 3년 전 그 밤… 땅에서 <b>이름 없는 것들</b>이 솟아났다. 짐승도 아닌 것들이. 내 무리의 절반이 하룻밤에 사라졌다.'},{n:'다이어 울프',t:'놈들은 우리를 죽이려던 게 아니었다. <b>몰았다.</b> 이 숲으로, 이 마을 쪽으로… 마치 누가 길을 정해 둔 것처럼.'},
   {n:'다이어 울프',t:'우리는 사람을 사냥하러 온 것이 아니다. <b>쫓겨 왔을 뿐이다.</b> …남은 무리를, 부디…'},{n:'',t:'(다이어 울프는 조용히 눈을 감았다. 군락의 늑대들이 낮게 울며 길을 터 준다)'},
   {n:dn,t:'…늑대 왕을 제 터에서 몰아낸 무언가라. 그것도 하필 이 숲으로. …우연이 아닐지도 모르겠구나.'},{n:'',t:'(다이어 울프가 누워 있던 자리 아래, 흙 속에 무언가 반쯤 묻혀 있다)'},{n:ME(),t:'이건… <b>낡은 대장장이 망치</b>? 손잡이에 「R」이라고 새겨져 있어. 설마 루비 누나의…'},
-  {n:dn,t:'루비네 아버지 물건이 틀림없다. 대장간에 가져다주자. 그리고 주술사 할머니에게도 방금 들은 얘기를 전해야겠구나.'}],null,function(){if(q.sDwEnd)return;q.sDwEnd=Date.now();if(CH.canAdd('oldhammer',1))CH.addItem('oldhammer',1);else{q.pend=q.pend||[];q.pend.push(['oldhammer',1])}X.sv();CH.sfx('quest');try{FGRACE=performance.now()+4000}catch(e){}
+  {n:dn,t:'루비네 아버지 물건이 틀림없다. 대장간에 가져다주자. 그리고 주술사 할머니에게도 방금 들은 얘기를 전해야겠구나.'}],null,function(){if(q.sDwEnd)return;q.sDwEnd=Date.now();try{CH.mustGet('oldhammer',1)}catch(e){}X.sv();CH.sfx('quest');try{FGRACE=performance.now()+4000}catch(e){}
   CH.gainFx({small:true,kind:'quest',head:'🔨 물건을 찾았어요',icon:CH.itemIcon('oldhammer','🔨',92),title:'낡은 대장장이 망치',sub:'대장간의 루비 누나에게 가져다줘요 · 주술사 할머니에게도 가 봐요',to:'.vgscr.on .vghud'})})}
 
 setInterval(function(){try{var q=QS();if(!q.boss_dw||q.sDwEnd||FZ!=='1-4'||BT)return;var v=$('vgf');if(!v||!v.classList.contains('on'))return;var d=document.querySelector('.vgdlg.on');if(d)return;dwEnd()}catch(e){}},3000);
@@ -6909,6 +6954,8 @@ CH.wpNote=function(w){if(!w)return;var nm=(CH.ITEMDB[w.id]||{}).nm||'무기';
 try{window.__vgP.shop=function(t){SMODE='smith';BTAB=t||'sh';buyPanel()};window.__vgP.craft=function(){craftPanel()};window.__vgP.wear=function(){return wearWeapon()};window.__vgP.dur=function(id,v){DUR()[id]=v;X.sv()}}catch(e){}
 /* 대장간 무기·방패 칸: 효과 설명 한 줄 */
 var _buyPanelG=buyPanel;buyPanel=function(){_buyPanelG.apply(this,arguments);try{if(SMODE!=='smith')return;var t=BTAB,txt=t==='wp'?CH.wpHelp.tnt+'<br>'+CH.wpHelp.stunP:t==='sh'?CH.wpHelp.blk+'<br>방패는 🛡️ 탱커(주인공)만 들 수 있어요':t==='arch'?'🎯 바람의 대궁부터 평타 사거리 +1 · '+CH.wpHelp.rootP:'';if(!txt)return;var L=document.querySelector('#vgp .vglist');if(L&&!L.querySelector('.gwhelp')){var d=document.createElement('div');d.className='gwhelp';d.innerHTML=txt;L.insertBefore(d,L.firstChild)}}catch(e){}};
+/* 12-16 선생님: 신발 칸 안내 — 탱커·궁수가 같은 신발을 신을 수 있지만 한 켤레는 한 사람만 */
+var _buyPanelBt=buyPanel;buyPanel=function(){_buyPanelBt.apply(this,arguments);try{if(SMODE!=='smith'||BTAB!=='bt')return;var L=document.querySelector('#vgp .vglist');if(L&&!L.querySelector('.gwbt')){var d=document.createElement('div');d.className='gwhelp gwbt';d.innerHTML='👢 신발은 <b>탱커와 궁수가 같은 신발</b>을 신을 수 있어요.<br>두 사람이 모두 신으려면 <b>두 켤레</b>를 사야 해요. (한 켤레는 한 사람만 신어요)';L.insertBefore(d,L.firstChild)}}catch(e){}};
 
 /* ===== 장비 그림 v2 (2026-11-17): 탱커 무기 · 방패 · 활 — 이름에 어울리게 ===== */
 var GI2=(function(){
@@ -8903,7 +8950,7 @@ function rfGrave(){var q=QS(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 늘 
   ar?{n:an,t:'이건 루비가 새겨 준 거다. …네가 맡아라. 나는 손이 떨려서, 잃어버릴까 겁이 난다.'}:null,
   {n:me,t:ar?'…제가 꼭 전할게요. 아저씨가 남긴 말이랑 같이.':'(이것도… 꼭 전해 드려야 해. 아저씨가 남긴 말이랑 같이)'},
   {n:'',t:'(두 사람은 돌무덤 앞에 서서 한참 동안 고개를 숙였다. 푸른 수정이 대답하듯 한 번 깜빡였다)'},
-  ar?{n:an,t:'…가자. 이 친구가 숨겨 둔 걸 찾아야지. 루비한테 전해 줄 게 생겼다.'}:null].filter(Boolean),null,function(){q.u4grave=1;X.sv();try{if(CH.canAdd('rfband',1))CH.addItem('rfband',1)}catch(e){}try{X.toast('📿 「R」이 새겨진 가죽 띠를 얻었어요 (팔 수 없어요)',true)}catch(e){}
+  ar?{n:an,t:'…가자. 이 친구가 숨겨 둔 걸 찾아야지. 루비한테 전해 줄 게 생겼다.'}:null].filter(Boolean),null,function(){q.u4grave=1;X.sv();try{CH.mustGet('rfband',1)}catch(e){}try{X.toast('📿 「R」이 새겨진 가죽 띠를 얻었어요 (팔 수 없어요)',true)}catch(e){}
    window.__storyOn=0;window.__fmus=null;try{W.camOv=null;W.camShow=0}catch(e){}setTimeout(orbScene,900)})}
 /* 1-5 입구 옆 작은 석상 · 그 뒤 바닥 돌 밑의 설계도 */
 var PSX=-4.2,PSZ=10.4;
@@ -8920,7 +8967,7 @@ function planFind(cb){var q=QS(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 �
     {n:'',t:'(맨 아래 귀퉁이에, 떨리는 글씨로 한 줄이 적혀 있다 — 「우리 루비에게. 아빠가.」)'},
     ar?{n:an,t:'…그 친구, 이 안쪽에 이런 것들이 있는 줄은 몰랐던 거야. 알았으면 우리한테 오지 말라고 했겠지.'}:{n:me,t:'(…이렇게 큰 것들이 여기 있는 줄은, 아저씨도 몰랐겠지)'},
     {n:me,t:'(설계도를 품 안 깊숙이 넣었다) 누나한테… 꼭 전해 줄게요.'}].filter(Boolean),null,function(){
-    q.rfplan=1;X.sv();try{CH.addItem('rfplan',1)}catch(e){}try{X.toast('📜 마도 골렘 설계도를 얻었어요! (팔 수 없어요)',true)}catch(e){}
+    q.rfplan=1;X.sv();try{CH.mustGet('rfplan',1)}catch(e){}try{X.toast('📜 마도 골렘 설계도를 얻었어요! (팔 수 없어요)',true)}catch(e){}
     heroWalkTo([[0,7.5]],cb)})})})}
 /* ---------- 1-4: 고대 골렘을 쓰러뜨린 뒤 → 푸른 수정구 ---------- */
 var ORB=null;
@@ -9822,7 +9869,7 @@ function stampPanel(newId){var t=stp(),n=stpN(),s=S(),old=document.querySelector
  document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.closest('.stpx')){o.remove()}};if(newId)setTimeout(function(){try{CH.sfx('stamp')}catch(e){}},420)}
 function stampAward(){var s=S();if(s.stpG||stpN()<14)return;s.stpG=Date.now();X.sv();window.__storyOn=1;
  dlg([{n:'왕궁 잔치 안내원',t:'어머, 도장판을 꽉 채우셨네요! 일곱 곳을 전부 두 판씩이라니, 잔치를 제대로 즐기셨군요!'},{n:'왕궁 잔치 안내원',t:'왕궁에서 준비한 기념품이에요. 공주님·왕자님 첫돌을 함께 축하해 주셔서 고마워요.'}],null,function(){window.__storyOn=0;
-  try{if(CH.canAdd('festlamp',1))CH.addItem('festlamp',1);else{var q=QS();q.pend=q.pend||[];q.pend.push(['festlamp',1])}}catch(e){}X.sv();try{CH.sfx('chest')}catch(e){}
+  try{CH.mustGet('festlamp',1)}catch(e){}X.sv();try{CH.sfx('chest')}catch(e){}
   try{CH.gainFx({kind:'quest',head:'🎁 놀이 도장판 완성!',icon:'<span style="font-size:80px">🏮</span>',title:'첫돌 큰잔치 기념 등불 장식',sub:'장신구 · 체력 +30 · 운 +2 · 장비 맞추기에서 달아 봐요'})}catch(e){}})}
 (function(){var st=document.createElement('style');st.textContent=
  '.stpov{position:fixed;inset:0;z-index:9500;background:rgba(20,12,6,.55);display:flex;align-items:center;justify-content:center;padding:14px}'
@@ -10469,7 +10516,7 @@ ZONES.rv={nm:'불타 버린 별빛 마을',size:90,ruin:1,nMon:0,pool:['r1'],pat
 CH.ITEMDB.rubyar={ic:'🛡️',nm:'루비 누나의 갑옷',slot:'bd',def:4,hp:90,nosell:1,p:0,d:'루비 누나가 아버지의 망치로 두드려 만든 갑옷. 재가 묻었지만 멀쩡하다. 안쪽에 작게 「무사히 돌아와」라고 새겨져 있다'};
 CH.ITEMDB.podae={ic:'🌞',nm:'그을린 해 무늬 포대기',nosell:1,nosale:1,p:0,d:'왕궁길 문 앞, 쓰러진 요람에서 쏟아져 있던 하얀 이불. 귀퉁이에 금실로 수놓은 해 무늬가 그을린 채 남아 있다. 끝까지 문을 지킨 경비병이 부탁하며 건네주었다'};
 /* 12-14 선생님: 포대기 조각 — 남쪽 성문을 나가려면 꼭 있어야 함(Lv.19 진행 조건). 가방이 꽉 차 있으면 나중에 받기 · 이미 Lv.19를 지난 기록이면 저절로 넣어 막히지 않게 */
-function podaeGive(){var rv=RV();rv.podae=1;try{if(CH.itemCount('podae')<1){if(CH.canAdd('podae',1))CH.addItem('podae',1);else{var q=QS();q.pend=q.pend||[];if(!q.pend.some(function(x){return x[0]==='podae'}))q.pend.push(['podae',1])}}}catch(e){}X.sv()}
+function podaeGive(){var rv=RV();rv.podae=1;try{if(CH.itemCount('podae')<1){if(CH.mustGet){if(!(QS().mustQ||[]).some(function(x){return x[0]==='podae'}))CH.mustGet('podae',1)}else if(CH.canAdd('podae',1))CH.addItem('podae',1)}}catch(e){}X.sv()}
 setTimeout(function(){try{var q=QS(),rv=q.rv||{};if((rv.end||q.lv19end)&&!rv.podae){q.rv=rv;podaeGive()}}catch(e){}},1500);
 CH.ITEMDB.rubyknot={ic:'🎀',nm:'루비 누나의 매듭 장식',slot:'ac',def:1,hp:30,luk:1,nosell:1,p:0,d:'붉은 실로 단단히 엮은 매듭. 편지와 함께 놓여 있던 루비 누나의 선물'};
 /* 숲·동굴: 몬스터가 하나도 없음 (다 도망치거나 죽음) */
@@ -10697,7 +10744,7 @@ function forgeScene(){var rv=RV(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 
   QS().u4rf&&ar?{n:an,t:'…매일 문을 열고 기다렸다는구나. 그 애한테… 뭐라고 말해야 하나.'}:null,
   QS().u4rf&&ar?{n:an,t:'그래도 전해야지. 네 아버지는 마지막까지 네 이름을 불렀다고. 사랑한다고 했다고. …그 말을 전하기 전엔, 나도 못 죽는다.'}:null,
   {n:me,t:QS().u4rf?'루비 누나를 찾아야 해. 갑옷은… 직접 받아야지. 고맙다고 말해야지. 그리고… 전해 줄 것도, 전해 줄 말도 있으니까.':'루비 누나를 찾아야 해. 이건… 직접 받아야지. 고맙다고 말해야지.'},ar?{n:an,t:'…그래. 루비도 찾자. 여기 없다는 건, 살아 있다는 뜻일 수도 있어.'}:null].filter(Boolean),null,function(){rv.forge=1;
-  [['rubyar',1],['rubyknot',1]].forEach(function(x){try{if(CH.canAdd(x[0],1))CH.addItem(x[0],1);else{var q=QS();q.pend=q.pend||[];q.pend.push(x)}}catch(e){}});X.sv();window.__storyOn=0;try{CH.sfx('chest')}catch(e){}
+  try{CH.mustQueue([['rubyar',1],['rubyknot',1]])}catch(e){}X.sv();window.__storyOn=0;try{CH.sfx('chest')}catch(e){}
   try{CH.gainFx({kind:'quest',head:'🎁 루비 누나가 남긴 선물',icon:'<span style="font-size:80px">🛡️</span>',title:'루비 누나의 갑옷 · 루비 누나의 매듭 장식',sub:'방어 +13 · 체력 +140 / 방어 +1 · 체력 +30 · 운 +1 · 장비 맞추기에서 입어 봐요'})}catch(e){}setTimeout(ruinTip,2600)})}
 /* 5) 촌장님 댁 */
 function chiefScene(){var rv=RV(),me=NM(),an=AN(),ar=true/* 11-23: 아저씨는 늘 함께 */;if(rv.chief){think('촌장님… 어디 계신 걸까.');return}if(!rv.dan&&ar){think('아저씨를 먼저…');return}window.__storyOn=1;
