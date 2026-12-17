@@ -2544,7 +2544,7 @@ W3.start=function(T,m,cfg){
   var last=performance.now(),st={stop:false,ren:ren,teleport:function(x,z){P.x=x;P.z=z}};var half=S/2-1.2,BD=cfg.bounds||[-half,half,-half,half];
  (function loop(t){if(st.stop)return;requestAnimationFrame(loop);/* 11-23: 메뉴·창고·능력치 창이 열려 있으면 전부 정지 */if(window.__gPaused){last=t;return}var dt=Math.min(.05,(t-last)/1000);last=t;if(window.__prTune&&window.__prTune(st,dt))size();
   var jx=joy.x,jy=joy.y;if(keys.KeyW||keys.ArrowUp)jy=-1;if(keys.KeyS||keys.ArrowDown)jy=1;if(keys.KeyA||keys.ArrowLeft)jx=-1;if(keys.KeyD||keys.ArrowRight)jx=1;
-  /* 2026-11-20 #12 이야기 장면: 조작 잠금(st.lock) · 자동 걷기(st.auto=[x,y]) */if(st.lock){jx=0;jy=0}if(st.auto){jx=st.auto[0];jy=st.auto[1]}
+  /* 2026-11-20 #12 이야기 장면: 조작 잠금(st.lock) · 자동 걷기(st.auto=[x,y]) */if(st.lock||document.querySelector('.vgscr.on .vgdlg.on')){jx=0;jy=0}/* 12-18 선생님: 대화창이 떠 있으면 캐릭터가 저절로 걸어가지 않게 멈춤 */if(st.auto){jx=st.auto[0];jy=st.auto[1]}
   var mag=Math.min(1,Math.hypot(jx,jy)),tsp=(mag<.12||hero.userData.emo>0)?0:(2.2+3.2*Math.min(1,Math.max(0,(mag-.12)/.6)))*(CH.spd?CH.spd():1);/* 11/20: 걷기↔달리기 속도가 툭 바뀌지 않고 부드럽게 · 출발·멈춤도 살짝 부드럽게 */JSP=tsp<.01?0:JSP+(tsp-JSP)*Math.min(1,dt*18);var sp=JSP;
   if(sp>0){var dx=jx/(mag||1),dz=jy/(mag||1),nx=P.x+dx*sp*dt,nz=P.z+dz*sp*dt;
    for(var k=0;k<COL.length;k++){var c=COL[k],ex=nx-c[0],ez=nz-c[1],dd=Math.hypot(ex,ez);if(c[3]==='dj'){/* 분수대: 2단 점프 중엔 통과 · 안에 들어가면 안에서만 움직임 */if(JN>=2&&P.y>.45)continue;var R2=c[2]+.35,pin=Math.hypot(P.x-c[0],P.z-c[1])<c[2]-.1;/* 2026-11-19 테두리에 붙어 걸을 때 안으로 빨려 들어가던 버그 수정: 진짜 물 안에 있을 때만 '안' */if(pin){var Ri=c[2]-.5;if(dd>Ri&&dd>0){nx=c[0]+ex/dd*Ri;nz=c[1]+ez/dd*Ri}}else if(dd<R2&&dd>0){nx=c[0]+ex/dd*R2;nz=c[1]+ez/dd*R2}continue}if(dd<c[2]+.35&&dd>0){nx=c[0]+ex/dd*(c[2]+.35);nz=c[1]+ez/dd*(c[2]+.35)}}
@@ -5266,6 +5266,11 @@ function river(A){var T=A.T,cv=document.createElement('canvas');cv.width=64;cv.h
  var bank=new T.Mesh(new T.PlaneGeometry(RW+1.6,120),A.lam(0x7a6a48));bank.rotation.x=-PI/2;bank.position.set(RX,.012,0);bank.receiveShadow=true;A.sc.add(bank);
  var w=new T.Mesh(new T.PlaneGeometry(RW,120),new T.MeshLambertMaterial({map:tx,color:0x9cc8e8}));w.rotation.x=-PI/2;w.position.set(RX,.03,0);A.sc.add(w);
  A.ANIM.push(function(t){tx.offset.y=-t/6000});
+ /* 12-18 선생님: 밤에도 강이 잘 보이게 — 강물이 은은하게 빛나고, 양쪽 강가에 등불 · 물가 경계선 */
+ try{var rvE=[],rvG=[],gm=new T.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:0}),em=new T.MeshBasicMaterial({color:0xbfe6ff,transparent:true,opacity:0,depthWrite:false}),pm=A.std(0x5a4028);
+  [-1,1].forEach(function(sd){var ex=RX+sd*(RW/2-.05);[[-60,-2.2],[2.2,60]].forEach(function(r){var e=new T.Mesh(new T.PlaneGeometry(.22,r[1]-r[0]),em);e.rotation.x=-PI/2;e.position.set(ex,.05,(r[0]+r[1])/2);A.sc.add(e);rvE.push(e)});
+   for(var z=-42;z<=42;z+=7){if(Math.abs(z)<4)continue;var px=RX+sd*(RW/2+.55),po=A.add(new T.Mesh(new T.BoxGeometry(.12,1.3,.12),pm));po.position.set(px,.65,z);var b=new T.Mesh(new T.SphereGeometry(.2,10,8),gm);b.position.set(px,1.4,z);A.sc.add(b);rvG.push(b)}});
+  var wm=w.material;A.ANIM.push(function(){var f=0;try{f=Math.max(0,Math.min(1,(darkF()-.15)/.45))}catch(e){}if(f===A.__rvF)return;A.__rvF=f;gm.opacity=f;em.opacity=f*.75;if(wm.emissive){wm.emissive.setHex(0x2a6aa8);wm.emissiveIntensity=f*.85}})}catch(e){console.error(e)}
  var x0=RX-RW/2-1.3,x1=RX+RW/2+1.3,L2=x1-x0;A.BOX.push([x0,x1,1.45,2.7,'j']);A.BOX.push([x0,x1,-2.7,-1.45,'j']);
  var W=A.std(0x9a6a3e),W2=A.std(0x7a5030),np=Math.round(L2/.6);for(var k=0;k<np;k++){var p=A.add(new T.Mesh(new T.BoxGeometry(.56,.14,3.6),k%2?W:A.std(0xa8784a)));p.position.set(x0+.3+k*.6,.08,0)}
  [-1.75,1.75].forEach(function(z){var n=Math.round(L2/1.6);for(var k=0;k<=n;k++){var p=A.add(new T.Mesh(new T.BoxGeometry(.16,1.05,.16),W2));p.position.set(x0+k*L2/n,.52,z)}var rl=A.add(new T.Mesh(new T.BoxGeometry(L2,.12,.14),W2));rl.position.set(RX,1.02,z)});
@@ -5273,7 +5278,7 @@ function river(A){var T=A.T,cv=document.createElement('canvas');cv.width=64;cv.h
  for(var i=0;i<44;i++){var z=(Math.random()-.5)*86;if(Math.abs(z)<3)continue;A.grassTuft(RX+(Math.random()<.5?-1:1)*(RW/2+.6+Math.random()*.6),z)}}
 /* ---- 강에 빠지면 ---- */
 var DROWN=0;
-function riverCheck(){var Wd=WORLD;if(DROWN||!Wd||Wd.map!=='v'||!Wd.P)return;var P=Wd.P;if(P.y>.05)return;if(P.x>RX-RW/2+.25&&P.x<RX+RW/2-.25&&Math.abs(P.z)>2.1)drown(Wd)}
+function riverCheck(){var Wd=WORLD;if(DROWN||!Wd||Wd.map!=='v'||!Wd.P)return;var P=Wd.P;if(P.y>.05)return;if(P.x>RX-RW/2+.25&&P.x<RX+RW/2-.25&&Math.abs(P.z)>2.1){/* 12-18 선생님: 밤에는 강에 빠지지 않고 뒤로 밀려남 (낮에는 그대로) */var nt=0;try{nt=darkF()>.3}catch(e){}if(nt){P.x=P.x<RX?RX-RW/2+.05:RX+RW/2-.05;var tn=Date.now();if(!window.__rvT||tn-window.__rvT>4000){window.__rvT=tn;try{CH.sfx('deny')}catch(e){}think('으앗, 깜깜해서 강물이 잘 안 보여! 물살이 세서 위험해… 다리로 건너자.')}return}drown(Wd)}}
 function drown(Wd){DROWN=1;var A=Wd.API,T=A.T,P=Wd.P,H=Wd.hero,m=$('vgv'),sp0=CH.spd,t0=performance.now();CH.spd=function(){return 0};CH.sfx('splash');
  var cry=A.textSprite(T,'살려줘~~~! 😭','rgba(255,255,255,.96)','#c8302a',1);A.sc.add(cry);var gl=null;
  if(m){var a=m.querySelector('.vgact');if(a)a.style.visibility='hidden'}say(m,'<small>'+esc(ST().nm||'나')+'</small><br>으아악! 물살이 너무 세! 살려줘~~~! 😭','keep');setTimeout(function(){CH.sfx('help')},500);setTimeout(function(){CH.sfx('help')},1900);
