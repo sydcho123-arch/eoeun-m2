@@ -8554,7 +8554,7 @@ function storyExitNow(){var cur=window.__dlgCur;if(cur&&!cur.s3)DLGQ.unshift([cu
  var dr=window.__s3dream;window.__s3dream=0;document.querySelectorAll('.gfade').forEach(function(f){f.remove()});try{window.__wZoomTo&&window.__wZoomTo(1)}catch(_){}
  try{CH.sfx('exit')}catch(_){}try{stopWorld()}catch(_){}document.querySelectorAll('.vgscr.on').forEach(function(m){m.classList.remove('on','dream')});
  try{window.__vgLeave&&window.__vgLeave()}catch(_){}X.toast('📖 이야기는 다음에 들어오면 이어서 볼 수 있어요',true)}
-addEventListener('popstate',function(e){try{if(typeof LSKIP!=='undefined'&&LSKIP>0)return}catch(_){}var a=$('chA');if(SXA&&a&&a.className==='on'){e.stopImmediatePropagation();try{history.pushState({ly:'story'},'')}catch(_){}a.className='';SXA=0;return}
+addEventListener('popstate',function(e){try{if(typeof LSKIP!=='undefined'&&LSKIP>0)return;/* 12-17: 앱이 스스로 닫은 창의 뒤로가기는 「종료하시겠습니까?」를 띄우지 않음 — 브라우저에 따라 다른 처리기가 먼저 LSKIP를 써 버려서 생기던 것 */if(Date.now()-(window.__lskT||0)<1500)return}catch(_){}var a=$('chA');if(SXA&&a&&a.className==='on'){e.stopImmediatePropagation();try{history.pushState({ly:'story'},'')}catch(_){}a.className='';SXA=0;return}
  if(!storyAct())return;e.stopImmediatePropagation();try{history.pushState({ly:'story'},'')}catch(_){}storyExitAsk()},true);
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.vgback');if(b&&storyAct()){e.stopPropagation();e.preventDefault();storyExitAsk()}},true);
 addEventListener('keydown',function(e){if(e.key==='Escape'&&storyAct()){e.stopPropagation();e.preventDefault();storyExitAsk()}},true);
