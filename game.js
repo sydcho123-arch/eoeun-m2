@@ -8186,12 +8186,12 @@ try{window.__vgP=window.__vgP||{};window.__vgP.gaia=function(){gaiaDream(functio
    - 블록 종합테스트 등급 보상은 그대로, 블록 종합테스트 UNBELIEVABLE은 500 → 700 · 문법별 종합테스트는 등급·UNBELIEVABLE 모두 2배 (12-17 08:31 선생님)
    - 레벨 게이지는 그대로 · 2026-12-18 0시(한국 시간)가 되면 저절로 끝 */
 (function(){var T0=Date.parse('2026-12-17T00:00:00+09:00'),T1=Date.parse('2026-12-18T00:00:00+09:00');
- function on(){var t=Date.now();return t>=T0&&t<T1}window.__evOn=on;
+ function on(){var t=Date.now();return t>=T0&&t<T1}window.__evOn=on;function nm(){try{var l=X.st().lv;return l&&l.lv>=10?'크라운':'별'}catch(e){return '별'}}/* 12-17 10:57 선생님: Lv.1~9는 「별」, Lv.10부터 「크라운」 */
  var old=window.__ptMul;
  window.__ptMul=function(why){var no=window.__evNo;window.__evNo=0;if(on()){window.__evIc='🎉';if(no)return 1;return /^(📅 출석체크|🔥 10일 연속 출석 보너스|필기장 보기|숏츠 끝까지 보기|퀴즈 |👑 UNBELIEVABLE)/.test(why||'')?2:1}window.__evIc='❄️';return old?old(why):1};
  var st=document.createElement('style');st.textContent='.evchip.ev1217{background:linear-gradient(#fff6d8,#ffd979);color:#6a3a00;border-color:#fff}';document.head.appendChild(st);
- var chip=null;function tick(){if(on()){if(!chip){chip=document.createElement('div');chip.className='evchip ev1217';chip.textContent='🎉 중학교 기말고사 종료 이벤트 · 크라운 ×2 · 오늘 밤 11:59까지';document.body.appendChild(chip)}chip.style.display=document.querySelector('.vgscr.on,#vgb.on')?'none':''}else if(chip){chip.remove();chip=null}}
- setInterval(tick,5000);setTimeout(function(){tick();if(!on())return;try{var s=X.st();if(!s.ev1217){s.ev1217=1;X.sv();X.toast('🎉 중학교 기말고사 종료 이벤트! 오늘 밤 11시 59분까지 문제·출석·필기장·숏츠 크라운 2배',true)}}catch(e){console.error(e)}},2600)})();
+ var chip=null;function tick(){if(on()){if(!chip){chip=document.createElement('div');chip.className='evchip ev1217';document.body.appendChild(chip)}chip.textContent='🎉 중학교 기말고사 종료 이벤트 · '+nm()+' ×2 · 오늘 밤 11:59까지';chip.style.display=document.querySelector('.vgscr.on,#vgb.on')?'none':''}else if(chip){chip.remove();chip=null}}
+ setInterval(tick,5000);setTimeout(function(){tick();if(!on())return;try{var s=X.st();if(!s.ev1217){s.ev1217=1;X.sv();X.toast('🎉 중학교 기말고사 종료 이벤트! 오늘 밤 11시 59분까지 문제·출석·필기장·숏츠 '+nm()+' 2배',true)}}catch(e){console.error(e)}},2600)})();
 
 /* 마을에서 폰 뒤로가기 → 바로 칠판으로 나가지 않고 물어보기 (2026-11-19 18:50 선생님 요청)
    💾 저장하고 나가기(저장 창 → 저장하면 바로 나감) · 🚪 그냥 나가기 · ▶ 계속하기
