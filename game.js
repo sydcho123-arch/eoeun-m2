@@ -5575,7 +5575,7 @@ var FORGE='<svg class="skbg" viewBox="0 0 400 640" preserveAspectRatio="xMidYMid
 /* 11/20 #1: 대장간은 먼저 클래스(⚔️ 탱커 · 🏹 궁수)를 고르고, 그 클래스에 맞는 부위만 보여 줌 */
 var BCLS='hero';var BSLOT={wp:'⚔️ 무기',sh:'🛡️ 방패',hd:'🪖 머리',bd:'👕 몸',gl:'🧤 손',bt:'👢 발'};
 function bSlots(c){var o=[];['wp','sh','hd','bd','gl','bt'].forEach(function(sl){var any=Object.keys(CH.ITEMDB).some(function(id){var d=CH.ITEMDB[id];return d&&d.slot===sl&&!d.mat&&!d.nosell&&!d.noshop&&d.p&&(c==='arch'?(!!d.arch||sl==='bt'):!d.arch)});if(any)o.push(sl)});return o}
-function PP(d){var m=1;try{if(typeof uTime==='function'&&uTime())m=1.2}catch(e){}return Math.round(d.p*m)}/* 11-22: 지하 가이아의 자판기는 20% 비쌈 */
+function PP(d){return d.p}/* 12-19 선생님: 지하 가이아의 자판기도 상점·대장간과 같은 값 (11-22에 넣었던 20% 비쌈은 없앰) */
 function buyPanel(){var w=W(),s=ST(),sm=SMODE==='smith',hasId=!!QS().id;if(sm){if(BCLS==='arch'&&!hasArch())BCLS='hero';var SL=bSlots(BCLS);if(SL.indexOf(BTAB)<0)BTAB=SL[0]||'wp'}if(!sm)BTAB='etc';
  var h='<div class="vgsub">⭐ '+s.pt+' · 창고 빈 칸 '+free()+'칸 <small>(같은 물건은 한 칸에 5개 · 강화 재료는 99개까지 쌓여요)</small></div>';
  if(!hasId)h+='<div class="idneed">🪪 <b>주민등록증</b>이 있어야 살 수 있어요<small>분수대에서 북쪽 끝 <b>촌장님 댁</b>에서 만들어요 (⭐'+IDC+')</small></div>';
@@ -7087,7 +7087,7 @@ function forgePanel(){var s=ST(),L=forgeList(),h='<div class="vgsub">⭐ '+s.pt+
  if(!L.length)h+='<div class="enhnone">부여할 수 있는 장비가 없어요. 대장간에서 장비를 사 오세요!</div>';
  L.forEach(function(x){var d=x.d,on=CH.fxOn(x.id),n=CH.enhLv?CH.enhLv(x.id):0,m=CH.fxMul(x.id),c=fxCost(d);
   h+='<div class="vgrow fxrow'+(on?' on':'')+'"><span class="ic">'+CH.itemIcon(x.id,d.ic,46)+'</span><div><b>'+d.nm+(n?' <em class="fxen">+'+n+'</em>':'')+'</b><small>'+x.who+'</small><small class="fxl">'+(on?'✨ ':'🔒 ')+fxList(d,m).join(' · ')+(m>1?' <b>(×'+m+')</b>':'')+'</small></div>'+(on?'<span class="fxok">✅ 부여됨</span>':'<button type="button" data-fx="'+x.id+'"'+(s.pt>=c?'':' class="dim"')+'>✨ ⭐'+c+'</button>')+'</div>'});
- var p=panel('⚒️ 나만의 간이 대장간 · 효과 부여',h+'</div>');
+ var p=panel(window.__gaiaFx?'🌿 가이아의 자판기 · 장비 효과 부여':'⚒️ 나만의 간이 대장간 · 효과 부여',h+'</div>');
  [].forEach.call(p.querySelectorAll('[data-fx]'),function(b){b.onclick=function(e){e.stopPropagation();var id=b.dataset.fx,d=CH.ITEMDB[id],c=fxCost(d);if(ST().pt<c){CH.sfx('deny');X.toast('⭐ 별이 부족해요 (⭐'+c+' 필요)');return}if(typeof apN==='function'&&apN()<1){CH.sfx('deny');X.toast('⚡ 행동력 1이 필요해요 (지금 ⚡'+apN()+')');return}
   X.ask('✨ '+d.nm+'에 효과를 부여할까요?',fxList(d,CH.fxMul(id)).join(' · ')+' — ⭐'+c+'와 ⚡ 행동력 1을 써요. 한 번 부여하면 계속 유지돼요.','부여하기','취소',function(){if(ST().pt<c)return;if(typeof apN==='function'&&apN()<1)return;X.spend(c,'⚒️ 효과 부여');try{if(typeof apUse==='function')apUse(1)}catch(_){}FXON()[id]=Date.now();X.sv();try{refreshPt()}catch(_){}p.classList.remove('on');forgeFx(id)})}})}
 /* 효과 부여 연출: 망치 3번 → 룬 고리 → 번쩍! */
@@ -9244,7 +9244,7 @@ function gaiaFix(){var list=[];['hero','arch'].forEach(function(c){if(c==='arch'
 function gaiaVendMenu(){CH.sfx('door');
  dlg([{n:'🌿 가이아의 자판기',t:'(이끼 낀 돌 기계 한가운데, 초록 수정이 숨 쉬듯 빛난다)<br><small>⭐ '+ST().pt+'</small>'}],
   [{t:'🛒 물건 사기',fn:function(){SMODE='shop';buyPanel()}},{t:'💰 물건 팔기',fn:function(){sellPanel()}},{t:'🔧 무기 손질 (⭐'+GV_FIX+')',fn:gaiaFix},
-   {t:'🔮 장비 강화',fn:function(){window.__gaiaEnh=1;try{enhPanel()}finally{setTimeout(function(){window.__gaiaEnh=0},50)}}},{t:'그만두기',fn:function(){}}])}
+   {t:'🔮 장비 강화',fn:function(){window.__gaiaEnh=1;try{enhPanel()}finally{setTimeout(function(){window.__gaiaEnh=0},50)}}},{t:'✨ 장비 효과 부여',fn:function(){window.__gaiaFx=1;try{forgePanel()}finally{setTimeout(function(){window.__gaiaFx=0},50)}}},{t:'그만두기',fn:function(){}}])}
 function gaiaVend(A,x,z){var T=A.T;if(A._gv)return;A._gv=1;
  var st=A.std(0x3a4a3a),tr=A.std(0xc8a84a);
  var body=A.add(new T.Mesh(new T.BoxGeometry(1.7,2.7,1.1),st));body.position.set(x,1.35,z);
@@ -9266,7 +9266,7 @@ function gaiaVendIntro(){var me=esc(ST().nm||'나'),an='단비 아빠';try{an=ar
   {n:'???',t:'…크라운을… 넣으렴… 필요한… 것을… 손보는… 것도… 내…'},
   {n:'',t:'(목소리가 땅속으로 스며들듯 사라졌다. 돌 기계의 초록 수정만 숨 쉬듯 빛나고 있다)'},
   {n:an,t:'…크라운을 먹는 돌 상자라니. 별일을 다 보는구나. 그래도 물약이 떨어질 걱정은 덜었다. …아껴 쓰라고 했던 말은 취소다.'},
-  {n:'',t:'🌿 <b>가이아의 자판기</b> — 물건 사기 · 팔기 · 무기 손질(⭐'+GV_FIX+') · 장비 강화를 할 수 있어요. 장비(무기·방어구)는 팔지 않아요.<br><small>여기서 거래하는 동안에는 몬스터가 다가오지 않아요. 지하에서는 시간이 멈춰 있어서 잠을 잘 필요가 없어요.</small>'}],null,function(){try{X.sv()}catch(e){}})}
+  {n:'',t:'🌿 <b>가이아의 자판기</b> — 물건 사기 · 팔기 · 무기 손질(⭐'+GV_FIX+') · 장비 강화 · 장비 효과 부여를 할 수 있어요. 물건 값은 마을 상점과 같아요. 장비(무기·방어구)는 팔지 않아요.<br><small>여기서 거래하는 동안에는 몬스터가 다가오지 않아요. 지하에서는 시간이 멈춰 있어서 잠을 잘 필요가 없어요.</small>'}],null,function(){try{X.sv()}catch(e){}})}
 /* 11-22 08:41 가이아의 숨결: 지하에서 걷는 동안 체력이 천천히 참 (최대 체력의 절반까지) · 스킬 게이지도 20%까지 */
 (function(){var lx=null,lz=null,told=0;setInterval(function(){try{if(!uTime())return;var B=window.__bst&&window.__bst();if(B&&B.units)return;var W=WORLD,f=document.getElementById('vgf');if(!W||!W.P||!f||!f.classList.contains('on'))return;
  var mv=lx!=null&&Math.hypot(W.P.x-lx,W.P.z-lz)>.4;lx=W.P.x;lz=W.P.z;if(!mv)return;var got=0;
@@ -9965,7 +9965,7 @@ setTimeout(function(){
  /* 잔치 동안은 마을 사람들이 거의 다 광장에 가 있음 */
  var _vl=villagers;villagers=function(A){if(festDays()&&!QS().uIn)return;return _vl.apply(this,arguments)};
  /* 지하로 내려간 뒤에는 간이 대장간을 쓸 수 없음 (석상 전투 바로 전부터) */
- var _fp=forgePanel;forgePanel=function(){var q=QS();if((q.uStair||q.uIn)&&!q.ruin){think('지금은 장비를 손볼 때가 아니야… 석상으로 가야 해.');return}return _fp.apply(this,arguments)};
+ var _fp=forgePanel;forgePanel=function(){var q=QS();if((q.uStair||q.uIn)&&!q.ruin&&!window.__gaiaFx){think('지금은 장비를 손볼 때가 아니야… 석상으로 가야 해.');return}/* 12-19: 가이아의 자판기에서 부르면 지하에서도 효과 부여 가능 */return _fp.apply(this,arguments)};
  var _ep=enhPanel;enhPanel=function(){if(shamGone()&&!window.__gaiaEnh){think('주술사 할머니가 안 계셔서 강화를 할 수 없어…');return}return _ep.apply(this,arguments)};
 },260);
 
