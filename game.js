@@ -11718,7 +11718,7 @@ try{(function(){var d=document,b=d.createElement('button');b.type='button';b.id=
    if(b.classList.contains('cxall')){ov.querySelector('.cxbody').innerHTML=CH.skillCodex(ctx,false);ov.querySelector('.cxbody').scrollTop=0;return}
    if(b.classList.contains('cxgo')){ov.remove();try{orig()}catch(_){}}}}
  CH.codex=open;
- var _bd=LVH.badge;LVH.badge=function(st){_bd.apply(this,arguments);try{st=st||$('chStage');if(!st)return;var hb=st.querySelector('.chlvb:not(.arch)');if(!hb||hb.dataset.cdx)return;hb.dataset.cdx=1;var o=hb.onclick;hb.onclick=function(e){if(e)e.stopPropagation();var lv=0;try{lv=L().lv|0}catch(_){}if(lv<10){if(o)o.call(hb,e);return}/* 11-26 16:16 선생님: Lv.10 전에는 캐릭터 도감 대신 원래 레벨 창 */open(o?function(){o.call(hb,e)}:null)}}catch(_){}};
+ var _bd=LVH.badge;LVH.badge=function(st){_bd.apply(this,arguments);try{st=st||$('chStage');if(!st)return;var hb=st.querySelector('.chlvb:not(.arch)');if(!hb||hb.dataset.cdx)return;hb.dataset.cdx=1;var o=hb.onclick;hb.onclick=function(e){if(e)e.stopPropagation();var lv=0;try{lv=L().lv|0}catch(_){}/* 12-19 선생님: 캐릭터 도감 내용이 제대로 안 나와 학생들이 불만 → 레벨과 상관없이 항상 원래 레벨 창(게이지·해금 조건)만, 도감은 열지 않음 */if(o)o.call(hb,e);return}}catch(_){}};
  try{LVH.badge($('chStage'))}catch(_){}
  /* 설명서: 캐릭터를 얻을 때마다 그 캐릭터 스킬 도감 쪽 */
  if(typeof openManual==='function'&&typeof MANS!=='undefined'){var _om=openManual;openManual=function(){try{for(var i=MANS.length-1;i>=0;i--)if(MANS[i]._cx)MANS.splice(i,1);var at=MANS.length-1,pg=[];
