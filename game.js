@@ -206,7 +206,7 @@ CH.lockedItem=function(D,k,v){var it=itemOf(D,k,v);return !!(it&&it.lv5&&lv()<5)
 CH.tagOf=function(D,k,v){var it=itemOf(D,k,v);if(!it||!it.lv5)return'';if(lv()<5)return'<i class="chlv5 lk">🔒 Lv.5</i>';return CH.owned(D,k,v)?'<i class="chlv5 own">보유</i>':'<i class="chlv5">✨⭐20</i>'};
 CH.onBuy=function(D,base){var s=S();if(!s)return;s.own=s.own||{};var gotKey=false;
  Object.keys(D.p).forEach(function(k){var v=D.p[k];if(v===base[k])return;var it=itemOf(D,k,v);if(!it||(!it.lv5&&!CH.ACC[k])||it.st==='none')return;var id=oid(D,k,v);if(!s.own[id]){s.own[id]=Date.now();if(k==='br'&&v===CH.KEYBR)gotKey=true}});
- if(gotKey&&CH.gotKey&&!CH.hasKey(2))setTimeout(function(){CH.gotKey(2,innerWidth/2,innerHeight/2)},700)};
+ /* 12-21 선생님: 열쇠 팔찌를 Lv.9 전에 이미 샀거나 창고가 꽉 차서 못 받은 학생도 — Lv.9에서 열쇠 팔찌를 끼고 저장하면 열쇠 2번 */if(!gotKey&&D.p.br===CH.KEYBR&&s.own[oid(D,'br',CH.KEYBR)]&&lv()>=9&&lv()<10)gotKey=true;if(gotKey&&CH.gotKey&&!CH.hasKey(2))setTimeout(function(){CH.gotKey(2,innerWidth/2,innerHeight/2)},700)};
 var ACCVB={wt:'36 160 128 56',br:'36 160 128 56',hb:'22 6 156 124',ea:'30 52 140 90',gl:'40 60 120 70',bg:null};
 CH.accBody=function(bd,D,base,api){var h='';
  if(lv()<5){h='<div class="chnote chg" style="font-size:16px;line-height:1.7">🔒 <b>악세사리는 Lv.5부터</b> 살 수 있어요.<br>시계·팔찌·머리띠·귀걸이·안경·가방이 있어요. 하나에 ⭐20개!</div>';
@@ -1686,10 +1686,10 @@ CH.lock3=function(sz){var k=W().keys,hole=function(x,on){return on?'<g><circle c
 
 /* 조건 5번: 숨겨진 열쇠 3개 */
 CH.keyCond=function(){var n=CH.keyCount();return{t:'🗝️ 숨겨진 열쇠 3개 찾기 + ⭐100',v:n/3,ok:n>=3,s:'열쇠 '+n+' / 3개 · 자물쇠를 열 때 ⭐100개가 필요해요'}};
-CH.hintHTML=function(){var l=L();if(l.lv<9||l.lv>=10)return'';mark9();var d=since9(),k=W().keys,h='<div class="chhint"><b>🗝️ 숨겨진 열쇠</b>';
- h+='<div class="chhk'+(k[1]?' ok':'')+'">'+(k[1]?'✅ 열쇠 1번 찾음':'🔑 열쇠 1번 · '+((d>=2||k[3])?'<span class="hn">💡 힌트: 앱에서 Syd를 찾으시오 (쌤 생일 10월 17일)</span>':'힌트는 Lv.9가 되고 이틀 뒤에 나타나요'))+'</div>';
- h+='<div class="chhk'+(k[2]?' ok':'')+'">'+(k[2]?'✅ 열쇠 2번 찾음':'🔑 열쇠 2번 · '+((d>=3||k[3])?'<span class="hn">💡 힌트: 스스로를 꾸며보세요</span>'+(k2x()>=1?'<br><span class="hn">💡 추가 힌트: 캐릭터에게 액세서리를 하나 사 주세요~</span>':''):'힌트는 Lv.9가 되고 3일 뒤에 나타나요'))+'</div>';
- h+='<div class="chhk'+(k[3]?' ok':'')+'">'+(k[3]?'✅ 열쇠 3번 찾음':'🔑 열쇠 3번 · '+(k3d()>=3?'<span class="hn">💡 힌트: 필기장 전체를 복습하세요</span>':'<span class="hn">❓ 힌트 없음 · 앱 어딘가에 숨어 있어요</span>'))+'</div></div>';return h};
+CH.hintHTML=function(){var l=L();if(l.lv<9||l.lv>=10)return'';mark9();var d=since9(),k=W().keys,on=d>=2,wait='힌트는 Lv.9가 되고 이틀 뒤에 3개가 한꺼번에 나타나요',h='<div class="chkhint"><b>🗝️ 숨겨진 열쇠</b><small style="display:block;opacity:.8">순서 상관없이 아무 열쇠부터 찾아도 돼요</small>';/* 12-21: 캐릭터 무대의 다른 「chhint」를 숨기는 규칙(.chhint{display:none}) 때문에 열쇠 힌트 칸이 통째로 안 보이던 문제 → 이름을 chkhint로 바꾸고 모양을 따로 넣음 */if(!document.getElementById('chkhintcss')){var cs=document.createElement('style');cs.id='chkhintcss';cs.textContent='.chkhint{display:block;margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff8e1;border:2px solid #f2c94c}.chkhint>b{display:block;font-size:15px;margin-bottom:4px}';document.head.appendChild(cs)}/* 12-21 선생님: 열쇠 3개는 순서 없이 아무거나 먼저 찾아도 됨 · Lv.9가 되고 2일 지나면 힌트 3개가 한꺼번에 */
+ h+='<div class="chhk'+(k[1]?' ok':'')+'">'+(k[1]?'✅ 열쇠 1번 찾음':'🔑 열쇠 1번 · '+(on?'<span class="hn">💡 힌트: 앱에서 Syd를 찾으시오 (쌤 생일 10월 17일)</span>':wait))+'</div>';
+ h+='<div class="chhk'+(k[2]?' ok':'')+'">'+(k[2]?'✅ 열쇠 2번 찾음':'🔑 열쇠 2번 · '+(on?'<span class="hn">💡 힌트: 스스로를 꾸며보세요</span><br><span class="hn">💡 추가 힌트: 캐릭터에게 액세서리를 하나 사 주세요~</span>':wait))+'</div>';
+ h+='<div class="chhk'+(k[3]?' ok':'')+'">'+(k[3]?'✅ 열쇠 3번 찾음':'🔑 열쇠 3번 · '+(on?'<span class="hn">💡 힌트: 필기장 전체를 복습하세요</span>':wait))+'</div></div>';return h};
 /* #21 (2026-11-20) 열쇠 3번: 「필기장 전체 보기」 목록의 필기장 하나에 걸려 있음 · 열쇠 1·2번을 찾고 3일 지나도 못 찾으면 힌트 */
 function k3d(){var w=W(),k=w.keys||{};if(!(k[1]&&k[2])||k[3])return 0;if(!w.k12){w.k12=Date.now();X.sv()}return Math.round((dayIdx(Date.now())-dayIdx(w.k12))/86400000)}
 (function(){var box=null,mo=null;function ok(){try{var l=L(),w=W();return l.lv>=9&&l.lv<10&&!w.keys[3]&&!(l.un&&l.un[10])}catch(e){return false}}
@@ -1702,11 +1702,7 @@ function k3d(){var w=W(),k=w.keys||{};if(!(k[1]&&k[2])||k[3])return 0;if(!w.k12)
  watch()})();
 /* 11-23 선생님: 열쇠 2번 힌트가 나온 다음 날에도 못 찾으면 추가 힌트(꾸미기 → 액세서리 새로 사기) */
 function k2x(){try{var l=L(),w=W(),k=w.keys||{};if(k[2]||l.lv<9||l.lv>=10)return 0;var d=since9();if(!(d>=3||k[3]))return 0;if(!w.h2t){w.h2t=Date.now();X.sv()}return Math.round((dayIdx(Date.now())-dayIdx(w.h2t))/86400000)}catch(e){return 0}}
-function hintToast(){var l=L();if(l.lv<9||(l.un&&l.un[10]))return;mark9();var d=since9(),w=W();
- if((d>=2||w.keys[3])&&!w.keys[1]&&!w.hs[1]){w.hs[1]=1;X.sv();X.toast('💡 열쇠 힌트가 도착했어요! 레벨 창을 확인하세요',true)}
- else if((d>=3||w.keys[3])&&!w.keys[2]&&!w.hs[2]){w.hs[2]=1;X.sv();X.toast('💡 새 열쇠 힌트가 도착했어요! 레벨 창을 확인하세요',true)}
- else if(k2x()>=1&&!w.hs[22]){w.hs[22]=1;X.sv();X.toast('💡 열쇠 2번 추가 힌트: 캐릭터에게 액세서리를 하나 사 주세요~',true)}
- else if(k3d()>=3&&!w.hs[3]){w.hs[3]=1;X.sv();X.toast('💡 열쇠 3번 힌트: 📚 필기장 전체를 복습하세요',true)}}
+function hintToast(){var l=L();if(l.lv<9||(l.un&&l.un[10]))return;mark9();var d=since9(),w=W(),k=w.keys;/* 12-21 선생님: 2일 지나면 남은 열쇠 힌트 3개를 한 번에 알림 */if(d>=2&&!(k[1]&&k[2]&&k[3])&&!w.hs.all){w.hs.all=1;w.hs[1]=w.hs[2]=w.hs[22]=w.hs[3]=1;X.sv();X.toast('💡 숨겨진 열쇠 힌트 3개가 모두 도착했어요! 순서 상관없이 찾아보세요 · 레벨 창을 확인하세요',true)}}
 
 /* 칠판: 창고 버튼 */
 var BOXSVG='<svg viewBox="0 0 64 64" width="34" height="34"><path d="M8 22 L32 10 L56 22 L32 34 Z" fill="#f2c46a" stroke="#6b4413" stroke-width="3" stroke-linejoin="round"/><path d="M8 22 V46 L32 58 V34 Z" fill="#d99a3c" stroke="#6b4413" stroke-width="3" stroke-linejoin="round"/><path d="M56 22 V46 L32 58 V34 Z" fill="#b8792a" stroke="#6b4413" stroke-width="3" stroke-linejoin="round"/><path d="M20 16 L44 28 V36" fill="none" stroke="#fff3c8" stroke-width="4" opacity=".75"/><path d="M14 31 L22 35 M14 37 L22 41" stroke="#6b4413" stroke-width="2.4"/></svg>';
@@ -1752,7 +1748,7 @@ function noRoom(){var w=W();X.ask(w.n?'창고에 빈 칸이 없어요':'창고�
 CH.noRoom=noRoom;
 /* 열쇠 획득 → 창고로 날아가기 */
 var flying=false;
-CH.gotKey=function(n,x,y){if(flying)return;try{if(L().lv>=10)return}catch(e){}var w=W();if(w.keys[n])return;if(CH.freeSlots()<1){noRoom();return}flying=true;w.keys[n]=Date.now();X.sv();
+CH.gotKey=function(n,x,y){if(flying&&Date.now()-(CH._flyT||0)<6000)return;CH._flyT=Date.now();flying=false;try{if(L().lv>=10)return}catch(e){}var w=W();if(w.keys[n])return;if(CH.freeSlots()<1){noRoom();return}flying=true;w.keys[n]=Date.now();X.sv();
  X.upd();var tb=document.querySelector('#chStage .chstore'),tr=tb?tb.getBoundingClientRect():null;
  var tx=innerWidth/2,ty=60;if(tr&&tr.width&&tr.top>0&&tr.bottom<innerHeight){tx=tr.left+tr.width/2;ty=tr.top+tr.height/2}
  var k=document.createElement('div');k.className='chkey';k.innerHTML=CH.KEYSVG;k.style.left=x+'px';k.style.top=y+'px';document.body.appendChild(k);
