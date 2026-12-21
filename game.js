@@ -3854,7 +3854,7 @@ function genMap(kind,seed){var r=mulberry(seed),N=window.__mapN||{glade:12,strea
    wet(6,0,8,4);wet(0,6,3,8);wet(10,8,13,8);wet(6,10,8,13);wet(6,6,8,8);T(7,6).w=0;T(7,6).t='wood';T(7,7).w=0;T(7,7).t='wood';T(7,8).w=0;T(7,8).t='wood';
    edge();rocks(6,1)}
   if(kind==='ucryst'){mound(Math.floor(N/2),Math.floor(N/2),3);for(z=0;z<N;z++)for(x=0;x<N;x++){var t=T(x,z);if(t.h>=2)t.t='stone2'}
-   deco(Math.floor(N/2),Math.floor(N/2),'altar',1);[[2,2],[N-3,2],[2,N-3]].forEach(function(p){mound(p[0],p[1],1)});edge();rocks(12,1)}
+   /* 12-22 선생님: 가운데 제단·수정 구슬 빼서 3층 꼭대기에 올라설 수 있게 */[[2,2],[N-3,2],[2,N-3]].forEach(function(p){mound(p[0],p[1],1)});edge();rocks(12,1)}
   if(kind==='ubridge'){for(z=0;z<N;z++)for(x=0;x<N;x++){var t=T(x,z);if(x<=3||x>=N-4)t.h=2;else{t.h=0;if(z!==1&&z!==N-2&&r()<.7){t.w=1;t.t='water'}}}
    var bz=5+Math.floor(r()*3);for(x=4;x<N-4;x++){var t=T(x,bz);t.w=0;t.t='wood';t.h=2;var t2=T(x,bz+1);t2.w=0;t2.t='wood';t2.h=2}
    [[3,1],[N-4,1],[3,N-2],[N-4,N-2]].forEach(function(p){T(p[0],p[1]).h=1});for(x=4;x<N-4;x++){T(x,1).w=0;T(x,1).t='stone';T(x,N-2).w=0;T(x,N-2).t='stone'}
