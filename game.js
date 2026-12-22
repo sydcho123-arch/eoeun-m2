@@ -3811,7 +3811,7 @@ function genMap(kind,seed){var r=mulberry(seed),N=window.__mapN||{glade:12,strea
   for(var i=0;i<34;i++){x=Math.floor(r()*N);z=Math.floor(r()*N);var t=T(x,z);if(t.d||t.h>=2)continue;if(i<7)deco(x,z,'bigmush',1);else if(i<10)deco(x,z,'stump',1);else if(i<12)deco(x,z,'rock',1);else deco(x,z,'smush')}}
  if(kind==='ruins'){bg=0x22301c;skirt='dgrass';
   for(z=0;z<N;z++)for(x=0;x<N;x++){if(Math.abs(x-7)<=2||Math.abs(z-7)<=2||(Math.abs(x-7)<=5&&Math.abs(z-7)<=5&&r()<.55))T(x,z).t=r()<.25?'stone2':'stone'}
-  for(z=6;z<9;z++)for(x=6;x<9;x++){T(x,z).h=1;T(x,z).t='stone'}
+  for(z=6;z<9;z++)for(x=6;x<9;x++){T(x,z).h=1;T(x,z).t='stone'}T(7,7).h=2;/* 12-22 20:39 선생님: 가운데 올라설 수 있는 3층 칸 */
   [[3,3],[11,3],[3,11],[11,11],[7,2],[2,7],[12,7],[7,12]].forEach(function(p){if(r()<.8)deco(p[0],p[1],r()<.35?'pillar2':'pillar',1)});
   for(var i=0;i<16;i++){x=Math.floor(r()*N);z=Math.floor(r()*N);var t=T(x,z);if(t.d||t.h)continue;if(i<4)deco(x,z,'tree',1);else if(i<7)deco(x,z,'rock',1);else deco(x,z,t.t.indexOf('stone')===0?'vine':'flower')}}
  if(kind==='cavern'){bg=0x050403;skirt='dgrass';amb=[0xb8c8ff,0x2a2420,.6];sun=[0xc8d8ff,.7];
@@ -3862,7 +3862,7 @@ function genMap(kind,seed){var r=mulberry(seed),N=window.__mapN||{glade:12,strea
   for(z=0;z<N;z++)for(x=0;x<N;x++){var t=T(x,z);if(t.w)t.h=0}}
  if(kind==='arena'){bg=0x04060c;skirt='stone2';amb=[0x9ad8ff,0x202838,.6];sun=[0xbfe8ff,.85];var c0=(N-1)/2;
   for(z=0;z<N;z++)for(x=0;x<N;x++){var t=T(x,z),dd=Math.hypot(x-c0,z-c0);t.t=dd<2.3?'stone':(r()<.3?'stone2':'stone');if(dd>7.1){t.w=1;t.t='water'}else if(dd<1.6)t.h=1}
-  /* 12-22 선생님: 고대 골렘전 가운데 제단·수정 구슬 뺌 */for(var i=0;i<8;i++){var a=i/8*6.283;x=Math.round(c0+Math.cos(a)*5.4);z=Math.round(c0+Math.sin(a)*5.4);deco(x,z,i%2?'torch':'pillar',1)}}
+  /* 12-22 선생님: 고대 골렘전 가운데 제단·수정 구슬 뺌 *//* 12-22 20:39 선생님: 구슬만 빼고 가운데 3층 칸은 있어야 함 — 올라설 수 있는 3층 칸 */T(Math.round(c0),Math.round(c0)).h=2;for(var i=0;i<8;i++){var a=i/8*6.283;x=Math.round(c0+Math.cos(a)*5.4);z=Math.round(c0+Math.sin(a)*5.4);deco(x,z,i%2?'torch':'pillar',1)}}
  return{kind:kind,N:N,G:G,bg:bg,amb:amb,sun:sun,skirt:skirt,r:r}}
 /* 픽셀 텍스처 */
 function ptex(T,kind,v){var c=document.createElement('canvas');c.width=c.height=32;var g=c.getContext('2d'),r=mulberry(kind.length*97+v*13+5);
