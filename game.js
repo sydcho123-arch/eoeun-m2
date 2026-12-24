@@ -8200,13 +8200,13 @@ try{window.__vgP=window.__vgP||{};window.__vgP.gaia=function(){gaiaDream(functio
 
 /* ===== 🎄 크리스마스 이벤트 (2026-12-25 하루만 · 12-24 20:11 선생님 지시 · 12-17 이벤트와 같은 방식) ===== ev1225
    - 출석체크 · 10일 연속 출석 보너스 · 필기장 보기 · 숏츠 보기 · 문제 풀기로 받는 별(Lv.10부터 크라운) 2배
-   - 블록 종합테스트 등급 보상은 그대로, UNBELIEVABLE은 500 → 700 · 문법별 종합테스트는 모두 2배
+   - 블록 종합테스트 GOOD·BETTER·PERFECT 2배(60·100·140), UNBELIEVABLE은 500 → 700 · 문법별 종합테스트는 모두 2배
    - 레벨 게이지·행동력은 그대로 · 2026-12-26 0시(한국 시간)가 되면 저절로 끝 */
 (function(){var T0=Date.parse('2026-12-25T00:00:00+09:00'),T1=Date.parse('2026-12-26T00:00:00+09:00');
  function on(){var t=Date.now();return t>=T0&&t<T1}var o0=window.__evOn;window.__evOn=function(){return on()||!!(o0&&o0())};
  function nm(){try{var l=X.st().lv;return l&&l.lv>=10?'크라운':'별'}catch(e){return '별'}}
  var old=window.__ptMul;
- window.__ptMul=function(why){if(!on())return old?old(why):1;var no=window.__evNo;window.__evNo=0;window.__evIc='🎄';if(no)return 1;return /^(📅 출석체크|🔥 10일 연속 출석 보너스|필기장 보기|숏츠 끝까지 보기|퀴즈 |👑 UNBELIEVABLE)/.test(why||'')?2:1};
+ window.__ptMul=function(why){if(!on())return old?old(why):1;var no=window.__evNo;window.__evNo=0;window.__evIc='🎄';if(no)return /^퀴즈 /.test(why||'')?2:1;/* 12-24 20:27 선생님: 블록 종합테스트 등급도 2배, UNBELIEVABLE은 700 */return /^(📅 출석체크|🔥 10일 연속 출석 보너스|필기장 보기|숏츠 끝까지 보기|퀴즈 |👑 UNBELIEVABLE)/.test(why||'')?2:1};
  var st=document.createElement('style');st.textContent='.evchip.ev1225{background:linear-gradient(#d8404a,#a81e2c);color:#fff;border-color:#fff3d0}';document.head.appendChild(st);
  var chip=null;function hello(){try{var s=X.st();if(!s.ev1225){s.ev1225=1;X.sv();X.toast('🎄 메리 크리스마스! 오늘 밤 11시 59분까지 문제·출석·필기장·숏츠 '+nm()+' 2배',true)}}catch(e){console.error(e)}}
  function tick(){if(on()){if(!chip){chip=document.createElement('div');chip.className='evchip ev1225';document.body.appendChild(chip);setTimeout(hello,300)}chip.textContent='🎄 크리스마스 이벤트 · '+nm()+' ×2 · 오늘 밤 11:59까지';chip.style.display=document.querySelector('.vgscr.on,#vgb.on')?'none':''}else if(chip){chip.remove();chip=null}}
