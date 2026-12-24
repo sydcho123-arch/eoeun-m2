@@ -1144,7 +1144,7 @@ function bigWin(o){var old=document.getElementById('chKeyWin');if(old)old.remove
 function keyWin(){bigWin({icon:KEYSVG.replace('width="44" height="44"','width="132" height="132"').replace('id="chkg"','id="chkg2"').replace('url(#chkg)','url(#chkg2)'),title:'열쇠를 획득하였습니다!',sub:'Lv.10 해금 열쇠를 찾았어요 🎂<br>레벨 창에서 <b>⭐ 100개</b>와 함께 자물쇠를 열어보세요'})}
 var CROWN='<svg viewBox="0 0 80 64" width="140" height="112"><defs><linearGradient id="chcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#ffcf3a"/><stop offset="1" stop-color="#c98a10"/></linearGradient></defs><path d="M8 52 L4 18 L22 32 L40 8 L58 32 L76 18 L72 52 Z" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="52" width="64" height="8" rx="3" fill="url(#chcg)" stroke="#8a5a0a" stroke-width="3"/><circle cx="40" cy="42" r="5" fill="#ff4d6d" stroke="#8a5a0a" stroke-width="2"/><circle cx="22" cy="44" r="3.5" fill="#4ecdc4" stroke="#8a5a0a" stroke-width="2"/><circle cx="58" cy="44" r="3.5" fill="#54a0ff" stroke="#8a5a0a" stroke-width="2"/><circle cx="4" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="40" cy="8" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/><circle cx="76" cy="18" r="3.5" fill="#fff" stroke="#8a5a0a" stroke-width="2"/></svg>';
 LVH.unbWin=function(title,i0,zt){var l=L(),up=i0&&l.lv>i0.lv,locked=l.g>=100&&lockedNext(l);
- var lines=['⭐ 별 '+(zt==='zg'?170:zt?500:100)+'개를 얻었습니다!'];
+ var lines=['⭐ 별 '+(window.__evOn&&window.__evOn()?(zt==='zg'?340:zt?700:200):(zt==='zg'?170:zt?500:100))+'개를 얻었습니다!'];
  if(up)lines.push('🎉 레벨이 올랐습니다!  <b>Lv.'+l.lv+'</b>');else if(locked)lines.push('🔒 게이지가 가득 찼어요! 자물쇠를 열어 보세요');else lines.push('📈 레벨 게이지 +'+(zt==='zg'?30:zt?60:30)+'%');
  bigWin({icon:CROWN,title:'UNBELIEVABLE!',lines:lines,sub:(title?esc(title)+'<br>':'')+'PERFECT를 5번 달성했어요 👑'})};
 var hunting=false;
@@ -8197,6 +8197,20 @@ try{window.__vgP=window.__vgP||{};window.__vgP.gaia=function(){gaiaDream(functio
  var st=document.createElement('style');st.textContent='.evchip.ev1217{background:linear-gradient(#fff6d8,#ffd979);color:#6a3a00;border-color:#fff}';document.head.appendChild(st);
  var chip=null;function tick(){if(on()){if(!chip){chip=document.createElement('div');chip.className='evchip ev1217';document.body.appendChild(chip)}chip.textContent='🎉 중학교 기말고사 종료 이벤트 · '+nm()+' ×2 · 오늘 밤 11:59까지';chip.style.display=document.querySelector('.vgscr.on,#vgb.on')?'none':''}else if(chip){chip.remove();chip=null}}
  setInterval(tick,5000);setTimeout(function(){tick();if(!on())return;try{var s=X.st();if(!s.ev1217){s.ev1217=1;X.sv();X.toast('🎉 중학교 기말고사 종료 이벤트! 오늘 밤 11시 59분까지 문제·출석·필기장·숏츠 '+nm()+' 2배',true)}}catch(e){console.error(e)}},2600)})();
+
+/* ===== 🎄 크리스마스 이벤트 (2026-12-25 하루만 · 12-24 20:11 선생님 지시 · 12-17 이벤트와 같은 방식) ===== ev1225
+   - 출석체크 · 10일 연속 출석 보너스 · 필기장 보기 · 숏츠 보기 · 문제 풀기로 받는 별(Lv.10부터 크라운) 2배
+   - 블록 종합테스트 등급 보상은 그대로, UNBELIEVABLE은 500 → 700 · 문법별 종합테스트는 모두 2배
+   - 레벨 게이지·행동력은 그대로 · 2026-12-26 0시(한국 시간)가 되면 저절로 끝 */
+(function(){var T0=Date.parse('2026-12-25T00:00:00+09:00'),T1=Date.parse('2026-12-26T00:00:00+09:00');
+ function on(){var t=Date.now();return t>=T0&&t<T1}var o0=window.__evOn;window.__evOn=function(){return on()||!!(o0&&o0())};
+ function nm(){try{var l=X.st().lv;return l&&l.lv>=10?'크라운':'별'}catch(e){return '별'}}
+ var old=window.__ptMul;
+ window.__ptMul=function(why){if(!on())return old?old(why):1;var no=window.__evNo;window.__evNo=0;window.__evIc='🎄';if(no)return 1;return /^(📅 출석체크|🔥 10일 연속 출석 보너스|필기장 보기|숏츠 끝까지 보기|퀴즈 |👑 UNBELIEVABLE)/.test(why||'')?2:1};
+ var st=document.createElement('style');st.textContent='.evchip.ev1225{background:linear-gradient(#d8404a,#a81e2c);color:#fff;border-color:#fff3d0}';document.head.appendChild(st);
+ var chip=null;function hello(){try{var s=X.st();if(!s.ev1225){s.ev1225=1;X.sv();X.toast('🎄 메리 크리스마스! 오늘 밤 11시 59분까지 문제·출석·필기장·숏츠 '+nm()+' 2배',true)}}catch(e){console.error(e)}}
+ function tick(){if(on()){if(!chip){chip=document.createElement('div');chip.className='evchip ev1225';document.body.appendChild(chip);setTimeout(hello,300)}chip.textContent='🎄 크리스마스 이벤트 · '+nm()+' ×2 · 오늘 밤 11:59까지';chip.style.display=document.querySelector('.vgscr.on,#vgb.on')?'none':''}else if(chip){chip.remove();chip=null}}
+ setInterval(tick,5000);setTimeout(tick,2300)})();
 
 /* 마을에서 폰 뒤로가기 → 바로 칠판으로 나가지 않고 물어보기 (2026-11-19 18:50 선생님 요청)
    💾 저장하고 나가기(저장 창 → 저장하면 바로 나감) · 🚪 그냥 나가기 · ▶ 계속하기
